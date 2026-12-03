@@ -1,0 +1,8516 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff5f8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="referrer" content="no-referrer">
+  <title>Trip Bloom</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <script src="config.js"></script>
+  <script src="api.js"></script>
+  <meta charset="UTF-8">
+
+  <style>
+    :root {
+      --pink: #b47799;
+      --dark: #68465b;
+      --muted: #8e7083;
+      --bg: #fff5f8;
+      --white: #ffffff;
+      --line: #efdee7;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--dark);
+      font-family: -apple-system, BlinkMacSystemFont,
+        "Hiragino Sans", "Yu Gothic", sans-serif;
+      font-size: 16px;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 600px;
+      min-height: 100vh;
+      margin: auto;
+      padding: 24px 18px 110px;
+    }
+
+    .icon {
+      width: 24px;
+      height: 24px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.65;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 32px;
+      color: var(--pink);
+    }
+
+    .logo .icon {
+      width: 25px;
+      height: 25px;
+    }
+
+    .settings {
+      border: 0;
+      background: white;
+      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      color: var(--pink);
+    }
+
+    .tagline {
+      color: var(--muted);
+      font-family: Georgia, serif;
+      font-size: 12px;
+      letter-spacing: 1px;
+      margin-bottom: 22px;
+    }
+
+    .trip-card {
+      overflow: hidden;
+      background: linear-gradient(
+        135deg, #f5dce7, #e7d9ed
+      );
+      border: 1px solid #ffffff;
+      border-radius: 26px;
+      padding: 20px;
+      box-shadow: 0 8px 25px #b9759918;
+      margin-bottom: 24px;
+    }
+
+    .winter-art {
+      width: 100%;
+      height: 85px;
+      display: block;
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #92657f;
+      margin: 12px 0 8px;
+    }
+
+    .trip-name {
+      font-size: 25px;
+      font-weight: 700;
+      margin: 0 0 10px;
+    }
+
+    .trip-date {
+      font-size: 13px;
+      color: #805c73;
+      line-height: 1.8;
+    }
+
+    .destination {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 4px;
+    }
+
+    .destination .icon {
+      width: 15px;
+      height: 15px;
+    }
+
+    .countdown {
+      border-top: 1px solid #ffffffcc;
+      margin-top: 16px;
+      padding-top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+
+    .days {
+      font-family: Georgia, serif;
+      font-size: 30px;
+      color: var(--pink);
+    }
+
+    .section-title {
+      font-size: 12px;
+      letter-spacing: 1.8px;
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .menu {
+      min-width: 0;
+      border: 1px solid #fff;
+      border-radius: 18px;
+      background: white;
+      min-height: 88px;
+      padding: 13px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      box-shadow: 0 4px 15px #b975990d;
+      transition: transform .15s, background .15s;
+    }
+
+    .menu:active {
+      transform: scale(.96);
+      background: #fbeaf2;
+    }
+
+    .menu .icon {
+      width: 28px;
+      height: 28px;
+      color: var(--pink);
+    }
+
+    .menu-label {
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .message-card {
+      margin-top: 20px;
+      background: white;
+      padding: 17px;
+      border-radius: 18px;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .message-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .message-title .icon {
+      color: var(--pink);
+      width: 20px;
+      height: 20px;
+    }
+
+    .message-sub {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 5px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 600px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #ffffff;
+      border-top: 1px solid var(--line);
+      padding: 11px 5px;
+      padding-bottom: calc(
+        11px + env(safe-area-inset-bottom, 0px)
+      );
+      z-index: 10;
+    }
+
+    .nav-button {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .nav-button .icon {
+      width: 23px;
+      height: 23px;
+    }
+
+    .nav-button.active {
+      color: var(--pink);
+      font-weight: bold;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 100px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #80576f;
+      color: white;
+      border-radius: 18px;
+      padding: 13px 18px;
+      font-size: 12px;
+      max-width: 90%;
+      width: max-content;
+      z-index: 20;
+      display: none;
+    }
+
+    .error {
+      background: white;
+      border-radius: 20px;
+      padding: 20px;
+      color: #a44966;
+      line-height: 1.8;
+      font-size: 13px;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 100px 0;
+      color: var(--pink);
+      font-family: Georgia, serif;
+    }
+
+    .loading .icon {
+      width: 30px;
+      height: 30px;
+      margin-bottom: 15px;
+    }
+
+    /* ログイン画面 */
+
+    .login-screen {
+      padding: 45px 0 30px;
+    }
+
+    .login-card {
+      background: white;
+      border-radius: 26px;
+      padding: 26px 22px;
+      box-shadow: 0 8px 30px #b9759918;
+    }
+
+    .login-heading {
+      font-family: Georgia, serif;
+      font-size: 27px;
+      text-align: center;
+      color: var(--dark);
+      margin: 0 0 10px;
+    }
+
+    .login-description {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .login-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 9px;
+    }
+
+    .login-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 12px;
+      color: var(--pink);
+    }
+
+    .login-input-wrap input {
+      width: 100%;
+      min-width: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 16px;
+      color: var(--dark);
+    }
+
+    .password-toggle {
+      border: none;
+      background: transparent;
+      padding: 3px;
+      color: var(--muted);
+    }
+
+    .remember-login {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      margin: 18px 0;
+    }
+
+    .remember-login input {
+      accent-color: var(--pink);
+      width: 17px;
+      height: 17px;
+    }
+
+    .login-button {
+      width: 100%;
+      background: var(--pink);
+      color: white;
+      border: none;
+      border-radius: 13px;
+      padding: 15px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .login-button:disabled {
+      opacity: .5;
+      cursor: default;
+    }
+
+    .login-error {
+      color: #a44966;
+      font-size: 12px;
+      line-height: 1.7;
+      margin-top: 12px;
+    }
+
+    .login-footer {
+      font-family: Georgia, serif;
+      font-size: 12px;
+      text-align: center;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+
+    /* メンバー管理画面 */
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 24px 0;
+    }
+
+    .back-button {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border: none;
+      border-radius: 50%;
+      background: white;
+      color: var(--pink);
+    }
+
+    .page-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .member-list {
+      background: white;
+      border-radius: 22px;
+      padding: 5px 17px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px #b975990d;
+    }
+
+    .member-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 17px 0;
+    }
+
+    .member-row + .member-row {
+      border-top: 1px solid var(--line);
+    }
+
+    .member-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #f3dfea;
+      color: var(--pink);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .member-avatar.guest {
+      background: #ede5f4;
+      color: #a28ab9;
+    }
+
+    .member-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .member-name {
+      font-size: 15px;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    .member-role {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .member-badge {
+      font-size: 11px;
+      color: var(--pink);
+      background: var(--bg);
+      padding: 5px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .primary-button {
+      width: 100%;
+      border: none;
+      border-radius: 15px;
+      background: var(--pink);
+      color: white;
+      padding: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .primary-button:disabled {
+      opacity: .5;
+      cursor: default;
+    }
+
+    .invite-card {
+      background: white;
+      border-radius: 22px;
+      padding: 20px;
+      margin-top: 18px;
+      box-shadow: 0 4px 15px #b975990d;
+    }
+
+    .invite-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .invite-link-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .invite-link-wrap input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 16px;
+      outline: none;
+    }
+
+    .copy-button {
+      background: none;
+      border: none;
+      color: var(--pink);
+      padding: 3px;
+    }
+
+    .share-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: white;
+      color: var(--pink);
+      padding: 13px;
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .invite-note {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-top: 13px;
+    }
+
+    .member-message {
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--muted);
+      text-align: center;
+      padding: 15px 0;
+    }
+
+    .page-error {
+      color: #a44966;
+      font-size: 12px;
+      line-height: 1.8;
+      margin-top: 12px;
+    }
+
+    .loading {padding: 12px 0 0; font-family: inherit;}
+    .loading > .icon {display:none;}
+    .startup-card {background:linear-gradient(135deg,#f5dce7,#e7d9ed);border:1px solid white;border-radius:26px;padding:28px 20px;box-shadow:0 8px 25px #b9759918;text-align:left;}
+    .startup-title {font:italic 27px Georgia,serif;color:var(--dark);margin:12px 0 20px;}
+    .startup-track {height:4px;background:#ffffffb0;overflow:hidden;border-radius:99px;}
+    .startup-track span {display:block;width:38%;height:100%;background:var(--pink);border-radius:99px;animation:startup-progress 1.3s ease-in-out infinite alternate;}
+    @keyframes startup-progress {from{transform:translateX(0)}to{transform:translateX(160%)}}
+    .startup-note {font-size:12px;margin-top:14px;color:var(--muted);}
+    @media(prefers-reduced-motion:reduce){.startup-track span{animation:none}}
+  </style>
+
+  <!-- 候補管理のデザイン -->
+
+  
+<style>
+
+/* ========================================
+   Trip Bloom
+   行きたい場所・候補管理デザイン
+======================================== */
+
+
+/* ページ全体 */
+
+#wishesPage {
+  padding-bottom: 24px;
+  color: var(--dark);
+}
+
+#wishesPage *,
+#wishEditor * {
+  box-sizing: border-box;
+}
+
+.wish-page-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 20px;
+}
+
+.wish-page-title {
+  flex: 1;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.wish-add-button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: var(--pink);
+  color: white;
+  box-shadow: 0 4px 12px #b4779926;
+  cursor: pointer;
+}
+
+
+/* 集計カード */
+
+.wish-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 20px;
+}
+
+.wish-stat {
+  background: white;
+  border-radius: 18px;
+  padding: 16px 4px;
+  text-align: center;
+  box-shadow: 0 4px 15px #b975990d;
+}
+
+.wish-stat-number {
+  color: var(--pink);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.wish-stat-label {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 7px;
+  white-space: nowrap;
+}
+
+
+/* 検索欄 */
+
+.wish-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+.wish-search .icon {
+  color: var(--pink);
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.wish-search input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--dark);
+  font-size: 16px;
+}
+
+.wish-search input::placeholder {
+  color: var(--muted);
+  opacity: .8;
+}
+
+
+/* カテゴリフィルター */
+
+.wish-filters {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 0 10px;
+  scrollbar-width: none;
+}
+
+.wish-filters::-webkit-scrollbar {
+  display: none;
+}
+
+.wish-filter {
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 9px 14px;
+  background: white;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.wish-filter.active {
+  background: var(--pink);
+  border-color: var(--pink);
+  color: white;
+}
+
+
+/* 並び替え */
+
+.wish-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 5px 0 15px;
+}
+
+.wish-result-count {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.wish-sort {
+  max-width: 180px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 16px;
+  outline: none;
+  cursor: pointer;
+}
+
+
+/* 候補一覧 */
+
+.wish-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
+.wish-card {
+  min-width: 0;
+  background: white;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px #b9759912;
+}
+
+
+/* 店舗写真 */
+
+.wish-card-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #f3e2eb;
+  overflow: hidden;
+}
+
+.wish-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.wish-image-placeholder {
+  display: grid;
+  place-items: center;
+  min-height: 100px;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    #f8e7ef,
+    #eee5f4
+  );
+  color: var(--pink);
+}
+
+.wish-image-placeholder .icon {
+  width: 44px;
+  height: 44px;
+  stroke-width: 1.3;
+}
+
+.wish-image-placeholder-label {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+
+.wish-image-placeholder-content {
+  text-align: center;
+}
+
+
+/* カード本文 */
+
+.wish-card-body {
+  padding: 17px;
+}
+
+.wish-card-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.wish-category {
+  flex: 1;
+  color: var(--pink);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.wish-source {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.wish-source .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--pink);
+}
+
+.wish-card-name {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0 0 10px;
+  overflow-wrap: anywhere;
+}
+
+
+/* ハート・行きたい度 */
+
+.wish-priority {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 9px 0;
+  color: var(--pink);
+}
+
+.wish-priority .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.wish-heart-filled {
+  fill: currentColor;
+}
+
+.wish-priority-label {
+  margin-left: 5px;
+  font-size: 11px;
+  color: var(--pink);
+}
+
+
+/* メモ */
+
+.wish-card-memo {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 12px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+
+/* リサーチ状況 */
+
+.wish-research-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+.wish-research-status .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.wish-research-status.completed {
+  color: #648c76;
+}
+
+
+/* 元のリンク */
+
+.wish-original-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  color: var(--pink);
+  font-size: 12px;
+  text-decoration: none;
+  padding: 6px 0;
+}
+
+.wish-original-link .icon {
+  width: 15px;
+  height: 15px;
+}
+
+
+/* カード下部 */
+
+.wish-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  margin-top: 15px;
+  padding-top: 13px;
+}
+
+.wish-creator {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.wish-creator .icon {
+  width: 15px;
+  height: 15px;
+  color: var(--pink);
+  flex-shrink: 0;
+}
+
+.wish-reaction-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  min-height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: white;
+  color: var(--pink);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.wish-reaction-button.liked {
+  background: #f9e5ef;
+  border-color: #f1d5e4;
+}
+
+.wish-reaction-button .icon {
+  width: 16px;
+  height: 16px;
+}
+
+
+/* 編集・削除ボタン */
+
+.wish-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 13px;
+}
+
+.wish-action-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 6px;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+  color: var(--pink);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.wish-action-button .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.wish-action-button.danger {
+  color: #a44966;
+}
+
+
+/* 候補がない場合 */
+
+.wish-empty {
+  background: white;
+  border-radius: 24px;
+  padding: 35px 20px;
+  text-align: center;
+}
+
+.wish-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: #fff0f5;
+  color: var(--pink);
+}
+
+.wish-empty-icon .icon {
+  width: 34px;
+  height: 34px;
+  stroke-width: 1.4;
+}
+
+.wish-empty-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.wish-empty-description {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+
+
+/* 登録・編集フォーム */
+
+#wishEditor {
+  color: var(--dark);
+  padding-bottom: 24px;
+}
+
+.wish-form-card {
+  background: white;
+  border-radius: 24px;
+  padding: 21px 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 18px #b975990d;
+}
+
+.wish-form-heading {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+  color: var(--pink);
+  margin-bottom: 20px;
+}
+
+.wish-field {
+  margin-bottom: 20px;
+}
+
+.wish-field-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+
+.wish-field-note {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-top: 8px;
+}
+
+.wish-optional {
+  font-size: 10px;
+  color: var(--muted);
+  font-weight: 400;
+  margin-left: 5px;
+}
+
+.wish-input,
+.wish-select,
+.wish-textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 13px 12px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: #fffbfd;
+  color: var(--dark);
+  font-family: inherit;
+  font-size: 16px;
+  outline: none;
+}
+
+.wish-input:focus,
+.wish-select:focus,
+.wish-textarea:focus {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 3px #b4779912;
+}
+
+.wish-input::placeholder,
+.wish-textarea::placeholder {
+  color: #b39aaa;
+  font-size: 13px;
+}
+
+.wish-textarea {
+  min-height: 105px;
+  line-height: 1.7;
+  resize: vertical;
+}
+
+
+/* 対応URLのアイコン */
+
+.wish-supported-sources {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin: 14px 0;
+  color: var(--pink);
+}
+
+.wish-supported-sources .icon {
+  width: 22px;
+  height: 22px;
+}
+
+
+/* URL解析ボタン */
+
+.wish-analyze-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: #fff5f8;
+  color: var(--pink);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.wish-analyze-button .icon {
+  width: 18px;
+  height: 18px;
+}
+
+
+/* URL解析結果 */
+
+.wish-link-preview {
+  background: #fff5f8;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 14px;
+  margin-top: 12px;
+}
+
+.wish-preview-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wish-preview-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #f2dce8;
+  color: var(--pink);
+}
+
+.wish-preview-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.wish-preview-name {
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.wish-preview-source {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.wish-preview-note {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+  margin-top: 10px;
+}
+
+
+/* 優先度の入力 */
+
+.wish-priority-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wish-heart-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: white;
+  color: var(--pink);
+  cursor: pointer;
+}
+
+.wish-heart-button.selected {
+  background: #fae8f0;
+  border-color: #efd5e2;
+}
+
+.wish-heart-button.selected .icon {
+  fill: currentColor;
+}
+
+.wish-heart-button .icon {
+  width: 25px;
+  height: 25px;
+}
+
+.wish-priority-description {
+  font-size: 12px;
+  color: var(--pink);
+  margin-top: 9px;
+}
+
+
+/* 保存・キャンセル */
+
+.wish-form-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.wish-save-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 50px;
+  border: none;
+  border-radius: 15px;
+  background: var(--pink);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wish-cancel-button {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: white;
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+
+/* 読み込み・エラー */
+
+.wish-loading {
+  text-align: center;
+  padding: 35px 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.wish-error {
+  padding: 12px 14px;
+  margin: 12px 0;
+  border: 1px solid #efd0dc;
+  border-radius: 12px;
+  background: #fff0f4;
+  color: #a44966;
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+#wishesPage button:disabled,
+#wishEditor button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+#wishesPage button:focus-visible,
+#wishEditor button:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 3px;
+}
+
+
+/* スマートフォン最適化 */
+
+@media (max-width: 360px) {
+
+  .wish-stat-label {
+    font-size: 9px;
+  }
+
+  .wish-stat-number {
+    font-size: 24px;
+  }
+
+  .wish-card-body {
+    padding: 14px;
+  }
+
+  .wish-card-name {
+    font-size: 17px;
+  }
+
+  .wish-form-card {
+    padding: 18px 14px;
+  }
+
+  .wish-supported-sources {
+    gap: 16px;
+  }
+
+  .wish-page-title {
+    font-size: 20px;
+  }
+
+}
+
+
+/* ========================================
+   v1.5 候補カード・取得情報の表示
+======================================== */
+
+#wishesPage .wish-card-image {
+  aspect-ratio: 16 / 9;
+}
+
+#wishesPage .wish-card-image img {
+  object-position: center;
+}
+
+#wishesPage .wish-image-placeholder-label {
+  font-size: 11px;
+  line-height: 1.5;
+  padding: 0 12px;
+}
+
+#wishesPage .wish-metadata {
+  margin: 14px 0 0;
+  padding: 12px 13px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fffbfd;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+#wishesPage .wish-metadata-summary {
+  color: var(--dark);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+#wishesPage .wish-metadata-summary:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 3px;
+}
+
+#wishesPage .wish-metadata-description {
+  margin: 10px 0;
+  white-space: pre-wrap;
+}
+
+#wishesPage .wish-metadata-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+#wishesPage .wish-metadata-row .icon {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  color: var(--pink);
+}
+
+#wishesPage .wish-metadata-row span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#wishesPage .wish-metadata-note {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+#wishesPage .wish-image-credit {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  max-width: calc(100% - 16px);
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .94);
+  color: var(--dark);
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 360px) {
+  #wishesPage .wish-metadata {
+    padding: 10px;
+  }
+}
+
+</style>
+
+
+
+</head>
+
+<body>
+
+  <!-- 共通の線画アイコン -->
+
+  <svg xmlns="http://www.w3.org/2000/svg"
+    style="position:absolute;width:0;height:0;overflow:hidden"
+    aria-hidden="true">
+
+    <symbol id="i-heart" viewBox="0 0 24 24">
+      <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8Z"/>
+    </symbol>
+
+    <symbol id="i-sparkles" viewBox="0 0 24 24">
+      <path d="m12 3 2.3 6.7L21 12l-6.7 2.3L12 21l-2.3-6.7L3 12l6.7-2.3L12 3Z"/>
+      <path d="M5 2v4M3 4h4M20 18v4M18 20h4"/>
+    </symbol>
+
+    <symbol id="i-book" viewBox="0 0 24 24">
+      <path d="M12 7v14M3 4h4a5 5 0 0 1 5 3 5 5 0 0 1 5-3h4v15h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3Z"/>
+      <path d="M6 8h3M6 12h3M15 8h3M15 12h3"/>
+    </symbol>
+
+    <symbol id="i-ticket" viewBox="0 0 24 24">
+      <path d="M3 5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6Z"/>
+      <path d="M15 5v3M15 11v2M15 16v3"/>
+    </symbol>
+
+    <symbol id="i-wallet" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="15" rx="3"/>
+      <path d="M3 8V6a3 3 0 0 1 3-3h12"/>
+      <path d="M21 11h-5a2.5 2.5 0 0 0 0 5h5"/>
+      <path d="M16 13.5h.01"/>
+    </symbol>
+
+    <symbol id="i-luggage" viewBox="0 0 24 24">
+      <rect x="5" y="6" width="14" height="15" rx="3"/>
+      <path d="M9 6V3h6v3M9 10v7M15 10v7M8 21v1M16 21v1"/>
+    </symbol>
+
+    <symbol id="i-map" viewBox="0 0 24 24">
+      <path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2Z"/>
+      <path d="M9 3v16M15 5v16"/>
+    </symbol>
+
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/>
+      <circle cx="12" cy="10" r="2.5"/>
+    </symbol>
+
+    <symbol id="i-camera" viewBox="0 0 24 24">
+      <path d="M3 7h4l2-3h6l2 3h4v13H3Z"/>
+      <circle cx="12" cy="13" r="4"/>
+    </symbol>
+
+    <symbol id="i-users" viewBox="0 0 24 24">
+      <circle cx="9" cy="7" r="3.5"/>
+      <path d="M2 21v-3a7 7 0 0 1 14 0v3M17 4a3.5 3.5 0 0 1 0 7M18 14a5 5 0 0 1 4 5v2"/>
+    </symbol>
+
+    <symbol id="i-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="7" r="4"/>
+      <path d="M4 21v-2a8 8 0 0 1 16 0v2Z"/>
+    </symbol>
+
+    <symbol id="i-home" viewBox="0 0 24 24">
+      <path d="m3 10 9-7 9 7v11H3Z"/>
+      <path d="M9 21v-8h6v8"/>
+    </symbol>
+
+    <symbol id="i-settings" viewBox="0 0 24 24">
+      <path d="m10 2-.7 3-2 .9-2.7-1.5-2 3.5 2.2 2.1v2.3L2.6 14.5l2 3.5 2.7-1.5 2 .9.7 3h4l.7-3 2-.9 2.7 1.5 2-3.5-2.2-2.2V10l2.2-2.1-2-3.5-2.7 1.5-2-.9L14 2Z"/>
+      <circle cx="12" cy="11.5" r="3"/>
+    </symbol>
+
+    <symbol id="i-snow" viewBox="0 0 24 24">
+      <path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/>
+      <path d="m8 4 4 4 4-4M8 20l4-4 4 4M3 11l5-1-1-5M21 13l-5 1 1 5M3 13l5 1-1 5M21 11l-5-1 1-5"/>
+    </symbol>
+
+  </svg>
+
+  <main class="app">
+
+    <header class="header">
+
+      <div class="logo">
+        Trip Bloom
+        <svg class="icon">
+          <use href="#i-snow"/>
+        </svg>
+      </div>
+
+      <button
+        class="settings"
+        aria-label="設定"
+        onclick="openPage('設定')"
+        hidden>
+        <svg class="icon">
+          <use href="#i-settings"/>
+        </svg>
+      </button>
+
+    </header>
+
+    <div class="tagline">
+      Make memories, bloom together.
+    </div>
+
+    <!-- ログイン画面 -->
+
+    <section id="loginScreen"
+      class="login-screen" hidden>
+
+      <div class="login-card">
+
+        <h1 class="login-heading">
+          Welcome back
+        </h1>
+
+        <div class="login-description">
+          旅の準備を始めましょう。
+        </div>
+
+        <form id="loginForm"
+          onsubmit="handleLogin(event)">
+
+          <label class="login-label"
+            for="loginToken">
+            認証キー
+          </label>
+
+          <div class="login-input-wrap">
+
+            <svg class="icon" viewBox="0 0 24 24">
+              <rect x="4" y="10" width="16"
+                height="11" rx="2"/>
+              <path d="M8 10V6a4 4 0 0 1 8 0v4"/>
+              <path d="M12 14v3"/>
+            </svg>
+
+            <input
+              id="loginToken"
+              type="password"
+              placeholder="認証キーを入力"
+              autocomplete="current-password"
+              autocapitalize="none"
+              spellcheck="false"
+              required
+            >
+
+            <button
+              type="button"
+              class="password-toggle"
+              aria-label="認証キーの表示切替"
+              onclick="togglePassword()">
+
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M2 12s3.6-7 10-7
+                  10 7 10 7-3.6 7-10 7
+                  S2 12 2 12Z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+
+            </button>
+
+          </div>
+
+          <label class="remember-login">
+            <input id="rememberLogin"
+              type="checkbox">
+            ログイン状態を保持する
+          </label>
+
+          <button
+            id="loginButton"
+            class="login-button"
+            type="submit">
+            ログイン
+          </button>
+
+          <div
+            id="loginError"
+            class="login-error"
+            role="alert"
+            hidden>
+          </div>
+
+        </form>
+
+      </div>
+
+      <div class="login-footer">
+        Your journey starts here.
+      </div>
+
+    </section>
+
+    <!-- 読み込み画面 -->
+
+    <div id="loading" class="loading">
+      <svg class="icon">
+        <use href="#i-snow"/>
+      </svg>
+      <div class="startup-card" aria-live="polite">
+        <div class="eyebrow">YOUR JOURNEY STARTS HERE</div>
+        <div class="startup-title">Trip Bloom</div>
+        <div class="startup-track"><span></span></div>
+        <div class="startup-note">旅行情報を確認中...</div>
+      </div>
+    </div>
+
+    <div id="error" class="error" hidden></div>
+
+    <!-- ホーム画面 -->
+
+    <div id="home" hidden>
+
+      <section class="trip-card">
+
+        <svg class="winter-art"
+          viewBox="0 0 320 100">
+
+          <g fill="#ffffff" opacity=".9">
+            <circle cx="15" cy="14" r="3"/>
+            <circle cx="45" cy="40" r="2"/>
+            <circle cx="95" cy="12" r="3"/>
+            <circle cx="145" cy="35" r="2"/>
+            <circle cx="190" cy="9" r="3"/>
+            <circle cx="235" cy="28" r="2"/>
+            <circle cx="290" cy="15" r="3"/>
+          </g>
+
+          <path
+            d="M0 100L55 35L100 78L160 15L225 75L280 30L320 100Z"
+            fill="#cdb7d7"/>
+
+          <path
+            d="M35 59L55 35L75 57L55 49Z
+               M130 48L160 15L190 47L160 34Z
+               M257 56L280 30L302 56L280 45Z"
+            fill="#fff9fc"/>
+
+          <path
+            d="M0 85Q70 65 150 88T320 78V100H0Z"
+            fill="#ffffff"/>
+
+        </svg>
+
+        <div class="eyebrow">
+          OUR WINTER TRIP
+        </div>
+
+        <h1 class="trip-name"
+          id="tripName"></h1>
+
+        <div class="trip-date"
+          id="tripDate"></div>
+
+        <div class="trip-date destination">
+          <svg class="icon">
+            <use href="#i-pin"/>
+          </svg>
+          <span id="destination"></span>
+        </div>
+
+        <div class="countdown">
+          <span id="countdownLabel">
+            出発まで
+          </span>
+          <span class="days"
+            id="countdown"></span>
+        </div>
+
+      </section>
+
+      <h2 class="section-title">
+        TRAVEL MENU
+      </h2>
+
+      <section class="menu-grid">
+
+        <button class="menu"
+          onclick="openPage('行きたい場所')">
+          <svg class="icon">
+            <use href="#i-heart"/>
+          </svg>
+          <span class="menu-label">
+            行きたい場所
+          </span>
+        </button>
+
+        <button class="menu" id="aiMenu"
+          onclick="openPage('AIプラン')">
+          <svg class="icon">
+            <use href="#i-sparkles"/>
+          </svg>
+          <span class="menu-label">
+            AIプラン
+          </span>
+        </button>
+
+        <button class="menu"
+          onclick="openPage('旅のしおり')">
+          <svg class="icon">
+            <use href="#i-book"/>
+          </svg>
+          <span class="menu-label">
+            旅のしおり
+          </span>
+        </button>
+
+        <button class="menu"
+          onclick="openPage('予約管理')">
+          <svg class="icon">
+            <use href="#i-ticket"/>
+          </svg>
+          <span class="menu-label">
+            予約管理
+          </span>
+        </button>
+
+        <button class="menu"
+          onclick="openPage('予算管理')">
+          <svg class="icon">
+            <use href="#i-wallet"/>
+          </svg>
+          <span class="menu-label">
+            予算管理
+          </span>
+        </button>
+
+        <button class="menu"
+          onclick="openPage('持ち物リスト')">
+          <svg class="icon">
+            <use href="#i-luggage"/>
+          </svg>
+          <span class="menu-label">
+            持ち物リスト
+          </span>
+        </button>
+
+        <button class="menu"
+          onclick="openPage('旅行マップ')">
+          <svg class="icon">
+            <use href="#i-map"/>
+          </svg>
+          <span class="menu-label">
+            旅行マップ
+          </span>
+        </button>
+
+        <button class="menu"
+          onclick="openPage('思い出')">
+          <svg class="icon">
+            <use href="#i-camera"/>
+          </svg>
+          <span class="menu-label">
+            思い出
+          </span>
+        </button>
+
+        <button class="menu"
+          onclick="openPage('メンバー')">
+          <svg class="icon">
+            <use href="#i-users"/>
+          </svg>
+          <span class="menu-label">
+            メンバー
+          </span>
+        </button>
+
+      </section>
+
+      <div class="message-card">
+
+        <div class="message-title">
+          <svg class="icon">
+            <use href="#i-snow"/>
+          </svg>
+          旅の準備を始めよう
+        </div>
+
+        <div class="message-sub">
+          素敵な思い出を、一緒に。
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- メンバー管理画面 -->
+
+    <section id="membersPage" hidden>
+
+      <div class="page-header">
+
+        <button
+          type="button"
+          class="back-button"
+          aria-label="ホームに戻る"
+          onclick="openPage('ホーム')">
+
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="m15 6-6 6 6 6"/>
+          </svg>
+
+        </button>
+
+        <h1 class="page-title">
+          メンバー管理
+        </h1>
+
+      </div>
+
+      <h2 class="section-title">
+        TRAVEL MEMBERS
+      </h2>
+
+      <div id="memberList" class="member-list">
+        <div class="member-message">
+          読み込み中...
+        </div>
+      </div>
+
+      <button
+        type="button"
+        id="inviteButton"
+        class="primary-button"
+        onclick="generateInvitation()"
+        hidden>
+
+        <svg class="icon" viewBox="0 0 24 24">
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M2 21v-3a7 7 0 0 1 14 0v3"/>
+          <path d="M19 8v6M16 11h6"/>
+        </svg>
+
+        <span id="inviteButtonLabel">
+          友達を招待する
+        </span>
+
+      </button>
+
+      <div id="inviteCard"
+        class="invite-card" hidden>
+
+        <div class="invite-title">
+          招待リンク
+        </div>
+
+        <div class="invite-link-wrap">
+
+          <input
+            id="inviteLink"
+            type="text"
+            aria-label="招待リンク"
+            readonly
+          >
+
+          <button
+            type="button"
+            class="copy-button"
+            aria-label="招待リンクをコピー"
+            onclick="copyInvitation()">
+
+            <svg class="icon" viewBox="0 0 24 24">
+              <rect x="8" y="8"
+                width="12" height="12" rx="2"/>
+              <path d="M16 8V5a2 2 0 0 0-2-2H5
+                a2 2 0 0 0-2 2v9
+                a2 2 0 0 0 2 2h3"/>
+            </svg>
+
+          </button>
+
+        </div>
+
+        <button
+          type="button"
+          class="share-button"
+          onclick="shareInvitation()">
+
+          <svg class="icon" viewBox="0 0 24 24">
+            <circle cx="18" cy="5" r="3"/>
+            <circle cx="6" cy="12" r="3"/>
+            <circle cx="18" cy="19" r="3"/>
+            <path d="m8.6 10.5 6.8-4
+              M8.6 13.5l6.8 4"/>
+          </svg>
+
+          LINEなどで共有する
+
+        </button>
+
+        <div class="invite-note">
+
+          <div id="inviteExpiresAt"></div>
+
+          招待リンクは発行から7日間有効です。<br>
+          1つのリンクにつき1人まで参加できます。<br>
+          招待したい友達にだけ共有してください。
+
+        </div>
+
+      </div>
+
+      <div
+        id="membersError"
+        class="page-error"
+        role="alert"
+        hidden>
+      </div>
+
+    </section>
+
+    <!-- 候補管理画面 -->
+
+    
+<!-- ========================================
+     Trip Bloom
+     候補一覧・登録・編集画面
+========================================= -->
+
+
+<!-- 候補管理専用アイコン -->
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     style="position:absolute;width:0;height:0;overflow:hidden"
+     aria-hidden="true">
+
+  <symbol id="wish-i-plus" viewBox="0 0 24 24">
+    <path d="M12 5v14M5 12h14"/>
+  </symbol>
+
+  <symbol id="wish-i-back" viewBox="0 0 24 24">
+    <path d="m15 6-6 6 6 6"/>
+  </symbol>
+
+  <symbol id="wish-i-search" viewBox="0 0 24 24">
+    <circle cx="11" cy="11" r="7"/>
+    <path d="m16 16 5 5"/>
+  </symbol>
+
+  <symbol id="wish-i-heart" viewBox="0 0 24 24">
+    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8Z"/>
+  </symbol>
+
+  <symbol id="wish-i-instagram" viewBox="0 0 24 24">
+    <rect x="3" y="3" width="18" height="18" rx="5"/>
+    <circle cx="12" cy="12" r="4"/>
+    <circle cx="17.5" cy="6.5" r=".7" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="wish-i-tiktok" viewBox="0 0 24 24">
+    <path d="M14 3v12a5 5 0 1 1-5-5"/>
+    <path d="M14 3c0 4 3 6 7 6"/>
+  </symbol>
+
+  <symbol id="wish-i-pin" viewBox="0 0 24 24">
+    <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/>
+    <circle cx="12" cy="10" r="3"/>
+  </symbol>
+
+  <symbol id="wish-i-globe" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9"/>
+    <ellipse cx="12" cy="12" rx="4" ry="9"/>
+    <path d="M3 12h18"/>
+  </symbol>
+
+  <symbol id="wish-i-link" viewBox="0 0 24 24">
+    <path d="M10 13a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2"/>
+    <path d="M14 11a4 4 0 0 0-6 0l-4 4a4 4 0 0 0 6 6l2-2"/>
+  </symbol>
+
+  <symbol id="wish-i-external" viewBox="0 0 24 24">
+    <path d="M14 3h7v7M21 3l-10 10"/>
+    <path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/>
+  </symbol>
+
+  <symbol id="wish-i-clock" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9"/>
+    <path d="M12 7v5l3 2"/>
+  </symbol>
+
+  <symbol id="wish-i-check" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9"/>
+    <path d="m8 12 3 3 5-6"/>
+  </symbol>
+
+  <symbol id="wish-i-user" viewBox="0 0 24 24">
+    <circle cx="12" cy="8" r="4"/>
+    <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+  </symbol>
+
+  <symbol id="wish-i-edit" viewBox="0 0 24 24">
+    <path d="m15 5 4 4M4 20l5-1L21 7a2.8 2.8 0 0 0-4-4L5 15l-1 5Z"/>
+  </symbol>
+
+  <symbol id="wish-i-trash" viewBox="0 0 24 24">
+    <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/>
+  </symbol>
+
+  <symbol id="wish-i-food" viewBox="0 0 24 24">
+    <path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v18M18 3c-3 2-4 6-4 10h4M18 3v18"/>
+  </symbol>
+
+  <symbol id="wish-i-coffee" viewBox="0 0 24 24">
+    <path d="M3 8h15v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8Z"/>
+    <path d="M18 9h1a3 3 0 0 1 0 6h-1M2 22h19M7 2v3M11 2v3M15 2v3"/>
+  </symbol>
+
+  <symbol id="wish-i-mountain" viewBox="0 0 24 24">
+    <path d="m2 21 8-15 5 9 3-5 4 11H2Z"/>
+    <path d="m7 12 3 2 3-2"/>
+  </symbol>
+
+  <symbol id="wish-i-shopping" viewBox="0 0 24 24">
+    <path d="M4 7h16l1 14H3L4 7Z"/>
+    <path d="M8 8V6a4 4 0 0 1 8 0v2"/>
+  </symbol>
+
+  <symbol id="wish-i-camera" viewBox="0 0 24 24">
+    <path d="M3 6h5l2-3h4l2 3h5v15H3V6Z"/>
+    <circle cx="12" cy="13" r="4"/>
+  </symbol>
+
+  <symbol id="wish-i-sparkles" viewBox="0 0 24 24">
+    <path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/>
+    <path d="M20 2v4M18 4h4"/>
+  </symbol>
+
+  <symbol id="wish-i-play" viewBox="0 0 24 24">
+    <rect x="3" y="5" width="18" height="14" rx="4"/>
+    <path d="m10 9 5 3-5 3V9Z"/>
+  </symbol>
+
+  <symbol id="wish-i-refresh" viewBox="0 0 24 24">
+    <path d="M20 7v5h-5M4 17v-5h5"/>
+    <path d="M6 7a8 8 0 0 1 14 5M18 17a8 8 0 0 1-14-5"/>
+  </symbol>
+
+</svg>
+
+
+<!-- ========================================
+     候補一覧画面
+========================================= -->
+
+<section id="wishesPage" hidden>
+
+  <div class="wish-page-header">
+
+    <button
+      type="button"
+      class="back-button"
+      aria-label="ホームに戻る"
+      onclick="openPage('ホーム')">
+
+      <svg class="icon">
+        <use href="#wish-i-back"/>
+      </svg>
+
+    </button>
+
+    <h1 class="wish-page-title">
+      行きたい場所
+    </h1>
+
+    <button
+      type="button"
+      class="wish-add-button"
+      aria-label="候補を追加する"
+      onclick="openWishEditor()">
+
+      <svg class="icon">
+        <use href="#wish-i-plus"/>
+      </svg>
+
+    </button>
+
+  </div>
+
+
+  <!-- 集計カード -->
+
+  <div class="wish-stats">
+
+    <div class="wish-stat">
+
+      <div
+        id="wishTotalCount"
+        class="wish-stat-number">
+        0
+      </div>
+
+      <div class="wish-stat-label">
+        登録済み
+      </div>
+
+    </div>
+
+    <div class="wish-stat">
+
+      <div
+        id="wishHighPriorityCount"
+        class="wish-stat-number">
+        0
+      </div>
+
+      <div class="wish-stat-label">
+        絶対行きたい
+      </div>
+
+    </div>
+
+    <div class="wish-stat">
+
+      <div
+        id="wishPendingCount"
+        class="wish-stat-number">
+        0
+      </div>
+
+      <div class="wish-stat-label">
+        リサーチ待ち
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- 検索 -->
+
+  <div class="wish-search">
+
+    <svg class="icon">
+      <use href="#wish-i-search"/>
+    </svg>
+
+    <input
+      id="wishSearchInput"
+      type="search"
+      aria-label="候補を検索"
+      placeholder="店舗名・メモから検索"
+      autocomplete="off"
+      oninput="renderWishList()">
+
+  </div>
+
+
+  <!-- カテゴリ -->
+
+  <div
+    id="wishFilters"
+    class="wish-filters"
+    aria-label="カテゴリで絞り込む">
+  </div>
+
+
+  <!-- 件数・並び替え -->
+
+  <div class="wish-toolbar">
+
+    <span
+      id="wishResultCount"
+      class="wish-result-count">
+      0件
+    </span>
+
+    <select
+      id="wishSort"
+      class="wish-sort"
+      aria-label="候補の並び替え"
+      onchange="renderWishList()">
+
+      <option value="newest">
+        新しい順
+      </option>
+
+      <option value="oldest">
+        古い順
+      </option>
+
+      <option value="priority">
+        行きたい度順
+      </option>
+
+      <option value="name">
+        名前順
+      </option>
+
+    </select>
+
+  </div>
+
+
+  <!-- エラー -->
+
+  <div
+    id="wishListError"
+    class="wish-error"
+    role="alert"
+    hidden>
+  </div>
+
+
+  <!-- 読み込み -->
+
+  <div
+    id="wishLoading"
+    class="wish-loading"
+    role="status"
+    hidden>
+
+    候補を読み込み中...
+
+  </div>
+
+
+  <!-- 候補一覧 -->
+
+  <div
+    id="wishList"
+    class="wish-list">
+  </div>
+
+
+  <!-- 候補がない場合 -->
+
+  <div
+    id="wishEmpty"
+    class="wish-empty"
+    hidden>
+
+    <div class="wish-empty-icon">
+
+      <svg class="icon">
+        <use href="#wish-i-heart"/>
+      </svg>
+
+    </div>
+
+    <div
+      id="wishEmptyTitle"
+      class="wish-empty-title">
+
+      みんなの行きたい場所を集めよう
+
+    </div>
+
+    <div
+      id="wishEmptyDescription"
+      class="wish-empty-description">
+
+      気になるお店やスポットを登録して<br>
+      素敵な旅を計画しよう。
+
+    </div>
+
+    <button
+      id="wishEmptyAddButton"
+      type="button"
+      class="wish-save-button"
+      onclick="openWishEditor()">
+
+      <svg class="icon">
+        <use href="#wish-i-plus"/>
+      </svg>
+
+      最初の候補を追加する
+
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- ========================================
+     候補登録・編集画面
+========================================= -->
+
+<section id="wishEditor" hidden>
+
+  <div class="wish-page-header">
+
+    <button
+      type="button"
+      class="back-button"
+      aria-label="候補一覧に戻る"
+      onclick="closeWishEditor()">
+
+      <svg class="icon">
+        <use href="#wish-i-back"/>
+      </svg>
+
+    </button>
+
+    <h1
+      id="wishEditorTitle"
+      class="wish-page-title">
+
+      気になる場所を追加
+
+    </h1>
+
+  </div>
+
+
+  <form
+    id="wishForm"
+    onsubmit="saveWish(event)">
+
+    <div class="wish-form-card">
+
+      <div
+        id="wishFormHeading"
+        class="wish-form-heading">
+
+        ADD YOUR WISHLIST
+
+      </div>
+
+
+      <!-- URL -->
+
+      <div class="wish-field">
+
+        <label
+          class="wish-field-label"
+          for="wishUrl">
+
+          URL
+
+          <span class="wish-optional">
+            任意
+          </span>
+
+        </label>
+
+        <input
+          id="wishUrl"
+          class="wish-input"
+          type="url"
+          inputmode="url"
+          maxlength="2000"
+          autocomplete="off"
+          autocapitalize="none"
+          spellcheck="false"
+          placeholder="気になる場所のURLを貼り付け"
+          oninput="handleWishUrlChange()">
+
+
+        <!-- 対応サービス -->
+
+        <div class="wish-supported-sources">
+
+          <svg class="icon" aria-label="Instagram">
+            <use href="#wish-i-instagram"/>
+          </svg>
+
+          <svg class="icon" aria-label="TikTok">
+            <use href="#wish-i-tiktok"/>
+          </svg>
+
+          <svg class="icon" aria-label="Googleマップ">
+            <use href="#wish-i-pin"/>
+          </svg>
+
+          <svg class="icon" aria-label="Webサイト">
+            <use href="#wish-i-globe"/>
+          </svg>
+
+          <svg class="icon" aria-label="YouTube">
+            <use href="#wish-i-play"/>
+          </svg>
+
+        </div>
+
+
+        <!-- URL解析ボタン -->
+
+        <button
+          id="wishAnalyzeButton"
+          type="button"
+          class="wish-analyze-button"
+          onclick="analyzeWishUrl()">
+
+          <svg class="icon">
+            <use href="#wish-i-link"/>
+          </svg>
+
+          <span id="wishAnalyzeButtonLabel">
+
+            リンク情報を取得する
+
+          </span>
+
+        </button>
+
+
+        <!-- URL解析結果 -->
+
+        <div
+          id="wishLinkPreview"
+          class="wish-link-preview"
+          hidden>
+
+          <div class="wish-preview-row">
+
+            <div
+              id="wishPreviewIcon"
+              class="wish-preview-icon">
+            </div>
+
+            <div class="wish-preview-info">
+
+              <div
+                id="wishPreviewName"
+                class="wish-preview-name">
+              </div>
+
+              <div
+                id="wishPreviewSource"
+                class="wish-preview-source">
+              </div>
+
+            </div>
+
+          </div>
+
+          <div
+            id="wishPreviewNote"
+            class="wish-preview-note">
+
+            URLから読み取った仮の情報です。
+            正式な店舗名や写真はリサーチ後に補完します。
+
+          </div>
+
+        </div>
+
+        <div class="wish-field-note">
+
+          Instagram・TikTok・Googleマップなどの
+          URLを登録できます。
+
+        </div>
+
+      </div>
+
+
+      <!-- 店舗名 -->
+
+      <div class="wish-field">
+
+        <label
+          class="wish-field-label"
+          for="wishName">
+
+          店舗名・スポット名
+
+        </label>
+
+        <input
+          id="wishName"
+          class="wish-input"
+          type="text"
+          maxlength="150"
+          autocomplete="off"
+          placeholder="店舗名・スポット名を入力">
+
+        <div class="wish-field-note">
+
+          URLがあれば名前は空欄でも登録できます。
+          URLがない場合は名前を入力してください。
+
+        </div>
+
+      </div>
+
+
+      <!-- カテゴリ -->
+
+      <div class="wish-field">
+
+        <label
+          class="wish-field-label"
+          for="wishCategory">
+
+          カテゴリ
+
+        </label>
+
+        <select
+          id="wishCategory"
+          class="wish-select">
+
+          <option value="未分類">未分類</option>
+
+          <option value="グルメ">グルメ</option>
+
+          <option value="カフェ・パン">カフェ・パン</option>
+
+          <option value="観光">観光</option>
+
+          <option value="買い物">買い物</option>
+
+          <option value="体験">体験</option>
+
+          <option value="その他">その他</option>
+
+        </select>
+
+      </div>
+
+
+      <!-- 行きたい度 -->
+
+      <div class="wish-field">
+
+        <div
+          id="wishPriorityLabel"
+          class="wish-field-label">
+
+          行きたい度
+
+        </div>
+
+        <div
+          class="wish-priority-picker"
+          role="group"
+          aria-labelledby="wishPriorityLabel">
+
+          <button
+            type="button"
+            class="wish-heart-button selected"
+            data-priority="1"
+            aria-label="気になる"
+            aria-pressed="true"
+            onclick="setWishPriority(1)">
+
+            <svg class="icon">
+              <use href="#wish-i-heart"/>
+            </svg>
+
+          </button>
+
+          <button
+            type="button"
+            class="wish-heart-button selected"
+            data-priority="2"
+            aria-label="行きたい"
+            aria-pressed="true"
+            onclick="setWishPriority(2)">
+
+            <svg class="icon">
+              <use href="#wish-i-heart"/>
+            </svg>
+
+          </button>
+
+          <button
+            type="button"
+            class="wish-heart-button"
+            data-priority="3"
+            aria-label="絶対行きたい"
+            aria-pressed="false"
+            onclick="setWishPriority(3)">
+
+            <svg class="icon">
+              <use href="#wish-i-heart"/>
+            </svg>
+
+          </button>
+
+        </div>
+
+        <div
+          id="wishPriorityDescription"
+          class="wish-priority-description">
+
+          行きたい
+
+        </div>
+
+      </div>
+
+
+      <!-- メモ -->
+
+      <div class="wish-field">
+
+        <label
+          class="wish-field-label"
+          for="wishMemo">
+
+          メモ
+
+          <span class="wish-optional">
+            任意
+          </span>
+
+        </label>
+
+        <textarea
+          id="wishMemo"
+          class="wish-textarea"
+          maxlength="1000"
+          placeholder="食べたいメニューや気になること"></textarea>
+
+      </div>
+
+    </div>
+
+
+    <!-- 登録時のエラー -->
+
+    <div
+      id="wishFormError"
+      class="wish-error"
+      role="alert"
+      hidden>
+    </div>
+
+
+    <!-- 保存・キャンセル -->
+
+    <div class="wish-form-actions">
+
+      <button
+        id="wishSaveButton"
+        type="submit"
+        class="wish-save-button">
+
+        <svg class="icon">
+          <use href="#wish-i-check"/>
+        </svg>
+
+        <span id="wishSaveButtonLabel">
+
+          候補に追加する
+
+        </span>
+
+      </button>
+
+      <button
+        id="wishCancelButton"
+        type="button"
+        class="wish-cancel-button"
+        onclick="closeWishEditor()">
+
+        キャンセル
+
+      </button>
+
+    </div>
+
+  </form>
+
+</section>
+
+
+
+    <!-- 招待・初回登録画面 -->
+
+    
+<!-- Trip Bloom：招待・初回登録画面 -->
+
+<style>
+
+  .invite-screen {
+    padding: 12px 0 30px;
+  }
+
+  .welcome-trip {
+    background: linear-gradient(
+      135deg, #f5dce7, #e7d9ed
+    );
+    border: 1px solid white;
+    border-radius: 26px;
+    padding: 22px;
+    text-align: center;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 25px #b9759918;
+  }
+
+  .welcome-eyebrow {
+    font-family: Georgia, serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin: 15px 0 10px;
+  }
+
+  .welcome-trip-name {
+    font-size: 25px;
+    margin: 0 0 12px;
+  }
+
+  .welcome-trip-date {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  .welcome-destination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 7px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .welcome-destination .icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .welcome-card {
+    background: white;
+    border-radius: 26px;
+    padding: 25px 22px;
+    box-shadow: 0 8px 25px #b9759918;
+  }
+
+  .welcome-heading {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    text-align: center;
+    font-weight: 400;
+    margin: 0 0 12px;
+  }
+
+  .welcome-description {
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+    line-height: 1.8;
+    margin-bottom: 25px;
+  }
+
+  .welcome-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+  }
+
+  .welcome-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 13px;
+    margin-bottom: 18px;
+    color: var(--pink);
+  }
+
+  .welcome-input-wrap input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 16px;
+    color: var(--dark);
+  }
+
+  .welcome-note {
+    font-size: 11px;
+    line-height: 1.8;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 15px;
+  }
+
+  .welcome-footer {
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+    margin-top: 24px;
+  }
+
+  .welcome-success-icon {
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--pink);
+    background: #f3dfea;
+  }
+
+  .welcome-success-icon .icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .member-key-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    padding: 15px;
+    margin: 18px 0;
+  }
+
+  .member-key-label {
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .member-key-value {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--dark);
+    font-family: monospace;
+    font-size: 16px;
+    resize: none;
+    outline: none;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+  }
+
+  .member-key-warning {
+    font-size: 12px;
+    line-height: 1.9;
+    color: var(--muted);
+    margin: 15px 0;
+  }
+
+  .key-saved-check {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    margin: 20px 0;
+  }
+
+  .key-saved-check input {
+    accent-color: var(--pink);
+    width: 17px;
+    height: 17px;
+  }
+
+</style>
+
+
+<!-- 初回登録画面 -->
+
+<section
+  id="invitationPage"
+  class="invite-screen"
+  hidden>
+
+  <div class="welcome-trip">
+
+    <svg class="winter-art" viewBox="0 0 320 100">
+
+      <g fill="#ffffff" opacity=".9">
+        <circle cx="15" cy="14" r="3"/>
+        <circle cx="45" cy="40" r="2"/>
+        <circle cx="95" cy="12" r="3"/>
+        <circle cx="145" cy="35" r="2"/>
+        <circle cx="190" cy="9" r="3"/>
+        <circle cx="235" cy="28" r="2"/>
+        <circle cx="290" cy="15" r="3"/>
+      </g>
+
+      <path
+        d="M0 100L55 35L100 78L160 15L225 75L280 30L320 100Z"
+        fill="#cdb7d7"/>
+
+      <path
+        d="M35 59L55 35L75 57L55 49Z
+           M130 48L160 15L190 47L160 34Z
+           M257 56L280 30L302 56L280 45Z"
+        fill="#fff9fc"/>
+
+      <path
+        d="M0 85Q70 65 150 88T320 78V100H0Z"
+        fill="#ffffff"/>
+
+    </svg>
+
+    <div class="welcome-eyebrow">
+      YOU'RE INVITED
+    </div>
+
+    <h1
+      id="invitationTripName"
+      class="welcome-trip-name">
+    </h1>
+
+    <div
+      id="invitationTripDate"
+      class="welcome-trip-date">
+    </div>
+
+    <div class="welcome-destination">
+
+      <svg class="icon">
+        <use href="#i-pin"/>
+      </svg>
+
+      <span id="invitationDestination"></span>
+
+    </div>
+
+  </div>
+
+
+  <div class="welcome-card">
+
+    <h2 class="welcome-heading">
+      Welcome to our trip
+    </h2>
+
+    <div class="welcome-description">
+      一緒に素敵な旅をつくりましょう。
+    </div>
+
+    <form
+      id="invitationForm"
+      onsubmit="handleInvitation(event)">
+
+      <label
+        class="welcome-label"
+        for="invitationName">
+
+        あなたの名前
+
+      </label>
+
+      <div class="welcome-input-wrap">
+
+        <svg class="icon">
+          <use href="#i-user"/>
+        </svg>
+
+        <input
+          id="invitationName"
+          type="text"
+          placeholder="ニックネームを入力"
+          maxlength="30"
+          autocomplete="nickname"
+          required>
+
+      </div>
+
+      <button
+        id="joinTripButton"
+        class="primary-button"
+        type="submit">
+
+        <svg class="icon">
+          <use href="#i-heart"/>
+        </svg>
+
+        <span id="joinTripButtonLabel">
+          旅行に参加する
+        </span>
+
+      </button>
+
+      <div
+        id="invitationError"
+        class="page-error"
+        role="alert"
+        hidden>
+      </div>
+
+    </form>
+
+    <div class="welcome-note">
+      メールアドレスの登録は不要です。
+    </div>
+
+  </div>
+
+  <div class="welcome-footer">
+    Your journey starts here.
+  </div>
+
+</section>
+
+
+<!-- 登録完了・認証キー保存画面 -->
+
+<section
+  id="invitationSuccessPage"
+  class="invite-screen"
+  hidden>
+
+  <div class="welcome-card">
+
+    <div class="welcome-success-icon">
+
+      <svg class="icon" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="m8 12 3 3 5-6"/>
+      </svg>
+
+    </div>
+
+    <h2 class="welcome-heading">
+      Let's make memories
+    </h2>
+
+    <div class="welcome-description">
+
+      <span id="registeredMemberName"></span>さん、
+      <br>
+      旅行への参加が完了しました！
+
+    </div>
+
+    <div class="member-key-box">
+
+      <div class="member-key-label">
+        あなた専用の認証キー
+      </div>
+
+      <textarea
+        id="registeredMemberKey"
+        class="member-key-value"
+        aria-label="あなた専用の認証キー"
+        rows="3"
+        readonly>
+      </textarea>
+
+      <button
+        type="button"
+        class="share-button"
+        onclick="copyMemberKey()">
+
+        <svg class="icon" viewBox="0 0 24 24">
+          <rect x="8" y="8"
+            width="12" height="12" rx="2"/>
+          <path d="M16 8V5a2 2 0 0 0-2-2H5
+            a2 2 0 0 0-2 2v9
+            a2 2 0 0 0 2 2h3"/>
+        </svg>
+
+        認証キーをコピーする
+
+      </button>
+
+    </div>
+
+    <div class="member-key-warning">
+
+      普段はログイン状態を保持するため、
+      認証キーの入力は不要です。
+
+      <br><br>
+
+      機種変更やログアウト時に必要になるため、
+      パスワード管理アプリなど、
+      安全な場所に保存してください。
+
+      <br><br>
+
+      認証キーは他の人に共有しないでください。
+
+    </div>
+
+    <label class="key-saved-check">
+
+      <input
+        id="memberKeySaved"
+        type="checkbox"
+        onchange="updateMemberKeyConfirmation()">
+
+      認証キーを保存しました
+
+    </label>
+
+    <button
+      id="startTripButton"
+      type="button"
+      class="primary-button"
+      onclick="startJoinedTrip()"
+      disabled>
+
+      <svg class="icon">
+        <use href="#i-home"/>
+      </svg>
+
+      Trip Bloomをはじめる
+
+    </button>
+
+  </div>
+
+  <div class="welcome-footer">
+    Make memories, bloom together.
+  </div>
+
+</section>
+
+
+  </main>
+
+  <!-- 下部ナビゲーション -->
+
+  <nav class="bottom-nav" hidden>
+
+    <button class="nav-button active"
+      onclick="openPage('ホーム')">
+      <svg class="icon">
+        <use href="#i-home"/>
+      </svg>
+      ホーム
+    </button>
+
+    <button class="nav-button"
+      onclick="openPage('行きたい場所')">
+      <svg class="icon">
+        <use href="#i-heart"/>
+      </svg>
+      候補
+    </button>
+
+    <button class="nav-button"
+      onclick="openPage('旅のしおり')">
+      <svg class="icon">
+        <use href="#i-book"/>
+      </svg>
+      しおり
+    </button>
+
+    <button class="nav-button"
+      onclick="openPage('マイページ')">
+      <svg class="icon">
+        <use href="#i-user"/>
+      </svg>
+      マイページ
+    </button>
+
+  </nav>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- 起動時のエラー監視 -->
+
+  <script>
+
+    window.addEventListener("error", function(event) {
+
+      const loading =
+        document.getElementById("loading");
+
+      const box =
+        document.getElementById("error");
+
+      if (loading && !loading.hidden && box) {
+
+        loading.hidden = true;
+        box.hidden = false;
+
+        box.textContent =
+          "アプリの起動に失敗しました：" +
+          (event.message || "起動エラー");
+
+      }
+
+    });
+
+    setTimeout(function() {
+
+      const loading =
+        document.getElementById("loading");
+
+      const box =
+        document.getElementById("error");
+
+      if (loading && !loading.hidden && box) {
+
+        box.hidden = false;
+
+        box.textContent =
+          "読み込みに時間がかかっています。" +
+          "通信環境を確認し、" +
+          "必要に応じてページを再読み込みしてください。";
+
+      }
+
+    }, 30000);
+
+  </script>
+
+  <!-- アプリ本体 -->
+
+  <script>
+
+    let homeData = null;
+    let toastTimer;
+    let authToken = "";
+    let membersRequestId = 0;
+
+    const SESSION_STORAGE_KEY =
+      "tripBloomSessionV2";
+
+    const APP_URL = new URL("./", window.location.href).href;
+
+
+    // アプリ起動時の処理
+
+    function loadHome() {
+
+      document.querySelector(".bottom-nav")
+        .hidden = true;
+
+      document.querySelector(".settings")
+        .hidden = true;
+
+      let savedToken = "";
+
+      try {
+
+        localStorage.removeItem("tripBloomAuth");
+
+        savedToken =
+          localStorage.getItem(
+            SESSION_STORAGE_KEY
+          ) || "";
+
+      } catch (error) {
+
+        savedToken = "";
+
+      }
+
+      if (savedToken) {
+
+        authToken = savedToken;
+
+        requestHome(savedToken, true);
+
+      } else {
+
+        showLogin();
+
+      }
+
+    }
+
+
+    // メンバー画面のリセット
+
+    function resetMembersPage() {
+
+      membersRequestId++;
+
+      document.getElementById("membersPage")
+        .hidden = true;
+
+      document.getElementById("memberList")
+        .textContent = "";
+
+      document.getElementById("inviteCard")
+        .hidden = true;
+
+      document.getElementById("inviteLink")
+        .value = "";
+
+      document.getElementById("inviteExpiresAt")
+        .textContent = "";
+
+      document.getElementById("inviteButton")
+        .hidden = true;
+
+      document.getElementById("inviteButton")
+        .disabled = false;
+
+      document.getElementById("membersError")
+        .hidden = true;
+
+    }
+
+
+    // ログイン画面の表示
+
+    function showLogin(message = "") {
+
+      resetMembersPage();
+
+      document.getElementById("loading")
+        .hidden = true;
+
+      document.getElementById("home")
+        .hidden = true;
+
+      document.getElementById("error")
+        .hidden = true;
+
+      document.getElementById("loginScreen")
+        .hidden = false;
+
+      document.querySelector(".bottom-nav")
+        .hidden = true;
+
+      document.querySelector(".settings")
+        .hidden = true;
+
+      const errorBox =
+        document.getElementById("loginError");
+
+      errorBox.textContent = message;
+      errorBox.hidden = !message;
+
+      const button =
+        document.getElementById("loginButton");
+
+      button.disabled = false;
+      button.textContent = "ログイン";
+
+    }
+
+
+    // 認証キーによるログイン
+
+    function handleLogin(event) {
+
+      event.preventDefault();
+
+      const token = document
+        .getElementById("loginToken")
+        .value.trim();
+
+      if (!/^[a-f0-9]{64}$/i.test(token)) {
+
+        showLogin(
+          "認証キーを正しく入力してください。"
+        );
+
+        return;
+
+      }
+
+      const remember = document
+        .getElementById("rememberLogin")
+        .checked;
+
+      const button =
+        document.getElementById("loginButton");
+
+      button.disabled = true;
+      button.textContent = "認証中...";
+
+      document.getElementById("loginError")
+        .hidden = true;
+
+      tripBloomApi()
+
+        .withSuccessHandler(function(result) {
+
+          authToken = result.sessionToken;
+
+          document.getElementById("loginToken")
+            .value = "";
+
+          document.getElementById("loginToken")
+            .type = "password";
+
+          requestHome(authToken, remember);
+
+        })
+
+        .withFailureHandler(function(error) {
+
+          authToken = "";
+
+          showLogin(
+            error.message ||
+            "ログインできませんでした。"
+          );
+
+        })
+
+        .loginWithKey(token, remember);
+
+    }
+
+
+    // セッションを使って旅行情報を取得
+
+    function requestHome(token, remember) {
+
+      tripBloomApi()
+
+        .withSuccessHandler(function(data) {
+
+          if (token !== authToken) {
+            return;
+          }
+
+          try {
+
+            renderHome(data);
+
+            let storageFailed = false;
+
+            try {
+
+              if (remember) {
+
+                localStorage.setItem(
+                  SESSION_STORAGE_KEY,
+                  token
+                );
+
+              } else {
+
+                localStorage.removeItem(
+                  SESSION_STORAGE_KEY
+                );
+
+              }
+
+            } catch (error) {
+
+              storageFailed = remember;
+
+            }
+
+            document.getElementById("loginToken")
+              .value = "";
+
+            document.getElementById("loginScreen")
+              .hidden = true;
+
+            document.querySelector(".bottom-nav")
+              .hidden = false;
+
+            document.querySelector(".settings")
+              .hidden = false;
+
+            if (storageFailed) {
+
+              alert(
+                "ログインしましたが、" +
+                "このブラウザではログイン状態を" +
+                "保存できませんでした。"
+              );
+
+            }
+
+          } catch (error) {
+
+            showError(error);
+
+          }
+
+        })
+
+        .withFailureHandler(function(error) {
+
+          if (token !== authToken) {
+            return;
+          }
+
+          if (error && error.network) {
+            homeData = null;
+            showError(error);
+            return;
+          }
+          authToken = "";
+          homeData = null;
+
+          try {
+
+            localStorage.removeItem(
+              SESSION_STORAGE_KEY
+            );
+
+          } catch (e) {}
+
+          showLogin(
+            error.message ||
+            "再度ログインしてください。"
+          );
+
+        })
+
+        .getHomeData(token);
+
+    }
+
+
+    // 認証キーの表示切替
+
+    function togglePassword() {
+
+      const input =
+        document.getElementById("loginToken");
+
+      input.type =
+        input.type === "password"
+          ? "text"
+          : "password";
+
+    }
+
+
+    // 下部ナビゲーションの選択状態
+
+    function updateNavigation_(page) {
+
+      const buttons =
+        document.querySelectorAll(".nav-button");
+
+      const activeIndex =
+        page === "ホーム" ? 0 :
+        page === "行きたい場所" ? 1 : -1;
+
+      buttons.forEach(function(button, index) {
+
+        const active = index === activeIndex;
+
+        button.classList.toggle("active", active);
+
+        if (active) {
+
+          button.setAttribute("aria-current", "page");
+
+        } else {
+
+          button.removeAttribute("aria-current");
+
+        }
+
+      });
+
+    }
+
+
+    // ホーム画面の表示
+
+    function renderHome(data) {
+
+      homeData = data;
+
+      document.getElementById("tripName")
+        .textContent = data.tripName;
+
+      document.getElementById("tripDate")
+        .textContent =
+          String(data.startDate).replace(/-/g, ".") +
+          " — " +
+          String(data.endDate).replace(/-/g, ".");
+
+      document.getElementById("destination")
+        .textContent = data.destination;
+
+      document.getElementById("aiMenu").hidden =
+        data.role !== "admin";
+
+      updateCountdown(
+        data.startDate,
+        data.endDate
+      );
+
+      resetMembersPage();
+
+      document.getElementById("error")
+        .hidden = true;
+
+      document.getElementById("loading")
+        .hidden = true;
+
+      document.getElementById("home")
+        .hidden = false;
+
+      updateNavigation_("ホーム");
+
+    }
+
+
+    // 旅行までのカウントダウン
+
+    function updateCountdown(startDate, endDate) {
+
+      const today = new Intl.DateTimeFormat(
+        "sv-SE",
+        {
+          timeZone: "Asia/Tokyo",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit"
+        }
+      ).format(new Date());
+
+      const diff = Math.round(
+        (Date.parse(startDate) - Date.parse(today))
+        / 86400000
+      );
+
+      const label =
+        document.getElementById("countdownLabel");
+
+      const display =
+        document.getElementById("countdown");
+
+      if (!Number.isFinite(diff)) {
+
+        label.textContent = "旅行日程";
+        display.textContent = "未設定";
+
+      } else if (diff > 0) {
+
+        label.textContent = "出発まで";
+        display.textContent = diff + " days";
+
+      } else if (diff === 0) {
+
+        label.textContent = "いよいよ";
+        display.textContent = "出発日";
+
+      } else if (today <= endDate) {
+
+        label.textContent = "旅行中";
+        display.textContent = "Enjoy";
+
+      } else {
+
+        label.textContent = "旅の思い出";
+        display.textContent = "Memories";
+
+      }
+
+    }
+
+
+    // エラー表示
+
+    function showError(error) {
+
+      resetMembersPage();
+
+      document.getElementById("loading")
+        .hidden = true;
+
+      document.getElementById("home")
+        .hidden = true;
+
+      document.getElementById("loginScreen")
+        .hidden = true;
+
+      document.querySelector(".bottom-nav")
+        .hidden = true;
+
+      document.querySelector(".settings")
+        .hidden = true;
+
+      const box =
+        document.getElementById("error");
+
+      box.hidden = false;
+
+      box.textContent =
+        "読み込みに失敗しました：" +
+        (error.message || String(error)) +
+        "。ページを再読み込みしてください。";
+
+    }
+
+
+    // メニューの画面切替
+
+    function openPage(name) {
+
+      if (!homeData || !authToken) {
+        return;
+      }
+
+      if (
+        name === "設定" ||
+        name === "マイページ"
+      ) {
+
+        openSettings();
+        return;
+
+      }
+
+      if (name === "ホーム") {
+
+        resetMembersPage();
+
+        document.getElementById("home")
+          .hidden = false;
+
+        updateNavigation_("ホーム");
+
+        window.scrollTo(0, 0);
+
+        return;
+
+      }
+
+      if (name === "メンバー") {
+
+        openMembers();
+        return;
+
+      }
+
+      showMemberToast(
+        name + " はこれから実装するよ"
+      );
+
+    }
+
+
+    // 設定メニュー
+
+    function openSettings() {
+
+      const confirmed = confirm(
+        "Trip Bloomからログアウトしますか？"
+      );
+
+      if (confirmed) {
+        logout();
+      }
+
+    }
+
+
+    // サーバー側のセッションを無効化
+
+    function logout() {
+
+      const token = authToken;
+
+      if (!token) {
+
+        clearLoginState();
+        return;
+
+      }
+
+      document.querySelector(".settings")
+        .disabled = true;
+
+      document.querySelectorAll(".nav-button")
+        .forEach(function(button) {
+
+          button.disabled = true;
+
+        });
+
+      tripBloomApi()
+
+        .withSuccessHandler(function() {
+
+          clearLoginState();
+
+        })
+
+        .withFailureHandler(function(error) {
+
+          document.querySelector(".settings")
+            .disabled = false;
+
+          document.querySelectorAll(".nav-button")
+            .forEach(function(button) {
+
+              button.disabled = false;
+
+            });
+
+          alert(
+            "ログアウトできませんでした。" +
+            "通信環境を確認して、" +
+            "もう一度お試しください。"
+          );
+
+        })
+
+        .logoutSession(token);
+
+    }
+
+
+    // 端末のログイン情報を削除
+
+    function clearLoginState() {
+
+      authToken = "";
+      homeData = null;
+
+      let storageFailed = false;
+
+      try {
+
+        localStorage.removeItem(
+          SESSION_STORAGE_KEY
+        );
+
+        localStorage.removeItem(
+          "tripBloomAuth"
+        );
+
+      } catch (error) {
+
+        storageFailed = true;
+
+      }
+
+      document.getElementById("loginToken")
+        .value = "";
+
+      document.getElementById("loginToken")
+        .type = "password";
+
+      document.getElementById("rememberLogin")
+        .checked = false;
+
+      document.querySelector(".settings")
+        .disabled = false;
+
+      document.querySelectorAll(".nav-button")
+        .forEach(function(button) {
+
+          button.disabled = false;
+
+        });
+
+      clearTimeout(toastTimer);
+
+      document.getElementById("toast")
+        .style.display = "none";
+
+      showLogin(
+        storageFailed
+          ? "ログアウトしましたが、端末の保存情報を削除できませんでした。"
+          : ""
+      );
+
+    }
+
+
+    // メンバー画面を開く
+
+    function openMembers() {
+
+      if (!homeData || !authToken) {
+        return;
+      }
+
+      resetMembersPage();
+
+      const requestId = membersRequestId;
+      const token = authToken;
+
+      document.getElementById("home")
+        .hidden = true;
+
+      document.getElementById("membersPage")
+        .hidden = false;
+
+      document.getElementById("inviteButtonLabel")
+        .textContent = "友達を招待する";
+
+      document.getElementById("memberList")
+        .innerHTML =
+          '<div class="member-message">' +
+          '読み込み中...</div>';
+
+      updateNavigation_("メンバー");
+
+      window.scrollTo(0, 0);
+
+      tripBloomApi()
+
+        .withSuccessHandler(function(data) {
+
+          if (
+            requestId !== membersRequestId ||
+            token !== authToken
+          ) {
+            return;
+          }
+
+          try {
+
+            renderMembers(data);
+
+          } catch (error) {
+
+            showMembersError(error);
+
+          }
+
+        })
+
+        .withFailureHandler(function(error) {
+
+          if (
+            requestId !== membersRequestId ||
+            token !== authToken
+          ) {
+            return;
+          }
+
+          document.getElementById("memberList")
+            .textContent = "";
+
+          showMembersError(error);
+
+        })
+
+        .getMembers(
+          token,
+          homeData.tripId
+        );
+
+    }
+
+
+    // メンバー一覧を表示
+
+    function renderMembers(data) {
+
+      const list =
+        document.getElementById("memberList");
+
+      list.textContent = "";
+
+      data.members.forEach(function(member) {
+
+        const row =
+          document.createElement("div");
+
+        row.className = "member-row";
+
+        const avatar =
+          document.createElement("div");
+
+        avatar.className =
+          member.role === "admin"
+            ? "member-avatar"
+            : "member-avatar guest";
+
+        avatar.innerHTML =
+          '<svg class="icon">' +
+          '<use href="#i-user"/>' +
+          '</svg>';
+
+        const info =
+          document.createElement("div");
+
+        info.className = "member-info";
+
+        const name =
+          document.createElement("div");
+
+        name.className = "member-name";
+        name.textContent = member.name;
+
+        const role =
+          document.createElement("div");
+
+        role.className = "member-role";
+
+        role.textContent =
+          member.role === "admin"
+            ? "管理者"
+            : "参加メンバー";
+
+        info.appendChild(name);
+        info.appendChild(role);
+
+        row.appendChild(avatar);
+        row.appendChild(info);
+
+        if (member.isMe) {
+
+          const badge =
+            document.createElement("span");
+
+          badge.className = "member-badge";
+          badge.textContent = "あなた";
+
+          row.appendChild(badge);
+
+        }
+
+        list.appendChild(row);
+
+      });
+
+      document.getElementById("inviteButton")
+        .hidden = !data.canInvite;
+
+    }
+
+
+    // 招待リンクを発行
+
+    function generateInvitation() {
+
+      if (
+        !homeData ||
+        !authToken ||
+        homeData.role !== "admin"
+      ) {
+        return;
+      }
+
+      const requestId = membersRequestId;
+      const token = authToken;
+
+      const button =
+        document.getElementById("inviteButton");
+
+      const label =
+        document.getElementById(
+          "inviteButtonLabel"
+        );
+
+      if (button.disabled) {
+        return;
+      }
+
+      button.disabled = true;
+      label.textContent = "発行中...";
+
+      document.getElementById("membersError")
+        .hidden = true;
+
+      tripBloomApi()
+
+        .withSuccessHandler(function(result) {
+
+          if (
+            requestId !== membersRequestId ||
+            token !== authToken
+          ) {
+            return;
+          }
+
+          const url =
+            APP_URL +
+            "#invite=" +
+            encodeURIComponent(
+              result.inviteToken
+            );
+
+          document.getElementById("inviteLink")
+            .value = url;
+
+          const expiresAt =
+            new Date(result.expiresAt);
+
+          const formatted =
+            new Intl.DateTimeFormat(
+              "ja-JP",
+              {
+                timeZone: "Asia/Tokyo",
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+                hour: "2-digit",
+                minute: "2-digit"
+              }
+            ).format(expiresAt);
+
+          document.getElementById(
+            "inviteExpiresAt"
+          ).textContent =
+            "有効期限：" + formatted;
+
+          document.getElementById("inviteCard")
+            .hidden = false;
+
+          button.disabled = false;
+
+          label.textContent =
+            "新しい招待リンクを発行";
+
+          if (
+            typeof loadInvitationHistory_
+              === "function"
+          ) {
+
+            try {
+
+              loadInvitationHistory_();
+
+            } catch (error) {
+
+              showMembersError(error);
+
+            }
+
+          }
+
+        })
+
+        .withFailureHandler(function(error) {
+
+          if (
+            requestId !== membersRequestId ||
+            token !== authToken
+          ) {
+            return;
+          }
+
+          button.disabled = false;
+
+          label.textContent =
+            "友達を招待する";
+
+          showMembersError(error);
+
+        })
+
+        .createInvitation(
+          token,
+          homeData.tripId
+        );
+
+    }
+
+
+    // 招待リンクをコピー
+
+    async function copyInvitation() {
+
+      const input =
+        document.getElementById("inviteLink");
+
+      if (!input.value) {
+        return;
+      }
+
+      try {
+
+        await navigator.clipboard.writeText(
+          input.value
+        );
+
+        showMemberToast(
+          "招待リンクをコピーしました"
+        );
+
+      } catch (error) {
+
+        input.focus();
+        input.select();
+
+        input.setSelectionRange(
+          0,
+          input.value.length
+        );
+
+        let copied = false;
+
+        try {
+
+          copied =
+            document.execCommand("copy");
+
+        } catch (e) {}
+
+        if (copied) {
+
+          showMemberToast(
+            "招待リンクをコピーしました"
+          );
+
+        } else {
+
+          showMemberToast(
+            "リンクを長押ししてコピーしてください"
+          );
+
+        }
+
+      }
+
+    }
+
+
+    // LINEなどで招待リンクを共有
+
+    async function shareInvitation() {
+
+      const url =
+        document.getElementById("inviteLink")
+          .value;
+
+      if (!url) {
+        return;
+      }
+
+      if (navigator.share) {
+
+        try {
+
+          await navigator.share({
+            title: "Trip Bloom",
+            text: "一緒に旅行を計画しよう！",
+            url: url
+          });
+
+          return;
+
+        } catch (error) {
+
+          if (error.name === "AbortError") {
+            return;
+          }
+
+        }
+
+      }
+
+      await copyInvitation();
+
+    }
+
+
+    // メンバー画面のエラー表示
+
+    function showMembersError(error) {
+
+      const box =
+        document.getElementById("membersError");
+
+      box.textContent =
+        error.message ||
+        "処理に失敗しました。";
+
+      box.hidden = false;
+
+    }
+
+
+    // 操作完了メッセージ
+
+    function showMemberToast(message) {
+
+      const toast =
+        document.getElementById("toast");
+
+      toast.textContent = message;
+      toast.style.display = "block";
+
+      clearTimeout(toastTimer);
+
+      toastTimer = setTimeout(function() {
+
+        toast.style.display = "none";
+
+      }, 2200);
+
+    }
+
+  </script>
+
+
+  <!-- 招待・初回登録機能 -->
+
+  
+<script>
+
+  let currentInviteToken = "";
+  let pendingJoinSession = "";
+  let invitationSubmitting = false;
+
+
+  // 招待リンクの読み取り
+
+  function initializeInvitation() {
+
+    tripBloomLocation_(
+      function(location) {
+
+        try {
+
+          const hash = String(
+            location.hash || ""
+          ).replace(/^#/, "");
+
+          const hashParams =
+            new URLSearchParams(hash);
+
+          const queryParams =
+            location.parameter || {};
+
+          const hasInvite =
+            hashParams.has("invite") ||
+            Object.prototype.hasOwnProperty.call(
+              queryParams,
+              "invite"
+            );
+
+          if (!hasInvite) {
+
+            loadHome();
+            return;
+
+          }
+
+          const token = String(
+            hashParams.get("invite") ||
+            queryParams.invite ||
+            ""
+          ).trim();
+
+          if (!/^[a-f0-9]{64}$/i.test(token)) {
+
+            showInvitationFailure(
+              "招待リンクが正しくありません。"
+            );
+
+            return;
+
+          }
+
+          currentInviteToken = token;
+
+          openInvitationPage(token);
+
+        } catch (error) {
+
+          showError(error);
+
+        }
+      }
+    );
+  }
+
+
+  // 招待画面を開く
+
+  function openInvitationPage(token) {
+
+    [
+      "home",
+      "loginScreen",
+      "membersPage",
+      "invitationPage",
+      "invitationSuccessPage",
+      "error"
+    ].forEach(function(id) {
+
+      document.getElementById(id)
+        .hidden = true;
+
+    });
+
+    document.querySelector(".bottom-nav")
+      .hidden = true;
+
+    document.querySelector(".settings")
+      .hidden = true;
+
+    document.getElementById("loading")
+      .hidden = false;
+
+    tripBloomApi()
+
+      .withSuccessHandler(function(data) {
+
+        if (token !== currentInviteToken) {
+          return;
+        }
+
+        try {
+
+          renderInvitation(data);
+
+        } catch (error) {
+
+          showInvitationFailure(
+            error.message
+          );
+
+        }
+      })
+
+      .withFailureHandler(function(error) {
+
+        showInvitationFailure(
+          error.message ||
+          "招待リンクを確認できませんでした。"
+        );
+
+      })
+
+      .getInvitationInfo(token);
+  }
+
+
+  // 旅行情報を表示
+
+  function renderInvitation(data) {
+
+    document.getElementById(
+      "invitationTripName"
+    ).textContent = data.tripName;
+
+    document.getElementById(
+      "invitationTripDate"
+    ).textContent =
+      String(data.startDate)
+        .replace(/-/g, ".") +
+      " — " +
+      String(data.endDate)
+        .replace(/-/g, ".");
+
+    document.getElementById(
+      "invitationDestination"
+    ).textContent = data.destination;
+
+    document.getElementById(
+      "invitationName"
+    ).value = "";
+
+    document.getElementById(
+      "invitationError"
+    ).hidden = true;
+
+    document.getElementById(
+      "joinTripButton"
+    ).disabled = false;
+
+    document.getElementById(
+      "joinTripButtonLabel"
+    ).textContent = "旅行に参加する";
+
+    document.getElementById("loading")
+      .hidden = true;
+
+    document.getElementById(
+      "invitationPage"
+    ).hidden = false;
+
+    window.scrollTo(0, 0);
+  }
+
+
+  // 旅行への参加登録
+
+  function handleInvitation(event) {
+
+    event.preventDefault();
+
+    if (
+      invitationSubmitting ||
+      !currentInviteToken
+    ) {
+      return;
+    }
+
+    const name = document
+      .getElementById("invitationName")
+      .value.trim();
+
+    if (
+      name.length < 1 ||
+      name.length > 30
+    ) {
+
+      showInvitationFormError(
+        "名前は1〜30文字で入力してください。"
+      );
+
+      return;
+
+    }
+
+    let existingSession = "";
+
+    try {
+
+      existingSession =
+        localStorage.getItem(
+          SESSION_STORAGE_KEY
+        ) || "";
+
+    } catch (error) {}
+
+    if (existingSession) {
+
+      const confirmed = confirm(
+        "この端末には既存のログイン情報があります。" +
+        "\n新しい参加アカウントに切り替えますか？" +
+        "\n元のアカウントに戻るには認証キーが必要です。"
+      );
+
+      if (!confirmed) {
+        return;
+      }
+    }
+
+    invitationSubmitting = true;
+
+    const button =
+      document.getElementById(
+        "joinTripButton"
+      );
+
+    const label =
+      document.getElementById(
+        "joinTripButtonLabel"
+      );
+
+    button.disabled = true;
+
+    label.textContent = "登録中...";
+
+    document.getElementById(
+      "invitationError"
+    ).hidden = true;
+
+    tripBloomApi()
+
+      .withSuccessHandler(function(result) {
+
+        invitationSubmitting = false;
+
+        showInvitationSuccess(result);
+
+      })
+
+      .withFailureHandler(function(error) {
+
+        invitationSubmitting = false;
+
+        button.disabled = false;
+
+        label.textContent =
+          "旅行に参加する";
+
+        showInvitationFormError(
+          error.message ||
+          "登録できませんでした。"
+        );
+
+      })
+
+      .acceptInvitation(
+        currentInviteToken,
+        name
+      );
+  }
+
+
+  // 招待情報をURLから削除
+
+  function clearInvitationUrl() {
+
+    try {
+
+      window.history.replaceState({}, "", window.location.pathname);
+
+    } catch (error) {}
+  }
+
+
+  // 登録完了画面
+
+  function showInvitationSuccess(result) {
+
+    pendingJoinSession =
+      result.sessionToken;
+
+    document.getElementById(
+      "registeredMemberName"
+    ).textContent = result.userName;
+
+    document.getElementById(
+      "registeredMemberKey"
+    ).value = result.memberKey;
+
+    document.getElementById(
+      "memberKeySaved"
+    ).checked = false;
+
+    document.getElementById(
+      "startTripButton"
+    ).disabled = true;
+
+    document.getElementById(
+      "invitationPage"
+    ).hidden = true;
+
+    document.getElementById(
+      "invitationSuccessPage"
+    ).hidden = false;
+
+    currentInviteToken = "";
+
+    clearInvitationUrl();
+
+    window.scrollTo(0, 0);
+  }
+
+
+  // 専用認証キーをコピー
+
+  async function copyMemberKey() {
+
+    const input =
+      document.getElementById(
+        "registeredMemberKey"
+      );
+
+    if (!input.value) {
+      return;
+    }
+
+    try {
+
+      await navigator.clipboard.writeText(
+        input.value
+      );
+
+      showMemberToast(
+        "認証キーをコピーしました"
+      );
+
+    } catch (error) {
+
+      input.focus();
+      input.select();
+
+      input.setSelectionRange(
+        0,
+        input.value.length
+      );
+
+      let copied = false;
+
+      try {
+
+        copied =
+          document.execCommand("copy");
+
+      } catch (e) {}
+
+      showMemberToast(
+        copied
+          ? "認証キーをコピーしました"
+          : "認証キーを長押ししてコピーしてください"
+      );
+
+    }
+  }
+
+
+  // 認証キーの保存確認
+
+  function updateMemberKeyConfirmation() {
+
+    const checked =
+      document.getElementById(
+        "memberKeySaved"
+      ).checked;
+
+    document.getElementById(
+      "startTripButton"
+    ).disabled =
+      !checked || !pendingJoinSession;
+  }
+
+
+  // 登録後の自動ログイン
+
+  function startJoinedTrip() {
+
+    const checked =
+      document.getElementById(
+        "memberKeySaved"
+      ).checked;
+
+    if (!checked || !pendingJoinSession) {
+      return;
+    }
+
+    document.getElementById(
+      "startTripButton"
+    ).disabled = true;
+
+    authToken = pendingJoinSession;
+
+    pendingJoinSession = "";
+
+    homeData = null;
+
+    document.getElementById(
+      "registeredMemberKey"
+    ).value = "";
+
+    document.getElementById(
+      "registeredMemberName"
+    ).textContent = "";
+
+    document.getElementById(
+      "invitationName"
+    ).value = "";
+
+    document.getElementById(
+      "memberKeySaved"
+    ).checked = false;
+
+    document.getElementById(
+      "invitationSuccessPage"
+    ).hidden = true;
+
+    document.getElementById("loading")
+      .hidden = false;
+
+    requestHome(authToken, true);
+  }
+
+
+  // 登録画面のエラー
+
+  function showInvitationFormError(message) {
+
+    const box =
+      document.getElementById(
+        "invitationError"
+      );
+
+    box.textContent = message;
+
+    box.hidden = false;
+  }
+
+
+  // 無効な招待リンク
+
+  function showInvitationFailure(message) {
+
+    currentInviteToken = "";
+
+    [
+      "loading",
+      "home",
+      "loginScreen",
+      "membersPage",
+      "invitationPage",
+      "invitationSuccessPage"
+    ].forEach(function(id) {
+
+      document.getElementById(id)
+        .hidden = true;
+
+    });
+
+    document.querySelector(".bottom-nav")
+      .hidden = true;
+
+    document.querySelector(".settings")
+      .hidden = true;
+
+    const box =
+      document.getElementById("error");
+
+    box.textContent = "";
+
+    box.hidden = false;
+
+    const title =
+      document.createElement("h3");
+
+    title.textContent =
+      "招待リンクを確認できませんでした";
+
+    const description =
+      document.createElement("p");
+
+    description.textContent = message;
+
+    const note =
+      document.createElement("p");
+
+    note.textContent =
+      "初めて参加する場合は、旅行の管理者に" +
+      "新しい招待リンクを発行してもらってください。";
+
+    const button =
+      document.createElement("button");
+
+    button.type = "button";
+
+    button.className = "primary-button";
+
+    button.textContent =
+      "通常のログイン画面へ";
+
+    button.onclick = function() {
+
+      clearInvitationUrl();
+
+      box.hidden = true;
+
+      loadHome();
+
+    };
+
+    box.appendChild(title);
+    box.appendChild(description);
+    box.appendChild(note);
+    box.appendChild(button);
+  }
+
+</script>
+
+
+
+  <!-- 管理者専用機能 -->
+
+  
+<style>
+
+  .member-admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .member-action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: white;
+    color: var(--pink);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .member-action-button .icon {
+    width: 15px;
+    height: 15px;
+  }
+
+  .member-action-button.danger {
+    color: #a44966;
+  }
+
+  .member-action-button:disabled {
+    opacity: .5;
+    cursor: default;
+  }
+
+  .invitation-history {
+    margin-top: 25px;
+  }
+
+  .history-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .history-heading .section-title {
+    margin: 0;
+  }
+
+  .history-list {
+    background: white;
+    border-radius: 22px;
+    padding: 5px 17px;
+  }
+
+  .history-row {
+    padding: 16px 0;
+  }
+
+  .history-row + .history-row {
+    border-top: 1px solid var(--line);
+  }
+
+  .history-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .history-top > .icon {
+    color: var(--pink);
+    flex-shrink: 0;
+  }
+
+  .history-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .history-title {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .history-date {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.9;
+    margin-top: 5px;
+  }
+
+  .history-status {
+    font-size: 11px;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #f1edf2;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .history-status.active {
+    background: #e7f1e9;
+    color: #567b60;
+  }
+
+  .history-status.revoked {
+    background: #f9e7ed;
+    color: #a44966;
+  }
+
+  .admin-key-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 20px;
+    margin-top: 18px;
+  }
+
+</style>
+
+
+<script>
+
+  let adminActionBusy = false;
+  let invitationHistoryRequest = 0;
+
+
+  // 管理画面用のボタンを作成
+
+  function createAdminButton_(
+    label,
+    iconName,
+    danger,
+    handler
+  ) {
+
+    const button =
+      document.createElement("button");
+
+    button.type = "button";
+
+    button.className =
+      "member-action-button" +
+      (danger ? " danger" : "");
+
+    const svg =
+      document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "svg"
+      );
+
+    svg.setAttribute("class", "icon");
+    svg.setAttribute("viewBox", "0 0 24 24");
+
+    const paths = {
+      key: [
+        "M15 7a5 5 0 1 0-5 5",
+        "m10 12-7 7v2h4v-3h3v-3l3-3"
+      ],
+      remove: [
+        "M16 21v-2a7 7 0 0 0-14 0v2",
+        "M18 10h5"
+      ],
+      refresh: [
+        "M20 7v5h-5",
+        "M20 12a8 8 0 1 0-2 6"
+      ],
+      link: [
+        "M10 13a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-2 2",
+        "M14 11a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l2-2"
+      ],
+      close: [
+        "m6 6 12 12",
+        "M18 6 6 18"
+      ]
+    };
+
+    (paths[iconName] || [])
+      .forEach(function(d) {
+
+        const path =
+          document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "path"
+          );
+
+        path.setAttribute("d", d);
+
+        svg.appendChild(path);
+
+      });
+
+    button.appendChild(svg);
+
+    const text =
+      document.createElement("span");
+
+    text.textContent = label;
+
+    button.appendChild(text);
+
+    button.onclick = handler;
+
+    return button;
+  }
+
+
+  // 管理者用の追加画面を作成
+
+  function ensureMemberAdminUI_() {
+
+    if (
+      document.getElementById(
+        "invitationHistory"
+      )
+    ) {
+      return;
+    }
+
+    const page =
+      document.getElementById(
+        "membersPage"
+      );
+
+    const container =
+      document.createElement("section");
+
+    container.id = "invitationHistory";
+
+    container.className =
+      "invitation-history";
+
+    container.hidden = true;
+
+    const heading =
+      document.createElement("div");
+
+    heading.className = "history-heading";
+
+    const title =
+      document.createElement("h2");
+
+    title.className = "section-title";
+
+    title.textContent =
+      "INVITATION HISTORY";
+
+    heading.appendChild(title);
+
+    heading.appendChild(
+      createAdminButton_(
+        "更新",
+        "refresh",
+        false,
+        loadInvitationHistory_
+      )
+    );
+
+    const list =
+      document.createElement("div");
+
+    list.id = "invitationHistoryList";
+
+    list.className = "history-list";
+
+    container.appendChild(heading);
+    container.appendChild(list);
+
+    page.appendChild(container);
+
+    const keyCard =
+      document.createElement("div");
+
+    keyCard.id = "adminKeyCard";
+
+    keyCard.className = "admin-key-card";
+
+    keyCard.hidden = true;
+
+    page.appendChild(keyCard);
+  }
+
+
+  // 管理画面の初期化
+
+  function resetMemberAdminUI_() {
+
+    invitationHistoryRequest++;
+
+    const history =
+      document.getElementById(
+        "invitationHistory"
+      );
+
+    if (history) {
+      history.hidden = true;
+    }
+
+    const list =
+      document.getElementById(
+        "invitationHistoryList"
+      );
+
+    if (list) {
+      list.textContent = "";
+    }
+
+    clearReissuedKey_();
+  }
+
+
+  // 再発行した認証キーを画面から消去
+
+  function clearReissuedKey_() {
+
+    const card =
+      document.getElementById(
+        "adminKeyCard"
+      );
+
+    if (!card) {
+      return;
+    }
+
+    const input =
+      document.getElementById(
+        "reissuedMemberKey"
+      );
+
+    if (input) {
+      input.value = "";
+    }
+
+    card.textContent = "";
+    card.hidden = true;
+  }
+
+
+  // メンバー一覧に管理ボタンを追加
+
+  function enhanceMemberAdminUI_(data) {
+
+    ensureMemberAdminUI_();
+
+    if (
+      data.myRole !== "admin" ||
+      !homeData ||
+      homeData.role !== "admin"
+    ) {
+
+      resetMemberAdminUI_();
+      return;
+
+    }
+
+    const rows = document.querySelectorAll(
+      "#memberList .member-row"
+    );
+
+    data.members.forEach(
+      function(member, index) {
+
+        if (
+          member.role !== "member" ||
+          member.isMe ||
+          !rows[index]
+        ) {
+          return;
+        }
+
+        const info =
+          rows[index].querySelector(
+            ".member-info"
+          );
+
+        if (!info) {
+          return;
+        }
+
+        const actions =
+          document.createElement("div");
+
+        actions.className =
+          "member-admin-actions";
+
+        actions.appendChild(
+          createAdminButton_(
+            "キー再発行",
+            "key",
+            false,
+            function() {
+              requestMemberKey_(member);
+            }
+          )
+        );
+
+        actions.appendChild(
+          createAdminButton_(
+            "参加解除",
+            "remove",
+            true,
+            function() {
+              requestRemoveMember_(member);
+            }
+          )
+        );
+
+        info.appendChild(actions);
+
+      }
+    );
+
+    document.getElementById(
+      "invitationHistory"
+    ).hidden = false;
+
+    loadInvitationHistory_();
+  }
+
+
+  // 現在の管理画面か確認
+
+  function isCurrentAdminPage_(
+    token,
+    tripId,
+    requestId
+  ) {
+
+    return (
+      token === authToken &&
+      homeData &&
+      homeData.role === "admin" &&
+      String(homeData.tripId) ===
+        String(tripId) &&
+      requestId === membersRequestId &&
+      !document.getElementById(
+        "membersPage"
+      ).hidden
+    );
+  }
+
+
+  // 管理操作中のボタン制御
+
+  function setAdminActionBusy_(busy) {
+
+    adminActionBusy = busy;
+
+    document.querySelectorAll(
+      "#membersPage .member-action-button"
+    ).forEach(function(button) {
+
+      button.disabled = busy;
+
+    });
+  }
+
+
+  // 日付表示
+
+  function formatAdminDate_(value) {
+
+    const date = new Date(value);
+
+    if (!Number.isFinite(date.getTime())) {
+      return "不明";
+    }
+
+    return new Intl.DateTimeFormat(
+      "ja-JP",
+      {
+        timeZone: "Asia/Tokyo",
+        month: "long",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      }
+    ).format(date);
+  }
+
+
+  // 招待履歴を取得
+
+  function loadInvitationHistory_() {
+
+    if (
+      !homeData ||
+      !authToken ||
+      homeData.role !== "admin"
+    ) {
+      return;
+    }
+
+    const token = authToken;
+    const tripId = homeData.tripId;
+    const pageRequest = membersRequestId;
+
+    const requestId =
+      ++invitationHistoryRequest;
+
+    const list =
+      document.getElementById(
+        "invitationHistoryList"
+      );
+
+    list.textContent = "読み込み中...";
+
+    tripBloomApi()
+
+      .withSuccessHandler(function(data) {
+
+        if (
+          requestId !== invitationHistoryRequest ||
+          !isCurrentAdminPage_(
+            token,
+            tripId,
+            pageRequest
+          )
+        ) {
+          return;
+        }
+
+        renderInvitationHistory_(data);
+
+      })
+
+      .withFailureHandler(function(error) {
+
+        if (
+          requestId !== invitationHistoryRequest ||
+          !isCurrentAdminPage_(
+            token,
+            tripId,
+            pageRequest
+          )
+        ) {
+          return;
+        }
+
+        list.textContent =
+          "招待履歴を取得できませんでした。";
+
+        showMembersError(error);
+
+      })
+
+      .getInvitations(token, tripId);
+  }
+
+
+  // 招待履歴の表示
+
+  function renderInvitationHistory_(data) {
+
+    const list =
+      document.getElementById(
+        "invitationHistoryList"
+      );
+
+    list.textContent = "";
+
+    if (!data.length) {
+
+      list.textContent =
+        "まだ招待履歴はありません。";
+
+      return;
+    }
+
+    const statusLabels = {
+      active: "有効",
+      used: "使用済み",
+      expired: "期限切れ",
+      revoked: "取消済み",
+      processing: "処理中"
+    };
+
+    data.forEach(function(item) {
+
+      const row =
+        document.createElement("div");
+
+      row.className = "history-row";
+
+      const top =
+        document.createElement("div");
+
+      top.className = "history-top";
+
+      const info =
+        document.createElement("div");
+
+      info.className = "history-info";
+
+      const title =
+        document.createElement("div");
+
+      title.className = "history-title";
+
+      title.textContent = "招待リンク";
+
+      const date =
+        document.createElement("div");
+
+      date.className = "history-date";
+
+      date.textContent =
+        "発行：" +
+        formatAdminDate_(item.createdAt) +
+        " ／ 期限：" +
+        formatAdminDate_(item.expiresAt);
+
+      const status =
+        document.createElement("span");
+
+      status.className =
+        "history-status";
+
+      if (item.status === "active") {
+        status.classList.add("active");
+      }
+
+      if (item.status === "revoked") {
+        status.classList.add("revoked");
+      }
+
+      status.textContent =
+        statusLabels[item.status] ||
+        "不明";
+
+      info.appendChild(title);
+      info.appendChild(date);
+
+      top.appendChild(info);
+      top.appendChild(status);
+
+      row.appendChild(top);
+
+      if (item.status === "active") {
+
+        const actions =
+          document.createElement("div");
+
+        actions.className =
+          "member-admin-actions";
+
+        actions.appendChild(
+          createAdminButton_(
+            "招待を取り消す",
+            "close",
+            true,
+            function() {
+              requestRevokeInvitation_(item);
+            }
+          )
+        );
+
+        row.appendChild(actions);
+
+      }
+
+      list.appendChild(row);
+
+    });
+
+    setAdminActionBusy_(adminActionBusy);
+  }
+
+
+  // 招待リンクの取り消し
+
+  function requestRevokeInvitation_(item) {
+
+    if (
+      adminActionBusy ||
+      !homeData ||
+      homeData.role !== "admin"
+    ) {
+      return;
+    }
+
+    if (!confirm(
+      "この招待リンクを取り消しますか？"
+    )) {
+      return;
+    }
+
+    const token = authToken;
+    const tripId = homeData.tripId;
+    const requestId = membersRequestId;
+
+    setAdminActionBusy_(true);
+
+    tripBloomApi()
+
+      .withSuccessHandler(function() {
+
+        setAdminActionBusy_(false);
+
+        if (!isCurrentAdminPage_(
+          token, tripId, requestId
+        )) {
+          return;
+        }
+
+        document.getElementById(
+          "inviteCard"
+        ).hidden = true;
+
+        document.getElementById(
+          "inviteLink"
+        ).value = "";
+
+        showMemberToast(
+          "招待を取り消しました"
+        );
+
+        loadInvitationHistory_();
+
+      })
+
+      .withFailureHandler(function(error) {
+
+        setAdminActionBusy_(false);
+
+        if (isCurrentAdminPage_(
+          token, tripId, requestId
+        )) {
+          showMembersError(error);
+        }
+
+      })
+
+      .revokeInvitation(
+        token,
+        tripId,
+        item.inviteId
+      );
+  }
+
+
+  // メンバーの参加解除
+
+  function requestRemoveMember_(member) {
+
+    if (
+      adminActionBusy ||
+      !homeData ||
+      homeData.role !== "admin"
+    ) {
+      return;
+    }
+
+    const confirmed = confirm(
+      member.name +
+      "さんの旅行への参加を解除しますか？" +
+      "\n\n過去の旅行データは残りますが、" +
+      "この旅行にはアクセスできなくなります。"
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    const token = authToken;
+    const tripId = homeData.tripId;
+    const requestId = membersRequestId;
+
+    setAdminActionBusy_(true);
+
+    tripBloomApi()
+
+      .withSuccessHandler(function() {
+
+        setAdminActionBusy_(false);
+
+        if (!isCurrentAdminPage_(
+          token, tripId, requestId
+        )) {
+          return;
+        }
+
+        showMemberToast(
+          "メンバーの参加を解除しました"
+        );
+
+        openMembers();
+
+      })
+
+      .withFailureHandler(function(error) {
+
+        setAdminActionBusy_(false);
+
+        if (isCurrentAdminPage_(
+          token, tripId, requestId
+        )) {
+          showMembersError(error);
+        }
+
+      })
+
+      .removeMember(
+        token,
+        tripId,
+        member.userId
+      );
+  }
+
+
+  // 認証キーの再発行
+
+  function requestMemberKey_(member) {
+
+    if (
+      adminActionBusy ||
+      !homeData ||
+      homeData.role !== "admin"
+    ) {
+      return;
+    }
+
+    const confirmed = confirm(
+      member.name +
+      "さんの認証キーを再発行しますか？" +
+      "\n\n現在の認証キーとログイン状態は" +
+      "無効になります。"
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    const token = authToken;
+    const tripId = homeData.tripId;
+    const requestId = membersRequestId;
+
+    clearReissuedKey_();
+
+    setAdminActionBusy_(true);
+
+    tripBloomApi()
+
+      .withSuccessHandler(function(result) {
+
+        setAdminActionBusy_(false);
+
+        if (!isCurrentAdminPage_(
+          token, tripId, requestId
+        )) {
+          return;
+        }
+
+        showReissuedKey_(result);
+
+      })
+
+      .withFailureHandler(function(error) {
+
+        setAdminActionBusy_(false);
+
+        if (isCurrentAdminPage_(
+          token, tripId, requestId
+        )) {
+          showMembersError(error);
+        }
+
+      })
+
+      .reissueMemberKey(
+        token,
+        tripId,
+        member.userId
+      );
+  }
+
+
+  // 再発行した認証キーの表示
+
+  function showReissuedKey_(result) {
+
+    const card =
+      document.getElementById(
+        "adminKeyCard"
+      );
+
+    card.textContent = "";
+
+    const title =
+      document.createElement("h3");
+
+    title.textContent =
+      result.userName +
+      "さんの新しい認証キー";
+
+    const input =
+      document.createElement("textarea");
+
+    input.id = "reissuedMemberKey";
+
+    input.className = "member-key-value";
+
+    input.rows = 3;
+    input.readOnly = true;
+
+    input.value = result.memberKey;
+
+    input.setAttribute(
+      "aria-label",
+      "再発行した認証キー"
+    );
+
+    const note =
+      document.createElement("p");
+
+    note.className = "member-key-warning";
+
+    note.textContent =
+      "この認証キーは本人だけに安全な方法で" +
+      "渡してください。" +
+      "画面を閉じると再表示できません。";
+
+    const copy =
+      document.createElement("button");
+
+    copy.type = "button";
+    copy.className = "primary-button";
+    copy.textContent = "認証キーをコピー";
+
+    copy.onclick = async function() {
+
+      try {
+
+        await navigator.clipboard.writeText(
+          input.value
+        );
+
+        showMemberToast(
+          "認証キーをコピーしました"
+        );
+
+      } catch (error) {
+
+        input.focus();
+        input.select();
+
+        showMemberToast(
+          "選択した認証キーをコピーしてください"
+        );
+
+      }
+    };
+
+    const close =
+      document.createElement("button");
+
+    close.type = "button";
+    close.className = "share-button";
+    close.textContent = "閉じる";
+
+    close.onclick = function() {
+
+      if (confirm(
+        "認証キーの保存・受け渡しは完了しましたか？"
+      )) {
+
+        clearReissuedKey_();
+
+      }
+    };
+
+    card.appendChild(title);
+    card.appendChild(input);
+    card.appendChild(note);
+    card.appendChild(copy);
+    card.appendChild(close);
+
+    card.hidden = false;
+
+    card.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  }
+
+
+  // 既存のメンバー管理画面に接続
+
+  function installMemberAdminUI() {
+
+    ensureMemberAdminUI_();
+
+    const originalRenderMembers =
+      renderMembers;
+
+    renderMembers = function(data) {
+
+      originalRenderMembers(data);
+
+      enhanceMemberAdminUI_(data);
+
+    };
+
+    const originalResetMembers =
+      resetMembersPage;
+
+    resetMembersPage = function() {
+
+      originalResetMembers();
+
+      resetMemberAdminUI_();
+
+    };
+  }
+
+</script>
+
+
+
+
+  <!-- 候補管理機能 -->
+
+  
+<script>
+
+/* ========================================
+   Trip Bloom
+   候補管理・リアクション・画面動作 v2.0 PWA
+======================================== */
+
+const WISH_UI_CATEGORIES = [
+  "すべて",
+  "未分類",
+  "グルメ",
+  "カフェ・パン",
+  "観光",
+  "買い物",
+  "体験",
+  "その他"
+];
+
+const WISH_PRIORITY_LABELS = {
+  1: "気になる",
+  2: "行きたい",
+  3: "絶対行きたい"
+};
+
+const WISH_SOURCE_LABELS = {
+  manual: "手入力",
+  instagram: "Instagram",
+  tiktok: "TikTok",
+  google_maps: "Googleマップ",
+  youtube: "YouTube",
+  tabelog: "食べログ",
+  website: "Webサイト"
+};
+
+let wishItems = [];
+let wishFilter = "すべて";
+let wishPriority = 2;
+let editingWishId = "";
+let wishRequestId = 0;
+let wishEditorVersion = 0;
+let wishPreviewRequestId = 0;
+let wishSaving = false;
+let wishAnalyzing = false;
+let wishLoading = false;
+let wishRefreshing = false;
+let wishListFetchFailed = false;
+// 同じログイン・旅行のタブ内だけで最大60秒保持。永続保存しない。
+const WISH_LIST_CACHE_TTL_MS = 60000;
+let wishListCache_ = null;
+// ホーム表示後の先読み。進行中の通信は候補画面からも再利用する。
+let wishListPrefetch_ = null;
+
+function wishPrefetchContextValid_(entry) {
+  return !!entry && !!homeData && !!authToken &&
+    entry.token === authToken &&
+    entry.tripId === String(homeData.tripId) &&
+    entry.userId === String(homeData.userId);
+}
+
+function prefetchWishList_() {
+  if (!homeData || !authToken || wishMutationBusy_() ||
+      getWishListCache_() || wishPrefetchContextValid_(wishListPrefetch_)) return;
+  const entry = {
+    token: authToken,
+    tripId: String(homeData.tripId),
+    userId: String(homeData.userId),
+    promise: null
+  };
+  wishListPrefetch_ = entry;
+  entry.promise = new Promise(function(resolve) {
+    function finish(data, error) {
+      if (wishListPrefetch_ === entry) {
+        wishListPrefetch_ = null;
+        if (!error && wishPrefetchContextValid_(entry) && data &&
+            Array.isArray(data.wishes) && String(data.tripId) === entry.tripId) {
+          wishListCache_ = {
+            token: entry.token, tripId: entry.tripId, userId: entry.userId,
+            items: data.wishes.slice(), savedAt: Date.now()
+          };
+        }
+      }
+      // 先読み単独の失敗はホーム画面を妨げない。
+      // 一覧がこの通信を待っている場合だけ通常のエラー処理に渡す。
+      resolve({data: data, error: error});
+    }
+    try {
+      tripBloomApi()
+        .withSuccessHandler(function(data) { finish(data, null); })
+        .withFailureHandler(function(error) {
+          finish(null, error || new Error("候補一覧の先読みに失敗しました。"));
+        })
+        .getWishlistData(entry.token, entry.tripId);
+    } catch (error) {
+      finish(null, error);
+    }
+  });
+}
+
+function stopWishRefresh_() {
+  wishRequestId++;
+  wishListPrefetch_ = null;
+  wishRefreshing = false;
+  setWishListLoadingUI_("none");
+}
+function cacheConfirmedWishes_() {
+  if (!homeData || !authToken) return;
+  wishListCache_ = {token:authToken, tripId:String(homeData.tripId), userId:String(homeData.userId), items:wishItems.slice(), savedAt:Date.now()};
+}
+function mergeConfirmedWish_(wish, id) {
+  if (!wish || String(wish.wishId) !== String(id) || String(wish.tripId) !== String(homeData.tripId)) return false;
+  const index = wishItems.findIndex(function(x) { return String(x.wishId) === String(id); });
+  if (index >= 0) wishItems[index] = Object.assign({}, wishItems[index], wish);
+  else if (String(wish.createdBy) === String(homeData.userId)) wishItems.unshift(Object.assign({createdByName:homeData.userName, isMine:true, reactionCount:0, likedByMe:false, canReact:false, reactors:[]},wish));
+  else return false;
+  return true;
+}
+function refreshAfterWishMutation_(patched) {
+  if (patched) { cacheConfirmedWishes_(); loadWishes(true); }
+  else loadWishes(false);
+}
+
+function getWishListCache_() {
+  const cache = wishListCache_;
+  if (!cache || !homeData || !authToken ||
+      cache.token !== authToken ||
+      cache.tripId !== String(homeData.tripId) ||
+      cache.userId !== String(homeData.userId) ||
+      Date.now() - cache.savedAt >= WISH_LIST_CACHE_TTL_MS) {
+    wishListCache_ = null;
+    return null;
+  }
+  return cache;
+}
+
+function wishListReadBusy_() {
+  return wishLoading || wishListFetchFailed;
+}
+
+function setWishListLoadingUI_(mode) {
+  const node = wishElement_("wishLoading");
+  node.hidden = mode === "none";
+  node.textContent = mode === "warm" ? "最新情報を確認中..." : "読み込み中...";
+  node.style.padding = mode === "warm" ? "6px 10px" : "";
+  node.setAttribute("aria-live", "polite");
+}
+let wishDeleting = false;
+let wishReacting = false;
+let wishImageUpdating = false;
+let wishAutoName = "";
+let wishAutoCategory = "";
+let wishAnalyzedUrl = "";
+let wishMetadataResult = null;
+let wishOriginalEditorUrl = "";
+let wishEditorExpectedUpdatedAt_ = undefined;
+let wishNameManuallyEdited = false;
+let wishCategoryManuallyEdited = false;
+
+
+// ========================================
+// 共通処理
+// ========================================
+
+function wishElement_(id) {
+  return document.getElementById(id);
+}
+
+function wishNode_(tag, className, text) {
+  const node = document.createElement(tag);
+
+  if (className) {
+    node.className = className;
+  }
+
+  if (text !== undefined) {
+    node.textContent = String(text);
+  }
+
+  return node;
+}
+
+function wishIcon_(name, filled) {
+  const svg = document.createElementNS(
+    "http://www.w3.org/2000/svg",
+    "svg"
+  );
+
+  svg.setAttribute(
+    "class",
+    filled
+      ? "icon wish-heart-filled"
+      : "icon"
+  );
+
+  svg.setAttribute("aria-hidden", "true");
+
+  const use = document.createElementNS(
+    "http://www.w3.org/2000/svg",
+    "use"
+  );
+
+  use.setAttribute("href", "#wish-i-" + name);
+
+  svg.appendChild(use);
+
+  return svg;
+}
+
+function wishSourceIcon_(source) {
+  const icons = {
+    manual: "edit",
+    instagram: "instagram",
+    tiktok: "tiktok",
+    google_maps: "pin",
+    youtube: "play",
+    tabelog: "food",
+    website: "globe"
+  };
+
+  return icons[source] || "link";
+}
+
+function wishCategoryIcon_(category) {
+  const icons = {
+    "グルメ": "food",
+    "カフェ・パン": "coffee",
+    "観光": "mountain",
+    "買い物": "shopping",
+    "体験": "camera",
+    "その他": "sparkles"
+  };
+
+  return icons[category] || "pin";
+}
+
+function wishSafeUrl_(value) {
+  if (!value) {
+    return "";
+  }
+
+  try {
+    const url = new URL(String(value));
+
+    if (
+      !["https:", "http:"].includes(url.protocol) ||
+      url.username ||
+      url.password
+    ) {
+      return "";
+    }
+
+    return url.href;
+
+  } catch (error) {
+    return "";
+  }
+}
+
+function wishDisplaySource_(source, originalUrl) {
+  try {
+    const host = new URL(originalUrl).hostname
+      .toLowerCase();
+
+    if (
+      host === "tabelog.com" ||
+      host.endsWith(".tabelog.com")
+    ) {
+      return "tabelog";
+    }
+
+  } catch (error) {}
+
+  return source || "website";
+}
+
+function wishErrorMessage_(error) {
+  return error && error.message
+    ? error.message
+    : "処理に失敗しました。";
+}
+
+function showWishError_(id, message) {
+  const box = wishElement_(id);
+
+  box.textContent = message || "";
+  box.hidden = !message;
+}
+
+function wishContextValid_(token, tripId, requestId) {
+  return (
+    authToken === token &&
+    homeData &&
+    String(homeData.tripId) === String(tripId) &&
+    wishRequestId === requestId
+  );
+}
+
+function wishEditorContextValid_(token, tripId, version) {
+  return (
+    authToken === token &&
+    homeData &&
+    String(homeData.tripId) === String(tripId) &&
+    wishEditorVersion === version &&
+    !wishElement_("wishEditor").hidden
+  );
+}
+
+function wishMutationBusy_() {
+  return (
+    wishSaving ||
+    wishDeleting ||
+    wishReacting ||
+    wishImageUpdating
+  );
+}
+
+function wishValidSuggestedName_(value) {
+  const name = String(value || "").trim();
+
+  if (
+    !name ||
+    name === "店舗名未確認" ||
+    name === "店舗名未取得" ||
+    name === "名称未確認" ||
+    name.length > 150 ||
+    /^[=+\-@']/.test(name) ||
+    /[\u0000-\u001F\u007F]/.test(name)
+  ) {
+    return "";
+  }
+
+  return name;
+}
+
+function wishValidSuggestedCategory_(value) {
+  return (
+    WISH_UI_CATEGORIES.includes(value) &&
+    value !== "すべて" &&
+    value !== "未分類"
+  ) ? value : "";
+}
+
+function resetWishMetadataState_() {
+  wishAutoName = "";
+  wishAutoCategory = "";
+  wishAnalyzedUrl = "";
+  wishMetadataResult = null;
+  wishOriginalEditorUrl = "";
+  wishEditorExpectedUpdatedAt_ = undefined;
+  wishNameManuallyEdited = false;
+  wishCategoryManuallyEdited = false;
+}
+
+
+// ========================================
+// 候補画面の初期化
+// ========================================
+
+function resetWishUI_(keepCache = false) {
+  if (!keepCache) {
+    wishListCache_ = null;
+    wishListPrefetch_ = null;
+  }
+  wishRequestId++;
+  wishEditorVersion++;
+  wishPreviewRequestId++;
+
+  wishItems = [];
+  wishFilter = "すべて";
+  wishPriority = 2;
+  editingWishId = "";
+
+  wishSaving = false;
+  wishAnalyzing = false;
+  wishLoading = false;
+  wishRefreshing = false;
+  wishListFetchFailed = false;
+  wishDeleting = false;
+  wishReacting = false;
+  wishImageUpdating = false;
+
+  resetWishMetadataState_();
+
+  wishElement_("wishesPage").hidden = true;
+  wishElement_("wishEditor").hidden = true;
+
+  wishElement_("wishList").textContent = "";
+  wishElement_("wishFilters").textContent = "";
+
+  setWishListLoadingUI_("none");
+  wishElement_("wishEmpty").hidden = true;
+
+  wishElement_("wishSearchInput").value = "";
+  wishElement_("wishSort").value = "newest";
+
+  wishElement_("wishForm").reset();
+  wishElement_("wishLinkPreview").hidden = true;
+
+  showWishError_("wishListError", "");
+  showWishError_("wishFormError", "");
+
+  updateWishStats_();
+  updateWishEditorButtons_();
+}
+
+
+// ========================================
+// 候補一覧を開く
+// ========================================
+
+function openWishes() {
+  if (
+    !homeData ||
+    !authToken ||
+    wishMutationBusy_()
+  ) {
+    return;
+  }
+
+  resetWishUI_(true);
+  resetMembersPage();
+
+  wishElement_("home").hidden = true;
+  wishElement_("wishesPage").hidden = false;
+
+  renderWishFilters_();
+
+  window.scrollTo(0, 0);
+
+  loadWishes(true);
+}
+
+
+// ========================================
+// 候補・リアクション一覧を取得
+// ========================================
+
+function loadWishes(allowCache = false) {
+  if (!homeData || !authToken || wishMutationBusy_()) return;
+
+  const token = authToken;
+  const tripId = homeData.tripId;
+  const userId = String(homeData.userId);
+  const requestId = ++wishRequestId;
+  // 書き込み後の再取得では古いキャッシュを表示しない。
+  if (!allowCache) {
+    wishListCache_ = null;
+    wishListPrefetch_ = null;
+  }
+  const prefetch = allowCache && wishPrefetchContextValid_(wishListPrefetch_)
+    ? wishListPrefetch_ : null;
+  const cache = allowCache ? getWishListCache_() : null;
+
+  wishListFetchFailed = false;
+  wishLoading = !cache;
+  wishRefreshing = !!cache;
+  setWishListLoadingUI_(cache ? "warm" : "cold");
+  showWishError_("wishListError", "");
+  if (cache) {
+    wishItems = cache.items.slice();
+    updateWishStats_();
+    renderWishList();
+  } else {
+    wishItems = [];
+    wishElement_("wishEmpty").hidden = true;
+    wishElement_("wishList").textContent = "";
+    wishElement_("wishResultCount").textContent = "—";
+    updateWishStats_();
+  }
+
+  function stillCurrent() {
+    return wishContextValid_(token, tripId, requestId) &&
+      String(homeData.userId) === userId;
+  }
+
+  function failed(error) {
+    if (!stillCurrent()) return;
+    // 認証・通信の失敗時には古いデータを表示し続けない。
+    wishListCache_ = null;
+    wishLoading = false;
+    wishRefreshing = false;
+    wishListFetchFailed = true;
+    wishItems = [];
+    setWishListLoadingUI_("none");
+    wishElement_("wishList").textContent = "";
+    wishElement_("wishEmpty").hidden = true;
+    wishElement_("wishResultCount").textContent = "—";
+    updateWishStats_();
+    showWishError_("wishListError", wishErrorMessage_(error));
+  }
+
+  function received(data) {
+      if (!stillCurrent()) return;
+      if (!data || !Array.isArray(data.wishes) ||
+          String(data.tripId) !== String(tripId)) {
+        failed(new Error("候補一覧の取得結果が正しくありません。"));
+        return;
+      }
+      wishLoading = false;
+      wishRefreshing = false;
+      setWishListLoadingUI_("none");
+      wishItems = data.wishes;
+      wishListCache_ = {
+        token: token, tripId: String(tripId), userId: userId,
+        items: wishItems.slice(), savedAt: Date.now()
+      };
+      updateWishStats_();
+      renderWishList();
+  }
+
+  if (prefetch) {
+    prefetch.promise.then(function(result) {
+      if (result.error) failed(result.error);
+      else received(result.data);
+    });
+  } else {
+    tripBloomApi()
+      .withSuccessHandler(received)
+      .withFailureHandler(failed)
+      .getWishlistData(token, tripId);
+  }
+}
+
+
+// ========================================
+// 件数の集計
+// ========================================
+
+function updateWishStats_() {
+  wishElement_("wishTotalCount").textContent =
+    wishItems.length;
+
+  wishElement_("wishHighPriorityCount").textContent =
+    wishItems.filter(function(item) {
+      return Number(item.priority) === 3;
+    }).length;
+
+  wishElement_("wishPendingCount").textContent =
+    wishItems.filter(function(item) {
+      return item.researchStatus === "pending";
+    }).length;
+}
+
+
+// ========================================
+// カテゴリフィルター
+// ========================================
+
+function renderWishFilters_() {
+  const container = wishElement_("wishFilters");
+
+  container.textContent = "";
+
+  WISH_UI_CATEGORIES.forEach(function(category) {
+    const button = wishNode_(
+      "button",
+      "wish-filter" +
+        (wishFilter === category ? " active" : ""),
+      category
+    );
+
+    button.type = "button";
+
+    button.setAttribute(
+      "aria-pressed",
+      String(wishFilter === category)
+    );
+
+    button.addEventListener("click", function() {
+      wishFilter = category;
+
+      Array.from(container.children)
+        .forEach(function(child) {
+          const active =
+            child.textContent === category;
+
+          child.classList.toggle("active", active);
+
+          child.setAttribute(
+            "aria-pressed",
+            String(active)
+          );
+        });
+
+      renderWishList();
+    });
+
+    container.appendChild(button);
+  });
+}
+
+
+// ========================================
+// 検索・絞り込み・並び替え
+// ========================================
+
+function normalizeWishSearch_(value) {
+  return String(value || "")
+    .normalize("NFKC")
+    .toLowerCase()
+    .trim();
+}
+
+function renderWishList() {
+  if (wishLoading || wishListFetchFailed) {
+    return;
+  }
+
+  const list = wishElement_("wishList");
+
+  const keyword = normalizeWishSearch_(
+    wishElement_("wishSearchInput").value
+  );
+
+  const sort = wishElement_("wishSort").value;
+
+  const filtered = wishItems.filter(function(item) {
+    const categoryMatched = (
+      wishFilter === "すべて" ||
+      item.category === wishFilter
+    );
+
+    const source = wishDisplaySource_(
+      item.sourceType,
+      item.originalUrl
+    );
+
+    const searchable = normalizeWishSearch_(
+      [
+        item.name,
+        item.memo,
+        item.category,
+        item.createdByName,
+        item.originalUrl,
+        WISH_SOURCE_LABELS[source]
+      ].join(" ")
+    );
+
+    return (
+      categoryMatched &&
+      (!keyword || searchable.includes(keyword))
+    );
+  });
+
+  filtered.sort(function(a, b) {
+    if (sort === "priority") {
+      return (
+        Number(b.priority) - Number(a.priority) ||
+        new Date(b.createdAt).getTime() -
+        new Date(a.createdAt).getTime()
+      );
+    }
+
+    if (sort === "name") {
+      return String(a.name).localeCompare(
+        String(b.name),
+        "ja"
+      );
+    }
+
+    if (sort === "oldest") {
+      return (
+        new Date(a.createdAt).getTime() -
+        new Date(b.createdAt).getTime()
+      );
+    }
+
+    return (
+      new Date(b.createdAt).getTime() -
+      new Date(a.createdAt).getTime()
+    );
+  });
+
+  list.textContent = "";
+
+  wishElement_("wishResultCount").textContent =
+    filtered.length + "件";
+
+  wishElement_("wishEmpty").hidden =
+    filtered.length !== 0;
+
+  if (filtered.length === 0) {
+    const noItems = wishItems.length === 0;
+
+    wishElement_("wishEmptyTitle").textContent =
+      noItems
+        ? "みんなの行きたい場所を集めよう"
+        : "該当する候補がありません";
+
+    wishElement_("wishEmptyDescription").textContent =
+      noItems
+        ? "気になるお店やスポットを登録して、素敵な旅を計画しよう。"
+        : "検索条件やカテゴリを変更してみてください。";
+
+    wishElement_("wishEmptyAddButton").hidden =
+      !noItems;
+
+    return;
+  }
+
+  filtered.forEach(function(item) {
+    list.appendChild(createWishCard_(item));
+  });
+}
+
+
+// ========================================
+// 写真がない場合の表示
+// ========================================
+
+function createWishPlaceholderUI_(item) {
+  const placeholder = wishNode_(
+    "div",
+    "wish-image-placeholder"
+  );
+
+  const content = wishNode_(
+    "div",
+    "wish-image-placeholder-content"
+  );
+
+  const source = wishDisplaySource_(
+    item.sourceType,
+    item.originalUrl
+  );
+
+  const iconName =
+    item.category === "未分類"
+      ? wishSourceIcon_(source)
+      : wishCategoryIcon_(item.category);
+
+  content.appendChild(wishIcon_(iconName));
+
+  content.appendChild(
+    wishNode_(
+      "div",
+      "wish-image-placeholder-label",
+      wishImageRegistered_(item)
+        ? "登録済み・画像表示不可"
+        : getWishCardMetadata_(item) && getWishCardMetadata_(item).imageCandidateUrl
+        ? "画像候補あり・表示未確認"
+        : "写真未登録"
+    )
+  );
+
+  placeholder.appendChild(content);
+
+  return placeholder;
+}
+
+
+// ========================================
+// リアクションボタン
+// ========================================
+
+function createWishReactionButton_(item) {
+  const count = Math.max(
+    0,
+    Number(item.reactionCount) || 0
+  );
+
+  const liked = item.likedByMe === true;
+
+  const canReact = (
+    item.canReact === true &&
+    !item.isMine
+  );
+
+  const button = wishNode_(
+    canReact ? "button" : "span",
+    "wish-reaction-button" +
+      (
+        liked || (item.isMine && count > 0)
+          ? " liked"
+          : ""
+      )
+  );
+
+  button.appendChild(
+    wishIcon_(
+      "heart",
+      liked || (item.isMine && count > 0)
+    )
+  );
+
+  button.appendChild(
+    wishNode_("span", "", count)
+  );
+
+  if (canReact) {
+    button.type = "button";
+    button.disabled = wishMutationBusy_() || wishListReadBusy_();
+
+    button.setAttribute(
+      "aria-pressed",
+      String(liked)
+    );
+
+    button.setAttribute(
+      "aria-label",
+      liked
+        ? "行きたいを取り消す"
+        : "この場所に行きたい"
+    );
+
+    button.title = liked
+      ? "行きたいを取り消す"
+      : "この場所に行きたい";
+
+    button.addEventListener("click", function() {
+      requestWishReaction_(item);
+    });
+
+  } else {
+    button.style.cursor = "default";
+
+    button.setAttribute(
+      "aria-label",
+      "リアクション " + count + "件"
+    );
+
+    button.title =
+      "リアクション " + count + "件";
+  }
+
+  return button;
+}
+
+
+// ========================================
+// リアクションしたメンバーの表示
+// ========================================
+
+function createWishReactionSummary_(item) {
+  const reactors = Array.isArray(item.reactors)
+    ? item.reactors
+    : [];
+
+  if (reactors.length === 0) {
+    return null;
+  }
+
+  const names = reactors.map(function(reactor) {
+    if (
+      homeData &&
+      String(reactor.userId) ===
+        String(homeData.userId)
+    ) {
+      return "あなた";
+    }
+
+    return String(
+      reactor.name || "名前未設定"
+    );
+  });
+
+  const summary = wishNode_("div", "");
+
+  summary.style.display = "flex";
+  summary.style.alignItems = "flex-start";
+  summary.style.gap = "6px";
+  summary.style.padding = "10px 12px";
+  summary.style.marginTop = "8px";
+  summary.style.borderRadius = "12px";
+  summary.style.background = "var(--bg)";
+  summary.style.color = "var(--pink)";
+  summary.style.fontSize = "12px";
+  summary.style.lineHeight = "1.5";
+
+  const icon = wishIcon_("heart", true);
+
+  icon.style.width = "16px";
+  icon.style.height = "16px";
+  icon.style.flexShrink = "0";
+
+  summary.appendChild(icon);
+
+  const label = wishNode_(
+    "span",
+    "",
+    names.join("、") + " も行きたい！"
+  );
+
+  label.style.overflowWrap = "anywhere";
+
+  summary.appendChild(label);
+
+  return summary;
+}
+
+
+// ========================================
+// リアクションの登録・取り消し
+// ========================================
+
+function requestWishReaction_(item) {
+  if (
+    !homeData ||
+    !authToken ||
+    wishMutationBusy_() ||
+    wishListReadBusy_() ||
+    wishElement_("wishesPage").hidden ||
+    item.isMine ||
+    item.canReact !== true
+  ) {
+    return;
+  }
+
+  const token = authToken;
+  const tripId = homeData.tripId;
+  stopWishRefresh_();
+  const requestId = wishRequestId;
+
+  const liked = item.likedByMe !== true;
+
+  wishListCache_ = null;
+  wishReacting = true;
+  const before = wishItems.slice();
+  const me = String(homeData.userId);
+  const reactors = (item.reactors || []).filter(function(r){return String(r.userId) !== me;});
+  if (liked) reactors.push({userId:me, name:homeData.userName || "名前未設定"});
+  wishItems = wishItems.map(function(x){return x.wishId === item.wishId ? Object.assign({}, x, {likedByMe:liked, reactors:reactors, reactionCount:reactors.length}) : x;});
+
+  showWishError_("wishListError", "");
+
+  renderWishList();
+
+  tripBloomApi()
+
+    .withSuccessHandler(function(result) {
+      if (
+        !wishContextValid_(token, tripId, requestId)
+      ) {
+        return;
+      }
+
+      wishReacting = false;
+
+      showMemberToast(
+        liked
+          ? "行きたい！を追加しました"
+          : "リアクションを取り消しました"
+      );
+
+      refreshAfterWishMutation_(true);
+    })
+
+    .withFailureHandler(function(error) {
+      if (
+        !wishContextValid_(token, tripId, requestId)
+      ) {
+        return;
+      }
+
+      wishReacting = false;
+      wishItems = before;
+      renderWishList();
+
+      showWishError_(
+        "wishListError",
+        wishErrorMessage_(error)
+      );
+    })
+
+    .setWishReaction(
+      token,
+      tripId,
+      item.wishId,
+      liked
+    );
+}
+
+
+
+// ========================================
+// 保存済みの店舗情報
+// ========================================
+
+function getWishCardMetadata_(item) {
+  const data = item.metadata;
+  return data && typeof data === "object" &&
+    data.originalUrl === item.originalUrl ? data : null;
+}
+
+function wishMetadataDate_(value) {
+  if (!value) return "";
+  const date = new Date(value);
+  if (!Number.isFinite(date.getTime())) return "";
+  return new Intl.DateTimeFormat("ja-JP", {
+    timeZone: "Asia/Tokyo",
+    year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit"
+  }).format(date);
+}
+
+function wishImageRegistered_(item) {
+  const data = getWishCardMetadata_(item);
+  return !!(data && data.imageCandidateUrl &&
+    data.imageUsageStatus === "approved" &&
+    item.imageUrl === data.imageCandidateUrl);
+}
+
+function createWishImageControls_(item) {
+  const data = getWishCardMetadata_(item);
+  if (!data || !data.imageCandidateUrl) return null;
+  const registered = wishImageRegistered_(item);
+  const box = wishNode_("div", "wish-metadata");
+  const source = wishSafeUrl_(item.originalUrl);
+  if (source) {
+    const link = wishNode_("a", "wish-original-link", "写真の出典・利用条件を確認");
+    link.href = source;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    box.appendChild(link);
+  }
+  const candidate = wishSafeUrl_(data.imageCandidateUrl);
+  if (candidate && candidate.startsWith("https:")) {
+    const link = wishNode_("a", "wish-original-link", "画像候補を別タブで確認");
+    link.href = candidate;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    box.appendChild(link);
+  }
+  box.appendChild(wishNode_("div", "wish-field-note",
+    "利用許可を確認できた写真のみ登録してください。"));
+  const conflict = !!item.imageUrl && item.imageUrl !== data.imageCandidateUrl;
+  if (conflict) {
+    box.appendChild(wishNode_("div", "wish-field-note", "別の登録画像があるため上書きできません。"));
+    return box;
+  }
+  const actions = wishNode_("div", "wish-card-actions");
+  const button = wishNode_("button", "wish-action-button");
+  button.type = "button";
+  button.disabled = wishMutationBusy_() || wishListReadBusy_() ||
+    (!registered && (!source || !candidate || !candidate.startsWith("https:"))) ||
+    typeof data.fetchedAt !== "string" || !data.fetchedAt;
+  button.appendChild(wishIcon_(registered ? "trash" : "camera"));
+  button.appendChild(wishNode_("span", "", registered ? "写真を解除" : "写真を登録"));
+  button.addEventListener("click", function() {
+    requestWishImageApproval_(item, !registered);
+  });
+  actions.appendChild(button);
+  box.appendChild(actions);
+  return box;
+}
+
+function requestWishImageApproval_(item, approved) {
+  if (!homeData || !authToken || wishMutationBusy_() || wishListReadBusy_() ||
+      wishElement_("wishesPage").hidden) return;
+  const data = getWishCardMetadata_(item);
+  if (!data || !data.imageCandidateUrl || typeof data.fetchedAt !== "string" ||
+      !data.fetchedAt || (item.imageUrl && item.imageUrl !== data.imageCandidateUrl)) return;
+  if (!window.confirm(approved
+    ? "出典サイトの利用条件を確認し、この写真を旅行メンバーと共有する許可があることを確認しましたか？"
+    : "この写真の登録を解除しますか？")) return;
+  const token = authToken;
+  const tripId = homeData.tripId;
+  stopWishRefresh_();
+  const requestId = wishRequestId;
+  wishListCache_ = null;
+  wishImageUpdating = true;
+  showWishError_("wishListError", "");
+  renderWishList();
+  tripBloomApi()
+    .withSuccessHandler(function(result) {
+      if (!wishContextValid_(token, tripId, requestId)) return;
+      wishImageUpdating = false;
+      showMemberToast(approved ? "写真を登録しました" : "写真を解除しました");
+      refreshAfterWishMutation_(mergeConfirmedWish_(result && result.wish, item.wishId));
+    })
+    .withFailureHandler(function(error) {
+      if (!wishContextValid_(token, tripId, requestId)) return;
+      wishImageUpdating = false;
+      renderWishList();
+      showWishError_("wishListError", wishErrorMessage_(error));
+    })
+    .setWishImageApproval(token, tripId, item.wishId,
+      data.imageCandidateUrl, data.fetchedAt, approved);
+}
+
+function createWishMetadataUI_(item) {
+  const data = getWishCardMetadata_(item);
+  if (!data) return null;
+
+  const details = wishNode_("details", "wish-metadata");
+  details.appendChild(
+    wishNode_("summary", "wish-metadata-summary", "店舗情報")
+  );
+
+  function addRow(icon, label, value) {
+    const row = wishNode_("div", "wish-metadata-row");
+    row.appendChild(wishIcon_(icon));
+    row.appendChild(wishNode_("span", "", label + "：" + value));
+    details.appendChild(row);
+  }
+
+  if (data.description) {
+    details.appendChild(wishNode_(
+      "div", "wish-metadata-description", data.description
+    ));
+  }
+
+  addRow("pin", "住所", data.address || "未取得");
+  addRow("globe", "情報取得元",
+    data.sourceLabel ||
+    WISH_SOURCE_LABELS[wishDisplaySource_(item.sourceType, item.originalUrl)] ||
+    "Webサイト");
+
+  const fetchedAt = wishMetadataDate_(data.fetchedAt);
+  if (fetchedAt) addRow("clock", "取得日時", fetchedAt);
+
+  addRow("camera", "写真",
+    data.imageCandidateUrl
+      ? (wishImageRegistered_(item)
+          ? "登録済み" : "画像候補あり・表示未確認")
+      : (item.imageUrl ? "登録済み" : "未取得"));
+
+  const notes = [];
+  if (data.nameConflict === true) {
+    notes.push("サイト内で店舗名の表記が異なります。正式名称は未確認です。");
+  } else if (data.officialNameVerified !== true) {
+    notes.push("正式名称は未確認です。");
+  }
+  if (data.metadataStatus === "host_not_approved") {
+    notes.push("直接取得の対象外です。");
+  } else if (data.metadataStatus === "multiple_businesses") {
+    notes.push("複数の店舗情報が見つかりました。店舗の特定が必要です。");
+  } else if (
+    ["fetch_failed", "redirect_not_followed", "unsupported_content",
+     "page_too_large"].includes(data.metadataStatus) ||
+    /^http_error_/.test(data.metadataStatus || "")
+  ) {
+    notes.push("サイト情報を取得できませんでした。");
+  }
+  notes.push("取得情報は候補です。営業時間などの詳細は別途確認します。");
+
+  details.appendChild(wishNode_(
+    "div", "wish-metadata-note", notes.join(" ")
+  ));
+  return details;
+}
+
+// ========================================
+// 候補カードの作成
+// ========================================
+
+function createWishCard_(item) {
+  const card = wishNode_("article", "wish-card");
+
+  const imageArea = wishNode_(
+    "div",
+    "wish-card-image"
+  );
+
+  const metadata = getWishCardMetadata_(item);
+  const candidateIsUnreviewed = metadata &&
+    metadata.imageCandidateUrl &&
+    wishSafeUrl_(metadata.imageCandidateUrl) === wishSafeUrl_(item.imageUrl) &&
+    metadata.imageUsageStatus !== "approved";
+  const imageUrl = candidateIsUnreviewed ? "" : wishSafeUrl_(item.imageUrl);
+
+  if (imageUrl && imageUrl.startsWith("https:")) {
+    const img = document.createElement("img");
+
+    img.alt = String(item.name || "店舗写真");
+    img.loading = "lazy";
+    img.referrerPolicy = "no-referrer";
+
+    img.addEventListener("error", function() {
+      imageArea.textContent = "";
+
+      imageArea.appendChild(
+        createWishPlaceholderUI_(item)
+      );
+    });
+
+    img.src = imageUrl;
+
+    imageArea.appendChild(img);
+
+    imageArea.appendChild(wishNode_(
+      "span", "wish-image-credit",
+      metadata && metadata.imageUsageStatus === "approved" &&
+      wishSafeUrl_(metadata.imageCandidateUrl) === imageUrl
+        ? (metadata.sourceLabel || "登録画像")
+        : "登録画像"
+    ));
+
+  } else {
+    imageArea.appendChild(
+      createWishPlaceholderUI_(item)
+    );
+  }
+
+  card.appendChild(imageArea);
+
+  const body = wishNode_("div", "wish-card-body");
+  const top = wishNode_("div", "wish-card-top");
+
+  top.appendChild(
+    wishNode_(
+      "span",
+      "wish-category",
+      item.category || "未分類"
+    )
+  );
+
+  const displaySource = wishDisplaySource_(
+    item.sourceType,
+    item.originalUrl
+  );
+
+  const source = wishNode_("span", "wish-source");
+
+  source.appendChild(
+    wishIcon_(wishSourceIcon_(displaySource))
+  );
+
+  source.appendChild(
+    wishNode_(
+      "span",
+      "",
+      WISH_SOURCE_LABELS[displaySource] ||
+      "Webサイト"
+    )
+  );
+
+  top.appendChild(source);
+  body.appendChild(top);
+
+  body.appendChild(
+    wishNode_(
+      "h2",
+      "wish-card-name",
+      item.name || "名称未設定"
+    )
+  );
+
+
+  // 行きたい度
+
+  const priority = wishNode_("div", "wish-priority");
+
+  for (let i = 1; i <= 3; i++) {
+    priority.appendChild(
+      wishIcon_(
+        "heart",
+        i <= Number(item.priority)
+      )
+    );
+  }
+
+  priority.appendChild(
+    wishNode_(
+      "span",
+      "wish-priority-label",
+      WISH_PRIORITY_LABELS[item.priority] || ""
+    )
+  );
+
+  body.appendChild(priority);
+
+
+  // メモ
+
+  if (item.memo) {
+    body.appendChild(
+      wishNode_(
+        "div",
+        "wish-card-memo",
+        item.memo
+      )
+    );
+  }
+
+
+  // 保存済み店舗情報
+
+  const metadataUI = createWishMetadataUI_(item);
+  if (metadataUI) body.appendChild(metadataUI);
+  const imageControls = createWishImageControls_(item);
+  if (imageControls) body.appendChild(imageControls);
+
+  // リサーチ状況
+
+  const completed =
+    item.researchStatus === "completed";
+
+  const research = wishNode_(
+    "div",
+    "wish-research-status" +
+      (completed ? " completed" : "")
+  );
+
+  research.appendChild(
+    wishIcon_(completed ? "check" : "clock")
+  );
+
+  research.appendChild(
+    wishNode_(
+      "span",
+      "",
+      completed
+        ? "リサーチ済み"
+        : "リサーチ待ち"
+    )
+  );
+
+  body.appendChild(research);
+
+
+  // 元のリンク
+
+  const originalUrl = wishSafeUrl_(item.originalUrl);
+
+  if (originalUrl) {
+    const link = wishNode_(
+      "a",
+      "wish-original-link"
+    );
+
+    link.href = originalUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+    link.appendChild(wishIcon_("external"));
+
+    link.appendChild(
+      wishNode_("span", "", "元のリンクを開く")
+    );
+
+    body.appendChild(link);
+  }
+
+
+  // 登録者・リアクション
+
+  const footer = wishNode_(
+    "div",
+    "wish-card-footer"
+  );
+
+  const creator = wishNode_("div", "wish-creator");
+
+  creator.appendChild(wishIcon_("user"));
+
+  creator.appendChild(
+    wishNode_(
+      "span",
+      "",
+      "登録者：" +
+      (
+        item.isMine
+          ? "自分"
+          : item.createdByName || "名前未設定"
+      )
+    )
+  );
+
+  footer.appendChild(creator);
+
+  footer.appendChild(
+    createWishReactionButton_(item)
+  );
+
+  body.appendChild(footer);
+
+
+  // リアクションした人
+
+  const reactionSummary =
+    createWishReactionSummary_(item);
+
+  if (reactionSummary) {
+    body.appendChild(reactionSummary);
+  }
+
+
+  // 編集・削除
+
+  const actions = wishNode_(
+    "div",
+    "wish-card-actions"
+  );
+
+  const editButton = wishNode_(
+    "button",
+    "wish-action-button"
+  );
+
+  editButton.type = "button";
+  editButton.disabled = wishMutationBusy_() || wishListReadBusy_();
+
+  editButton.appendChild(wishIcon_("edit"));
+
+  editButton.appendChild(
+    wishNode_("span", "", "編集")
+  );
+
+  editButton.addEventListener("click", function() {
+    openWishEditor(item);
+  });
+
+  const deleteButton = wishNode_(
+    "button",
+    "wish-action-button danger"
+  );
+
+  deleteButton.type = "button";
+  deleteButton.disabled = wishMutationBusy_() || wishListReadBusy_();
+
+  deleteButton.appendChild(wishIcon_("trash"));
+
+  deleteButton.appendChild(
+    wishNode_("span", "", "削除")
+  );
+
+  deleteButton.addEventListener("click", function() {
+    requestDeleteWish_(item);
+  });
+
+  actions.appendChild(editButton);
+  actions.appendChild(deleteButton);
+
+  body.appendChild(actions);
+  card.appendChild(body);
+
+  return card;
+}
+
+
+// ========================================
+// 登録・編集画面を開く
+// ========================================
+
+function openWishEditor(item) {
+  if (
+    !homeData ||
+    !authToken ||
+    wishMutationBusy_() ||
+    wishListReadBusy_()
+  ) {
+    return;
+  }
+
+  stopWishRefresh_();
+  wishEditorVersion++;
+  wishPreviewRequestId++;
+
+  editingWishId = item
+    ? String(item.wishId)
+    : "";
+
+  wishSaving = false;
+  wishAnalyzing = false;
+
+  resetWishMetadataState_();
+  wishEditorExpectedUpdatedAt_ = item ? String(item.updatedAt || "") : undefined;
+
+  wishElement_("wishForm").reset();
+
+  wishElement_("wishLinkPreview").hidden = true;
+
+  showWishError_("wishFormError", "");
+
+  wishElement_("wishUrl").value =
+    item ? item.originalUrl || "" : "";
+
+  wishOriginalEditorUrl =
+    wishElement_("wishUrl").value.trim();
+
+  wishElement_("wishName").value =
+    item ? item.name || "" : "";
+
+  wishElement_("wishCategory").value =
+    item ? item.category || "未分類" : "未分類";
+
+  wishElement_("wishMemo").value =
+    item ? item.memo || "" : "";
+
+  setWishPriority(
+    item ? Number(item.priority) || 2 : 2
+  );
+
+  wishElement_("wishEditorTitle").textContent =
+    item ? "候補を編集" : "気になる場所を追加";
+
+  wishElement_("wishFormHeading").textContent =
+    item ? "EDIT YOUR WISHLIST" : "ADD YOUR WISHLIST";
+
+  wishElement_("wishesPage").hidden = true;
+  wishElement_("wishEditor").hidden = false;
+
+  updateWishEditorButtons_();
+
+  window.scrollTo(0, 0);
+}
+
+
+// ========================================
+// 登録・編集画面を閉じる
+// ========================================
+
+function closeWishEditor() {
+  if (wishSaving) {
+    return;
+  }
+
+  wishEditorVersion++;
+  wishPreviewRequestId++;
+
+  wishAnalyzing = false;
+  editingWishId = "";
+
+  resetWishMetadataState_();
+
+  wishElement_("wishEditor").hidden = true;
+  wishElement_("wishesPage").hidden = false;
+
+  wishElement_("wishForm").reset();
+  wishElement_("wishLinkPreview").hidden = true;
+
+  showWishError_("wishFormError", "");
+
+  updateWishEditorButtons_();
+
+  window.scrollTo(0, 0);
+}
+
+
+// ========================================
+// ハート・優先度
+// ========================================
+
+function setWishPriority(value) {
+  if (![1, 2, 3].includes(Number(value))) {
+    return;
+  }
+
+  wishPriority = Number(value);
+
+  document.querySelectorAll(
+    "#wishEditor .wish-heart-button"
+  ).forEach(function(button) {
+    const selected =
+      Number(button.dataset.priority) <=
+      wishPriority;
+
+    button.classList.toggle(
+      "selected",
+      selected
+    );
+
+    button.setAttribute(
+      "aria-pressed",
+      String(selected)
+    );
+  });
+
+  wishElement_("wishPriorityDescription")
+    .textContent =
+      WISH_PRIORITY_LABELS[wishPriority];
+}
+
+
+// ========================================
+// フォームのボタン状態
+// ========================================
+
+function updateWishEditorButtons_() {
+  wishElement_("wishSaveButton").disabled =
+    wishSaving || wishAnalyzing;
+
+  wishElement_("wishCancelButton").disabled =
+    wishSaving;
+
+  wishElement_("wishAnalyzeButton").disabled =
+    wishSaving ||
+    wishAnalyzing ||
+    !wishElement_("wishUrl").value.trim();
+
+  wishElement_("wishSaveButtonLabel").textContent =
+    wishSaving
+      ? "保存中..."
+      : editingWishId
+        ? "変更を保存する"
+        : "候補に追加する";
+
+  wishElement_("wishAnalyzeButtonLabel")
+    .textContent =
+      wishAnalyzing
+        ? "解析中..."
+        : "リンク情報を取得する";
+
+  [
+    "wishUrl",
+    "wishName",
+    "wishCategory",
+    "wishMemo"
+  ].forEach(function(id) {
+    wishElement_(id).disabled = wishSaving;
+  });
+
+  document.querySelectorAll(
+    "#wishEditor .wish-heart-button"
+  ).forEach(function(button) {
+    button.disabled = wishSaving;
+  });
+}
+
+
+// ========================================
+// URLが変更された場合
+// ========================================
+
+function handleWishUrlChange() {
+  wishPreviewRequestId++;
+
+  wishAnalyzing = false;
+  wishAnalyzedUrl = "";
+  wishMetadataResult = null;
+
+  wishElement_("wishLinkPreview").hidden = true;
+
+  const nameInput = wishElement_("wishName");
+  const categoryInput = wishElement_("wishCategory");
+
+  // 自動入力した店舗名だけをリセット
+
+  if (
+    !wishNameManuallyEdited &&
+    wishAutoName &&
+    nameInput.value === wishAutoName
+  ) {
+    nameInput.value = "";
+  }
+
+  // 自動入力したカテゴリだけをリセット
+
+  if (
+    !wishCategoryManuallyEdited &&
+    wishAutoCategory &&
+    categoryInput.value === wishAutoCategory
+  ) {
+    categoryInput.value = "未分類";
+  }
+
+  wishAutoName = "";
+  wishAutoCategory = "";
+
+  showWishError_("wishFormError", "");
+
+  updateWishEditorButtons_();
+}
+
+
+// ========================================
+// URL解析
+// ========================================
+
+function analyzeWishUrl() {
+  if (
+    !homeData ||
+    !authToken ||
+    wishAnalyzing ||
+    wishSaving ||
+    wishElement_("wishEditor").hidden
+  ) {
+    return;
+  }
+
+  const url = wishElement_("wishUrl").value.trim();
+
+  if (!url) {
+    return;
+  }
+
+  if (!wishSafeUrl_(url)) {
+    showWishError_(
+      "wishFormError",
+      "正しいURLを入力してください。"
+    );
+    return;
+  }
+
+  const token = authToken;
+  const tripId = homeData.tripId;
+  const editorVersion = wishEditorVersion;
+  const previewId = ++wishPreviewRequestId;
+
+  wishAnalyzing = true;
+  wishMetadataResult = null;
+  wishAnalyzedUrl = "";
+
+  wishElement_("wishLinkPreview").hidden = true;
+
+  showWishError_("wishFormError", "");
+
+  updateWishEditorButtons_();
+
+  tripBloomApi()
+
+    .withSuccessHandler(function(result) {
+      if (
+        !wishEditorContextValid_(
+          token,
+          tripId,
+          editorVersion
+        ) ||
+        previewId !== wishPreviewRequestId ||
+        wishElement_("wishUrl").value.trim() !== url
+      ) {
+        return;
+      }
+
+      wishAnalyzing = false;
+      wishAnalyzedUrl = url;
+      wishMetadataResult = result;
+
+      renderWishLinkPreview_(result);
+
+      updateWishEditorButtons_();
+    })
+
+    .withFailureHandler(function(error) {
+      if (
+        !wishEditorContextValid_(
+          token,
+          tripId,
+          editorVersion
+        ) ||
+        previewId !== wishPreviewRequestId
+      ) {
+        return;
+      }
+
+      wishAnalyzing = false;
+
+      showWishError_(
+        "wishFormError",
+        wishErrorMessage_(error)
+      );
+
+      updateWishEditorButtons_();
+    })
+
+    .previewWishLink(token, tripId, url);
+}
+
+
+// ========================================
+// URL解析結果のメッセージ
+// ========================================
+
+function wishPreviewMessage_(result) {
+  if (result.metadataStatus === "multiple_businesses") {
+    return "複数の店舗情報が見つかりました。店舗名を入力するか、AIリサーチで確認してください。";
+  }
+
+  if (result.nameConflict === true) {
+    return "サイト内で店舗名の表記が異なります。仮の店舗名を表示しています。正式名称はAIリサーチで確認します。";
+  }
+
+  if (result.metadataStatus === "host_not_approved") {
+    return "このサイトは直接取得の対象外です。URLを保存して、AIリサーチで詳細情報を確認できます。";
+  }
+
+  if (
+    result.metadataStatus === "fetch_failed" ||
+    result.metadataStatus === "redirect_not_followed" ||
+    result.metadataStatus === "unsupported_content" ||
+    result.metadataStatus === "page_too_large" ||
+    /^http_error_/.test(result.metadataStatus || "")
+  ) {
+    return "サイト情報を取得できませんでした。URLだけでも登録できます。";
+  }
+
+  if (result.nameStatus === "account_name") {
+    return "アカウント名を取得しました。正式な店舗名はAIリサーチで確認します。";
+  }
+
+  if (result.nameStatus === "search_query") {
+    return "検索キーワードを取得しました。実際の店舗情報はAIリサーチで確認します。";
+  }
+
+  if (result.nameStatus === "url_name") {
+    return "URLから名称を取得しました。正式な店舗情報はAIリサーチで確認します。";
+  }
+
+  if (
+    result.metadataStatus === "metadata_found" ||
+    result.metadataStatus === "metadata_candidate_found"
+  ) {
+    return "サイトから情報の候補を取得しました。正式名称・詳細情報はAIリサーチで確認します。";
+  }
+
+  return "リンクを確認しました。取得できなかった情報はAIリサーチで確認します。";
+}
+
+
+// ========================================
+// URL解析結果を表示
+// ========================================
+
+function renderWishLinkPreview_(result) {
+  if (!result || typeof result !== "object") {
+    return;
+  }
+
+  const iconBox = wishElement_("wishPreviewIcon");
+
+  iconBox.textContent = "";
+
+  const source = wishDisplaySource_(
+    result.sourceType,
+    result.originalUrl
+  );
+
+  const suggestedName = wishValidSuggestedName_(
+    result.suggestedName
+  );
+
+  const suggestedCategory = wishValidSuggestedCategory_(
+    result.category
+  );
+
+  iconBox.appendChild(
+    wishIcon_(
+      suggestedCategory
+        ? wishCategoryIcon_(suggestedCategory)
+        : wishSourceIcon_(source)
+    )
+  );
+
+  wishElement_("wishPreviewName").textContent =
+    suggestedName || "店舗名未確認";
+
+  wishElement_("wishPreviewSource").textContent =
+    [
+      result.sourceLabel ||
+      WISH_SOURCE_LABELS[source] ||
+      "Webサイト",
+
+      suggestedCategory
+
+    ].filter(Boolean).join(" ・ ");
+
+  const previewNotes = [wishPreviewMessage_(result)];
+  const refreshable = ["metadata_found", "metadata_candidate_found", "name_not_found"]
+    .includes(result.metadataStatus);
+  if (refreshable) {
+    previewNotes.push(result.imageUrl
+      ? "画像候補あり（表示・利用条件は未確認）。"
+      : "画像候補なし。");
+    if (editingWishId && wishAnalyzedUrl === wishOriginalEditorUrl) {
+      previewNotes.push("変更を保存すると店舗情報を再取得して更新します。");
+    }
+  }
+  wishElement_("wishPreviewNote").textContent = previewNotes.join(" ");
+
+  wishElement_("wishLinkPreview").hidden = false;
+
+
+  // 店舗名を自動入力
+
+  const nameInput = wishElement_("wishName");
+
+  const existingName = wishValidSuggestedName_(
+    nameInput.value
+  );
+
+  if (
+    suggestedName &&
+    !wishNameManuallyEdited &&
+    (
+      !existingName ||
+      nameInput.value === wishAutoName
+    )
+  ) {
+    wishAutoName = suggestedName;
+    nameInput.value = suggestedName;
+  }
+
+
+  // カテゴリを自動入力
+
+  const categoryInput = wishElement_("wishCategory");
+
+  if (
+    suggestedCategory &&
+    !wishCategoryManuallyEdited &&
+    (
+      categoryInput.value === "未分類" ||
+      categoryInput.value === wishAutoCategory
+    )
+  ) {
+    wishAutoCategory = suggestedCategory;
+    categoryInput.value = suggestedCategory;
+  }
+}
+
+
+// ========================================
+// 保存時に解析結果を反映
+// ========================================
+
+function applyWishMetadataToInput_(input, result) {
+  if (!result || typeof result !== "object") {
+    return input;
+  }
+
+  const suggestedName = wishValidSuggestedName_(
+    result.suggestedName
+  );
+
+  const suggestedCategory = wishValidSuggestedCategory_(
+    result.category
+  );
+
+  if (
+    suggestedName &&
+    !wishNameManuallyEdited &&
+    (
+      !wishValidSuggestedName_(input.name) ||
+      input.name === wishAutoName
+    )
+  ) {
+    input.name = suggestedName;
+  }
+
+  if (
+    suggestedCategory &&
+    !wishCategoryManuallyEdited &&
+    (
+      input.category === "未分類" ||
+      input.category === wishAutoCategory
+    )
+  ) {
+    input.category = suggestedCategory;
+  }
+
+  return input;
+}
+
+
+// ========================================
+// 候補の保存
+// ========================================
+
+function saveWish(event) {
+  event.preventDefault();
+
+  if (
+    !homeData ||
+    !authToken ||
+    wishMutationBusy_() ||
+    wishAnalyzing ||
+    wishElement_("wishEditor").hidden
+  ) {
+    return;
+  }
+
+  const input = {
+    name:
+      wishElement_("wishName").value.trim(),
+
+    originalUrl:
+      wishElement_("wishUrl").value.trim(),
+
+    category:
+      wishElement_("wishCategory").value,
+
+    priority:
+      wishPriority,
+
+    memo:
+      wishElement_("wishMemo").value.trim()
+  };
+
+  if (!input.name && !input.originalUrl) {
+    showWishError_(
+      "wishFormError",
+      "店舗名またはURLを入力してください。"
+    );
+    return;
+  }
+
+  if (
+    input.originalUrl &&
+    !wishSafeUrl_(input.originalUrl)
+  ) {
+    showWishError_(
+      "wishFormError",
+      "正しいURLを入力してください。"
+    );
+    return;
+  }
+
+  const token = authToken;
+  const tripId = homeData.tripId;
+  const wishId = editingWishId;
+  const editorVersion = wishEditorVersion;
+  if (wishId && wishEditorExpectedUpdatedAt_ !== undefined) input.expectedUpdatedAt = wishEditorExpectedUpdatedAt_;
+  stopWishRefresh_();
+
+  wishListCache_ = null;
+  wishSaving = true;
+
+  showWishError_("wishFormError", "");
+
+  updateWishEditorButtons_();
+
+
+  // 保存処理
+
+  function executeSave() {
+    if (
+      !wishEditorContextValid_(
+        token,
+        tripId,
+        editorVersion
+      )
+    ) {
+      return;
+    }
+
+    const runner = tripBloomApi()
+
+      .withSuccessHandler(function(result) {
+        if (
+          !wishEditorContextValid_(
+            token,
+            tripId,
+            editorVersion
+          )
+        ) {
+          return;
+        }
+
+        wishSaving = false;
+
+        closeWishEditor();
+
+        wishFilter = "すべて";
+
+        wishElement_("wishSearchInput").value = "";
+
+        renderWishFilters_();
+
+        showMemberToast(
+          wishId
+            ? "候補を更新しました"
+            : "候補を追加しました"
+        );
+
+        refreshAfterWishMutation_(mergeConfirmedWish_(result && result.wish, result && result.wishId));
+      })
+
+      .withFailureHandler(function(error) {
+        if (
+          !wishEditorContextValid_(
+            token,
+            tripId,
+            editorVersion
+          )
+        ) {
+          return;
+        }
+
+        wishSaving = false;
+
+        showWishError_(
+          "wishFormError",
+          wishErrorMessage_(error)
+        );
+
+        updateWishEditorButtons_();
+      });
+
+    if (wishId) {
+      runner.updateWish(
+        token,
+        tripId,
+        wishId,
+        input
+      );
+
+    } else {
+      runner.createWish(
+        token,
+        tripId,
+        input
+      );
+    }
+  }
+
+
+  // 取得済みの情報を再利用
+
+  if (
+    input.originalUrl &&
+    wishMetadataResult &&
+    wishAnalyzedUrl === input.originalUrl
+  ) {
+    applyWishMetadataToInput_(
+      input,
+      wishMetadataResult
+    );
+
+    // 同一URLの明示的な解析結果がある場合だけ再取得を指示する。
+    // 取得内容そのものは送らず、サーバー側で検証・取得する。
+    if (wishId && input.originalUrl === wishOriginalEditorUrl &&
+        ["metadata_found", "metadata_candidate_found", "name_not_found"]
+          .includes(wishMetadataResult.metadataStatus)) {
+      input.refreshMetadata = true;
+    }
+
+    executeSave();
+
+    return;
+  }
+
+
+  // 新規URL・変更されたURLを保存前に解析
+
+  const shouldAnalyze = (
+    input.originalUrl &&
+    (
+      !wishId ||
+      input.originalUrl !== wishOriginalEditorUrl
+    ) &&
+    (
+      (
+        !wishNameManuallyEdited &&
+        !wishValidSuggestedName_(input.name)
+      ) ||
+      (
+        !wishCategoryManuallyEdited &&
+        input.category === "未分類"
+      )
+    )
+  );
+
+  if (shouldAnalyze) {
+    tripBloomApi()
+
+      .withSuccessHandler(function(result) {
+        if (
+          !wishEditorContextValid_(
+            token,
+            tripId,
+            editorVersion
+          )
+        ) {
+          return;
+        }
+
+        applyWishMetadataToInput_(input, result);
+
+        wishMetadataResult = result;
+        wishAnalyzedUrl = input.originalUrl;
+
+        // 保存に失敗しても入力内容を保持
+
+        wishElement_("wishName").value = input.name;
+        wishElement_("wishCategory").value =
+          input.category;
+
+        executeSave();
+      })
+
+      .withFailureHandler(function(error) {
+        if (
+          !wishEditorContextValid_(
+            token,
+            tripId,
+            editorVersion
+          )
+        ) {
+          return;
+        }
+
+        // 解析できなくても候補の登録を続ける
+
+        executeSave();
+      })
+
+      .previewWishLink(
+        token,
+        tripId,
+        input.originalUrl
+      );
+
+  } else {
+    executeSave();
+  }
+}
+
+
+// ========================================
+// 候補の削除
+// ========================================
+
+function requestDeleteWish_(item) {
+  if (
+    !homeData ||
+    !authToken ||
+    wishMutationBusy_() ||
+    wishListReadBusy_()
+  ) {
+    return;
+  }
+
+  const confirmed = confirm(
+    "「" + item.name + "」を削除しますか？\n" +
+    "共有している候補一覧からも削除されます。"
+  );
+
+  if (!confirmed) {
+    return;
+  }
+
+  const token = authToken;
+  const tripId = homeData.tripId;
+  stopWishRefresh_();
+  const requestId = wishRequestId;
+
+  wishListCache_ = null;
+  wishDeleting = true;
+
+  renderWishList();
+
+  tripBloomApi()
+
+    .withSuccessHandler(function() {
+      if (
+        !wishContextValid_(token, tripId, requestId)
+      ) {
+        return;
+      }
+
+      wishDeleting = false;
+
+      showMemberToast("候補を削除しました");
+
+      wishItems = wishItems.filter(function(x){return String(x.wishId) !== String(item.wishId);});
+      refreshAfterWishMutation_(true);
+    })
+
+    .withFailureHandler(function(error) {
+      if (
+        !wishContextValid_(token, tripId, requestId)
+      ) {
+        return;
+      }
+
+      wishDeleting = false;
+
+      renderWishList();
+
+      showWishError_(
+        "wishListError",
+        wishErrorMessage_(error)
+      );
+    })
+
+    .deleteWish(
+      token,
+      tripId,
+      item.wishId
+    );
+}
+
+
+// ========================================
+// アプリ本体との接続
+// ========================================
+
+function installWishUI() {
+
+  // 手動で入力・変更した項目を記録
+
+  wishElement_("wishName").addEventListener(
+    "input",
+    function() {
+      wishNameManuallyEdited = true;
+      wishAutoName = "";
+    }
+  );
+
+  wishElement_("wishCategory").addEventListener(
+    "change",
+    function() {
+      wishCategoryManuallyEdited = true;
+      wishAutoCategory = "";
+    }
+  );
+
+
+  const originalOpenPage = openPage;
+
+  openPage = function(name) {
+    if (
+      !homeData ||
+      !authToken ||
+      wishMutationBusy_()
+    ) {
+      return;
+    }
+
+    if (
+      name === "行きたい場所" ||
+      name === "候補"
+    ) {
+      openWishes();
+      return;
+    }
+
+    if (
+      name === "設定" ||
+      name === "マイページ"
+    ) {
+      originalOpenPage(name);
+      return;
+    }
+
+    resetWishUI_(true);
+
+    originalOpenPage(name);
+  };
+
+
+  const originalShowLogin = showLogin;
+
+  showLogin = function(message) {
+    resetWishUI_();
+    originalShowLogin(message);
+  };
+
+
+  const originalRenderHome = renderHome;
+
+  renderHome = function(data) {
+    resetWishUI_();
+    originalRenderHome(data);
+    prefetchWishList_();
+  };
+
+
+  const originalShowError = showError;
+
+  showError = function(error) {
+    resetWishUI_();
+    originalShowError(error);
+  };
+
+  resetWishUI_();
+  function syncVisibleWishes() {
+    if (!document.hidden && homeData && authToken && !wishElement_("wishesPage").hidden &&
+        !wishMutationBusy_() && !wishLoading && !wishRefreshing && !wishListFetchFailed) loadWishes(true);
+  }
+  document.addEventListener("visibilitychange", syncVisibleWishes);
+  setInterval(syncVisibleWishes, 45000);
+}
+
+</script>
+
+
+
+  <!-- アプリ起動 -->
+
+  <script>
+
+    try {
+
+      if (
+        typeof installMemberAdminUI
+          !== "function"
+      ) {
+
+        throw new Error(
+          "メンバー管理機能を読み込めませんでした。"
+        );
+
+      }
+
+      if (
+        typeof initializeInvitation
+          !== "function"
+      ) {
+
+        throw new Error(
+          "招待機能を読み込めませんでした。"
+        );
+
+      }
+
+      if (
+        typeof installWishUI
+          !== "function"
+      ) {
+
+        throw new Error(
+          "候補管理機能を読み込めませんでした。"
+        );
+
+      }
+
+
+      // メンバー管理機能を接続
+
+      installMemberAdminUI();
+
+
+      // 候補管理機能を接続
+
+      installWishUI();
+
+
+      // 候補画面のナビゲーション表示
+
+      const originalOpenWishes = openWishes;
+
+      openWishes = function() {
+
+        originalOpenWishes();
+
+        if (
+          !document.getElementById("wishesPage").hidden
+        ) {
+
+          updateNavigation_("行きたい場所");
+
+        }
+
+      };
+
+
+      // 未実装メニューで候補画面が消えることを防止
+
+      const connectedOpenPage = openPage;
+
+      openPage = function(name) {
+
+        if (
+          !homeData ||
+          !authToken ||
+          wishSaving ||
+          wishDeleting
+        ) {
+          return;
+        }
+
+        const availablePages = [
+          "ホーム",
+          "行きたい場所",
+          "候補",
+          "メンバー",
+          "設定",
+          "マイページ"
+        ];
+
+        if (!availablePages.includes(name)) {
+
+          showMemberToast(
+            name + " はこれから実装するよ"
+          );
+
+          return;
+
+        }
+
+        connectedOpenPage(name);
+
+      };
+
+
+      // ログイン・招待判定を開始
+
+      initializeInvitation();
+
+    } catch (error) {
+
+      const loading =
+        document.getElementById("loading");
+
+      const box =
+        document.getElementById("error");
+
+      loading.hidden = true;
+
+      box.hidden = false;
+
+      box.textContent =
+        "アプリの起動に失敗しました：" +
+        (error.message || String(error));
+
+    }
+
+  </script>
+
+<script>
+if ("serviceWorker" in navigator) window.addEventListener("load", function(){
+  navigator.serviceWorker.register("./sw.js").catch(function(){ /* online fallback */ });
+});
+</script>
+</body>
+</html>
