@@ -1546,7 +1546,9 @@
 
 
 
-</head>
+<style>
+.tb-place-results{margin-top:12px;display:grid;gap:8px}.tb-place-choice{width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--dark);font-size:14px}.tb-place-choice[aria-pressed=true]{border:2px solid var(--pink);background:var(--bg)}.tb-place-caption{font-size:12px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere}.tb-place-caption a{color:inherit;text-decoration:underline}.tb-place-info{padding:8px 0;border-top:1px solid var(--line);font-size:12px;line-height:1.65}.tb-place-photo-credit{padding:6px 12px;background:white;color:var(--dark);font-size:11px;line-height:1.5;overflow-wrap:anywhere}.tb-place-photo-credit a{color:inherit;text-decoration:underline}.tb-legal{font-size:11px;color:var(--muted);line-height:1.6;margin-top:20px}.tb-legal a{color:inherit}
+</style></head>
 
 <body>
 
@@ -2481,7 +2483,7 @@
           class="wish-field-label"
           for="wishUrl">
 
-          URL
+          URL・共有テキスト・店舗名
 
           <span class="wish-optional">
             任意
@@ -2489,17 +2491,7 @@
 
         </label>
 
-        <input
-          id="wishUrl"
-          class="wish-input"
-          type="url"
-          inputmode="url"
-          maxlength="2000"
-          autocomplete="off"
-          autocapitalize="none"
-          spellcheck="false"
-          placeholder="気になる場所のURLを貼り付け"
-          oninput="handleWishUrlChange()">
+        <textarea id="wishUrl" class="wish-textarea" rows="3" maxlength="4000" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="食べログの共有文をそのまま貼り付け、または店舗名・URL" oninput="handleWishUrlChange()"></textarea>
 
 
         <!-- 対応サービス -->
@@ -2543,7 +2535,7 @@
 
           <span id="wishAnalyzeButtonLabel">
 
-            リンク情報を取得する
+            店舗情報を取得する
 
           </span>
 
@@ -2584,17 +2576,17 @@
             id="wishPreviewNote"
             class="wish-preview-note">
 
-            URLから読み取った仮の情報です。
+            店舗情報を確認してください。
             正式な店舗名や写真はリサーチ後に補完します。
 
           </div>
 
         </div>
 
+        <div id="tbPlaceResults" class="tb-place-results" hidden></div>
         <div class="wish-field-note">
 
-          Instagram・TikTok・Googleマップなどの
-          URLを登録できます。
+          食べログ・Instagram・TikTok・Googleマップの共有テキスト、または店舗名で検索できます。
 
         </div>
 
@@ -3260,7 +3252,7 @@
 </section>
 
 
-  </main>
+  <details class="tb-legal"><summary>利用条件・プライバシー</summary><p>Trip Bloom v2.1 は招待されたメンバーの旅行計画用アプリです。登録名、候補、メモ、リアクションは旅行内で共有され、Googleスプレッドシートに保存されます。認証キーは共有しないでください。店舗検索には検索語と旅行先をGoogle Mapsに送信します。Google Mapsの情報・写真は表示時に取得し、店舗IDのみ保持します。データ削除・問い合わせは旅行管理者へご連絡ください。</p><p>Google Mapsの情報には<a href="https://www.google.com/intl/ja/help/terms_maps/" target="_blank" rel="noopener noreferrer">Google Maps利用規約</a>と<a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener noreferrer">Googleプライバシーポリシー</a>が適用されます。</p></details></main>
 
   <!-- 下部ナビゲーション -->
 
@@ -3291,11 +3283,11 @@
     </button>
 
     <button class="nav-button"
-      onclick="openPage('マイページ')">
-      <svg class="icon">
-        <use href="#i-user"/>
+      onclick="openPage('ログアウト')">
+      <svg class="icon" viewBox="0 0 24 24">
+        <path d="M10 17l5-5-5-5M15 12H3M14 3h6v18h-6"/>
       </svg>
-      マイページ
+      ログアウト
     </button>
 
   </nav>
@@ -3837,7 +3829,7 @@
 
       if (
         name === "設定" ||
-        name === "マイページ"
+        name === "ログアウト"
       ) {
 
         openSettings();
@@ -6349,6 +6341,7 @@ function wishValidSuggestedCategory_(value) {
 }
 
 function resetWishMetadataState_() {
+  tbResetPlacesEditor_();
   wishAutoName = "";
   wishAutoCategory = "";
   wishAnalyzedUrl = "";
@@ -6393,6 +6386,7 @@ function resetWishUI_(keepCache = false) {
   wishElement_("wishEditor").hidden = true;
 
   wishElement_("wishList").textContent = "";
+  tbLastRendered_="";
   wishElement_("wishFilters").textContent = "";
 
   setWishListLoadingUI_("none");
@@ -6467,9 +6461,10 @@ function loadWishes(allowCache = false) {
   if (cache) {
     wishItems = cache.items.slice();
     updateWishStats_();
-    renderWishList();
+    if(tbLastRendered_!==JSON.stringify(wishItems)) renderWishList();
   } else {
     wishItems = [];
+    tbLastRendered_="";
     wishElement_("wishEmpty").hidden = true;
     wishElement_("wishList").textContent = "";
     wishElement_("wishResultCount").textContent = "—";
@@ -6504,6 +6499,7 @@ function loadWishes(allowCache = false) {
         failed(new Error("候補一覧の取得結果が正しくありません。"));
         return;
       }
+      const same = !wishLoading && JSON.stringify(wishItems)===JSON.stringify(data.wishes);
       wishLoading = false;
       wishRefreshing = false;
       setWishListLoadingUI_("none");
@@ -6513,7 +6509,7 @@ function loadWishes(allowCache = false) {
         items: wishItems.slice(), savedAt: Date.now()
       };
       updateWishStats_();
-      renderWishList();
+      if(!same) renderWishList();
   }
 
   if (prefetch) {
@@ -6615,6 +6611,7 @@ function renderWishList() {
   }
 
   const list = wishElement_("wishList");
+  tbLastRendered_=JSON.stringify(wishItems);
 
   const keyword = normalizeWishSearch_(
     wishElement_("wishSearchInput").value
@@ -6746,7 +6743,7 @@ function createWishPlaceholderUI_(item) {
       wishImageRegistered_(item)
         ? "登録済み・画像表示不可"
         : getWishCardMetadata_(item) && getWishCardMetadata_(item).imageCandidateUrl
-        ? "画像候補あり・表示未確認"
+        ? "写真未取得"
         : "写真未登録"
     )
   );
@@ -7152,6 +7149,33 @@ function createWishMetadataUI_(item) {
 // 候補カードの作成
 // ========================================
 
+
+let tbCardQueue_=[];let tbCardActive_=0;
+let tbLastRendered_="";
+function tbPumpCards_(){
+  while(tbCardActive_<2&&tbCardQueue_.length){const job=tbCardQueue_.shift();if(!job.valid())continue;tbCardActive_++;job.run().finally(()=>{tbCardActive_--;tbPumpCards_();});}
+}
+function tbObservePlaceCard_(card,imageArea,body,item){
+  const token=authToken,trip=homeData.tripId;
+  const info=wishNode_("div","tb-place-info","店舗情報を確認中…");body.appendChild(info);
+  const valid=()=>card.isConnected&&!wishElement_("wishesPage").hidden&&authToken===token&&homeData&&String(homeData.tripId)===String(trip);
+  const render=result=>{
+    if(!valid()||!result)return;
+    info.textContent="";info.appendChild(wishNode_("strong","",result.name||"店舗情報"));
+    info.appendChild(wishNode_("div","",result.address||""));const attribution=wishNode_("div","tb-place-caption","Google Maps");tbAttributions_(attribution,result.attributions);attribution.appendChild(document.createTextNode(" · "));tbLink_(attribution,"地図を開く",result.mapsUrl);info.appendChild(attribution);
+    if(result.photo&&!item.imageUrl){
+      const uri=wishSafeUrl_(result.photo.uri);if(!uri||!uri.startsWith("https:"))return;
+      const img=document.createElement("img");img.alt=result.name||"店舗写真";img.loading="lazy";img.referrerPolicy="no-referrer";
+      img.onerror=()=>{if(valid()){imageArea.textContent="";imageArea.appendChild(createWishPlaceholderUI_(item));}};
+      img.src=uri;imageArea.textContent="";imageArea.appendChild(img);
+      const credit=wishNode_("div","tb-place-photo-credit","Google Maps");tbAttributions_(credit,result.photo.authors);credit.appendChild(document.createTextNode(" · "));tbLink_(credit,"元の写真",result.photo.mapsUrl||result.mapsUrl);if(result.photo.flagUrl){credit.appendChild(document.createTextNode(" · "));tbLink_(credit,"報告",result.photo.flagUrl);}imageArea.after(credit);
+    }
+    if(result.photoUnavailable)info.appendChild(wishNode_("div","tb-place-caption","写真は現在取得できません。"));
+  };
+  const enqueue=()=>{if(!valid())return;tbCardQueue_.push({valid,run:()=>tripBloomRequest_("getPlaceCard",[token,trip,String(item.wishId)]).then(render).catch(e=>{if(valid())info.textContent=e.message||"店舗情報を取得できませんでした。";})});tbPumpCards_();};
+  if("IntersectionObserver" in window){const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();enqueue();}});observer.observe(card);setTimeout(()=>{if(!card.isConnected)observer.disconnect();},1000);}else setTimeout(enqueue,0);
+}
+
 function createWishCard_(item) {
   const card = wishNode_("article", "wish-card");
 
@@ -7286,8 +7310,12 @@ function createWishCard_(item) {
 
   const metadataUI = createWishMetadataUI_(item);
   if (metadataUI) body.appendChild(metadataUI);
-  const imageControls = createWishImageControls_(item);
-  if (imageControls) body.appendChild(imageControls);
+  if (/^google:[A-Za-z0-9_-]+$/.test(String(item.spotId||""))) {
+    tbObservePlaceCard_(card,imageArea,body,item);
+  } else if (!item.imageUrl) {
+    const lookup=wishNode_("button","wish-action-button","店舗情報・写真を補完");lookup.type="button";
+    lookup.disabled=wishMutationBusy_()||wishListReadBusy_();lookup.onclick=()=>{openWishEditor(item);analyzeWishUrl();};body.appendChild(lookup);
+  }
 
   // リサーチ状況
 
@@ -7585,7 +7613,7 @@ function updateWishEditorButtons_() {
   wishElement_("wishAnalyzeButton").disabled =
     wishSaving ||
     wishAnalyzing ||
-    !wishElement_("wishUrl").value.trim();
+    !(wishElement_("wishUrl").value.trim() || wishElement_("wishName").value.trim());
 
   wishElement_("wishSaveButtonLabel").textContent =
     wishSaving
@@ -7598,7 +7626,7 @@ function updateWishEditorButtons_() {
     .textContent =
       wishAnalyzing
         ? "解析中..."
-        : "リンク情報を取得する";
+        : "店舗情報を取得する";
 
   [
     "wishUrl",
@@ -7622,6 +7650,7 @@ function updateWishEditorButtons_() {
 // ========================================
 
 function handleWishUrlChange() {
+  tbResetPlacesEditor_();
   wishPreviewRequestId++;
 
   wishAnalyzing = false;
@@ -7666,95 +7695,58 @@ function handleWishUrlChange() {
 // URL解析
 // ========================================
 
-function analyzeWishUrl() {
-  if (
-    !homeData ||
-    !authToken ||
-    wishAnalyzing ||
-    wishSaving ||
-    wishElement_("wishEditor").hidden
-  ) {
-    return;
-  }
-
-  const url = wishElement_("wishUrl").value.trim();
-
-  if (!url) {
-    return;
-  }
-
-  if (!wishSafeUrl_(url)) {
-    showWishError_(
-      "wishFormError",
-      "正しいURLを入力してください。"
-    );
-    return;
-  }
-
-  const token = authToken;
-  const tripId = homeData.tripId;
-  const editorVersion = wishEditorVersion;
-  const previewId = ++wishPreviewRequestId;
-
-  wishAnalyzing = true;
-  wishMetadataResult = null;
-  wishAnalyzedUrl = "";
-
-  wishElement_("wishLinkPreview").hidden = true;
-
-  showWishError_("wishFormError", "");
-
-  updateWishEditorButtons_();
-
-  tripBloomApi()
-
-    .withSuccessHandler(function(result) {
-      if (
-        !wishEditorContextValid_(
-          token,
-          tripId,
-          editorVersion
-        ) ||
-        previewId !== wishPreviewRequestId ||
-        wishElement_("wishUrl").value.trim() !== url
-      ) {
-        return;
-      }
-
-      wishAnalyzing = false;
-      wishAnalyzedUrl = url;
-      wishMetadataResult = result;
-
-      renderWishLinkPreview_(result);
-
-      updateWishEditorButtons_();
-    })
-
-    .withFailureHandler(function(error) {
-      if (
-        !wishEditorContextValid_(
-          token,
-          tripId,
-          editorVersion
-        ) ||
-        previewId !== wishPreviewRequestId
-      ) {
-        return;
-      }
-
-      wishAnalyzing = false;
-
-      showWishError_(
-        "wishFormError",
-        wishErrorMessage_(error)
-      );
-
-      updateWishEditorButtons_();
-    })
-
-    .previewWishLink(token, tripId, url);
+let tbSelectedPlace_ = "";
+let tbPlaceSearchDone_ = false;
+let tbManualSave_ = false;
+function tbResetPlacesEditor_(){
+  tbSelectedPlace_="";tbPlaceSearchDone_=false;tbManualSave_=false;
+  const n=wishElement_("tbPlaceResults");if(n){n.hidden=true;n.textContent="";}
 }
-
+function tbParseShare_(raw){
+  raw=String(raw||"").trim();
+  const match=raw.match(/https?:\/\/[^\s<>「」『』【】（）]+/i);
+  const url=match ? match[0].replace(/[、。)\],]+$/g,"") : "";
+  const lines=raw.split(/\r?\n/).map(v=>v.trim()).filter(v=>v&&!/https?:\/\//i.test(v)&&!/^〒|^住所[:：]|^TEL[:：]|^電話[:：]|^食べログ[：:]?$|^\d{2,4}-\d/i.test(v));
+  const inline=match?raw.slice(0,match.index).trim():"";
+  const query=(lines[0]||inline||(!match?raw:"")).slice(0,150);
+  return {url:url,query:query};
+}
+function tbLink_(parent,label,url){
+  const safe=wishSafeUrl_(url);if(!safe||!safe.startsWith("https:"))return;
+  const a=wishNode_("a","",label);a.href=safe;a.target="_blank";a.rel="noopener noreferrer";parent.appendChild(a);
+}
+function tbAttributions_(parent,attrs){
+  (Array.isArray(attrs)?attrs:[]).forEach(a=>{const name=String(a.provider||a.displayName||"");if(!name)return;parent.appendChild(document.createTextNode(" · "));if(a.providerUri||a.uri)tbLink_(parent,name,a.providerUri||a.uri);else parent.appendChild(document.createTextNode(name));});
+}
+function tbShowPlaceChoices_(places){
+  const box=wishElement_("tbPlaceResults");box.textContent="";box.hidden=false;
+  box.appendChild(wishNode_("div","tb-place-caption",places.length?"該当する店舗を選択してください（Google Maps）":"店舗を特定できませんでした。店舗名を入力し直すか、手動で保存できます。"));
+  places.forEach(p=>{
+    const b=wishNode_("button","tb-place-choice");b.type="button";b.setAttribute("aria-pressed","false");
+    b.appendChild(wishNode_("strong","",p.name||"名称不明"));b.appendChild(wishNode_("div","tb-place-caption",p.address||""));
+    b.onclick=()=>{tbSelectedPlace_=p.id;tbManualSave_=false;box.querySelectorAll("button[aria-pressed]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));showWishError_("wishFormError","");};
+    box.appendChild(b);const credit=wishNode_("div","tb-place-caption","Google Maps");tbAttributions_(credit,p.attributions);credit.appendChild(document.createTextNode(" · "));tbLink_(credit,"地図で確認",p.mapsUrl);box.appendChild(credit);
+  });
+  const manual=wishNode_("button","wish-cancel-button","店舗情報を取得せず保存する");manual.type="button";manual.onclick=()=>{tbSelectedPlace_="";tbManualSave_=true;wishElement_("wishForm").requestSubmit();};box.appendChild(manual);
+}
+function analyzeWishUrl(){
+  if(!homeData||!authToken||wishAnalyzing||wishSaving||wishElement_("wishEditor").hidden)return;
+  const parsed=tbParseShare_(wishElement_("wishUrl").value);
+  const currentName=wishElement_("wishName").value.trim();
+  const query=parsed.query||(/未確認|^食べログ(?:の店舗)?$/.test(currentName)&&parsed.url?"":currentName);
+  if(!query&&!parsed.url)return;
+  if(parsed.url&&!wishSafeUrl_(parsed.url)){showWishError_("wishFormError","URLを確認してください。");return;}
+  const token=authToken,trip=homeData.tripId,version=wishEditorVersion,id=++wishPreviewRequestId;
+  tbResetPlacesEditor_();wishAnalyzing=true;wishElement_("wishLinkPreview").hidden=true;showWishError_("wishFormError","");updateWishEditorButtons_();
+  const current=()=>wishEditorContextValid_(token,trip,version)&&id===wishPreviewRequestId;
+  tripBloomApi().withSuccessHandler(result=>{
+    if(!current())return;wishAnalyzing=false;tbPlaceSearchDone_=true;
+    if(!wishElement_("wishName").value.trim()&&parsed.query){wishAutoName=parsed.query;wishElement_("wishName").value=parsed.query;}
+    tbShowPlaceChoices_(result&&Array.isArray(result.places)?result.places:[]);updateWishEditorButtons_();
+  }).withFailureHandler(error=>{
+    if(!current())return;wishAnalyzing=false;tbPlaceSearchDone_=true;tbShowPlaceChoices_([]);showWishError_("wishFormError",wishErrorMessage_(error));updateWishEditorButtons_();
+  }).searchPlaces(token,trip,query,parsed.url);
+}
 
 // ========================================
 // URL解析結果のメッセージ
@@ -7955,255 +7947,33 @@ function applyWishMetadataToInput_(input, result) {
 // 候補の保存
 // ========================================
 
-function saveWish(event) {
+function saveWish(event){
   event.preventDefault();
-
-  if (
-    !homeData ||
-    !authToken ||
-    wishMutationBusy_() ||
-    wishAnalyzing ||
-    wishElement_("wishEditor").hidden
-  ) {
-    return;
+  if(!homeData||!authToken||wishMutationBusy_()||wishAnalyzing||wishElement_("wishEditor").hidden)return;
+  const parsed=tbParseShare_(wishElement_("wishUrl").value);
+  const input={name:wishElement_("wishName").value.trim()||parsed.query,originalUrl:parsed.url,category:wishElement_("wishCategory").value,priority:wishPriority,memo:wishElement_("wishMemo").value.trim()};
+  if(!input.name&&!input.originalUrl){showWishError_("wishFormError","店舗名またはURLを入力してください。");return;}
+  if(input.originalUrl&&!wishSafeUrl_(input.originalUrl)){showWishError_("wishFormError","正しいURLを入力してください。");return;}
+  const old=editingWishId?wishItems.find(x=>String(x.wishId)===editingWishId):null;
+  const identityChanged=!old||String(old.name||"")!==input.name||String(old.originalUrl||"")!==input.originalUrl;
+  if(identityChanged&&!tbSelectedPlace_&&!tbManualSave_){
+    if(!tbPlaceSearchDone_){analyzeWishUrl();return;}
+    showWishError_("wishFormError","店舗を選択するか、店舗情報を取得せず保存するボタンを押してください。");return;
   }
-
-  const input = {
-    name:
-      wishElement_("wishName").value.trim(),
-
-    originalUrl:
-      wishElement_("wishUrl").value.trim(),
-
-    category:
-      wishElement_("wishCategory").value,
-
-    priority:
-      wishPriority,
-
-    memo:
-      wishElement_("wishMemo").value.trim()
-  };
-
-  if (!input.name && !input.originalUrl) {
-    showWishError_(
-      "wishFormError",
-      "店舗名またはURLを入力してください。"
-    );
-    return;
-  }
-
-  if (
-    input.originalUrl &&
-    !wishSafeUrl_(input.originalUrl)
-  ) {
-    showWishError_(
-      "wishFormError",
-      "正しいURLを入力してください。"
-    );
-    return;
-  }
-
-  const token = authToken;
-  const tripId = homeData.tripId;
-  const wishId = editingWishId;
-  const editorVersion = wishEditorVersion;
-  if (wishId && wishEditorExpectedUpdatedAt_ !== undefined) input.expectedUpdatedAt = wishEditorExpectedUpdatedAt_;
-  stopWishRefresh_();
-
-  wishListCache_ = null;
-  wishSaving = true;
-
-  showWishError_("wishFormError", "");
-
-  updateWishEditorButtons_();
-
-
-  // 保存処理
-
-  function executeSave() {
-    if (
-      !wishEditorContextValid_(
-        token,
-        tripId,
-        editorVersion
-      )
-    ) {
-      return;
-    }
-
-    const runner = tripBloomApi()
-
-      .withSuccessHandler(function(result) {
-        if (
-          !wishEditorContextValid_(
-            token,
-            tripId,
-            editorVersion
-          )
-        ) {
-          return;
-        }
-
-        wishSaving = false;
-
-        closeWishEditor();
-
-        wishFilter = "すべて";
-
-        wishElement_("wishSearchInput").value = "";
-
-        renderWishFilters_();
-
-        showMemberToast(
-          wishId
-            ? "候補を更新しました"
-            : "候補を追加しました"
-        );
-
-        refreshAfterWishMutation_(mergeConfirmedWish_(result && result.wish, result && result.wishId));
-      })
-
-      .withFailureHandler(function(error) {
-        if (
-          !wishEditorContextValid_(
-            token,
-            tripId,
-            editorVersion
-          )
-        ) {
-          return;
-        }
-
-        wishSaving = false;
-
-        showWishError_(
-          "wishFormError",
-          wishErrorMessage_(error)
-        );
-
-        updateWishEditorButtons_();
-      });
-
-    if (wishId) {
-      runner.updateWish(
-        token,
-        tripId,
-        wishId,
-        input
-      );
-
-    } else {
-      runner.createWish(
-        token,
-        tripId,
-        input
-      );
-    }
-  }
-
-
-  // 取得済みの情報を再利用
-
-  if (
-    input.originalUrl &&
-    wishMetadataResult &&
-    wishAnalyzedUrl === input.originalUrl
-  ) {
-    applyWishMetadataToInput_(
-      input,
-      wishMetadataResult
-    );
-
-    // 同一URLの明示的な解析結果がある場合だけ再取得を指示する。
-    // 取得内容そのものは送らず、サーバー側で検証・取得する。
-    if (wishId && input.originalUrl === wishOriginalEditorUrl &&
-        ["metadata_found", "metadata_candidate_found", "name_not_found"]
-          .includes(wishMetadataResult.metadataStatus)) {
-      input.refreshMetadata = true;
-    }
-
-    executeSave();
-
-    return;
-  }
-
-
-  // 新規URL・変更されたURLを保存前に解析
-
-  const shouldAnalyze = (
-    input.originalUrl &&
-    (
-      !wishId ||
-      input.originalUrl !== wishOriginalEditorUrl
-    ) &&
-    (
-      (
-        !wishNameManuallyEdited &&
-        !wishValidSuggestedName_(input.name)
-      ) ||
-      (
-        !wishCategoryManuallyEdited &&
-        input.category === "未分類"
-      )
-    )
-  );
-
-  if (shouldAnalyze) {
-    tripBloomApi()
-
-      .withSuccessHandler(function(result) {
-        if (
-          !wishEditorContextValid_(
-            token,
-            tripId,
-            editorVersion
-          )
-        ) {
-          return;
-        }
-
-        applyWishMetadataToInput_(input, result);
-
-        wishMetadataResult = result;
-        wishAnalyzedUrl = input.originalUrl;
-
-        // 保存に失敗しても入力内容を保持
-
-        wishElement_("wishName").value = input.name;
-        wishElement_("wishCategory").value =
-          input.category;
-
-        executeSave();
-      })
-
-      .withFailureHandler(function(error) {
-        if (
-          !wishEditorContextValid_(
-            token,
-            tripId,
-            editorVersion
-          )
-        ) {
-          return;
-        }
-
-        // 解析できなくても候補の登録を続ける
-
-        executeSave();
-      })
-
-      .previewWishLink(
-        token,
-        tripId,
-        input.originalUrl
-      );
-
-  } else {
-    executeSave();
-  }
+  if(tbSelectedPlace_)input.googlePlaceId=tbSelectedPlace_;
+  const token=authToken,tripId=homeData.tripId,wishId=editingWishId,editorVersion=wishEditorVersion;
+  if(wishId&&wishEditorExpectedUpdatedAt_!==undefined)input.expectedUpdatedAt=wishEditorExpectedUpdatedAt_;
+  stopWishRefresh_();wishListCache_=null;wishSaving=true;showWishError_("wishFormError","");updateWishEditorButtons_();
+  const runner=tripBloomApi().withSuccessHandler(result=>{
+    if(!wishEditorContextValid_(token,tripId,editorVersion))return;
+    wishSaving=false;closeWishEditor();wishFilter="すべて";wishElement_("wishSearchInput").value="";renderWishFilters_();
+    showMemberToast(wishId?"候補を更新しました":"候補を追加しました");refreshAfterWishMutation_(mergeConfirmedWish_(result&&result.wish,result&&result.wishId));
+  }).withFailureHandler(error=>{
+    if(!wishEditorContextValid_(token,tripId,editorVersion))return;
+    wishSaving=false;if(/選択期限/.test(String(error.message||"")))tbResetPlacesEditor_();showWishError_("wishFormError",wishErrorMessage_(error));updateWishEditorButtons_();
+  });
+  if(wishId)runner.updateWish(token,tripId,wishId,input);else runner.createWish(token,tripId,input);
 }
-
 
 // ========================================
 // 候補の削除
@@ -8293,6 +8063,10 @@ function installWishUI() {
     function() {
       wishNameManuallyEdited = true;
       wishAutoName = "";
+      tbResetPlacesEditor_();
+      wishPreviewRequestId++;
+      wishAnalyzing = false;
+      updateWishEditorButtons_();
     }
   );
 
@@ -8326,7 +8100,7 @@ function installWishUI() {
 
     if (
       name === "設定" ||
-      name === "マイページ"
+      name === "ログアウト"
     ) {
       originalOpenPage(name);
       return;
@@ -8465,7 +8239,7 @@ function installWishUI() {
           "候補",
           "メンバー",
           "設定",
-          "マイページ"
+          "ログアウト"
         ];
 
         if (!availablePages.includes(name)) {
@@ -8509,7 +8283,7 @@ function installWishUI() {
 
 <script>
 if ("serviceWorker" in navigator) window.addEventListener("load", function(){
-  navigator.serviceWorker.register("./sw.js").catch(function(){ /* online fallback */ });
+  navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).catch(function(){ /* online fallback */ });
 });
 </script>
 </body>

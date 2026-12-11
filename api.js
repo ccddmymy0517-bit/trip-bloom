@@ -1,11 +1,11 @@
-/* Trip Bloom PWA transport v2.0. Never use no-cors or auto-retry writes. */
+/* Trip Bloom PWA transport v2.1. Never use no-cors or auto-retry writes. */
 const TB_API_METHODS = Object.freeze([
   'ping','loginWithKey','getHomeData','logoutSession','getMembers','createInvitation',
   'getInvitationInfo','acceptInvitation','getInvitations','revokeInvitation','removeMember',
   'reissueMemberKey','getWishlistData','previewWishLink','createWish','updateWish','deleteWish',
-  'setWishReaction','setWishImageApproval'
+  'setWishReaction','setWishImageApproval','searchPlaces','getPlaceCard'
 ]);
-const TB_READ_METHODS = new Set(['ping','getHomeData','getMembers','getInvitationInfo','getInvitations','getWishlistData','previewWishLink']);
+const TB_READ_METHODS = new Set(['ping','getHomeData','getMembers','getInvitationInfo','getInvitations','getWishlistData','previewWishLink','searchPlaces','getPlaceCard']);
 function tripBloomApiUrl_() {
   const url = String(TRIP_BLOOM_API_URL || '').trim();
   if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url)) throw new Error('接続先のGAS URLが未設定です。config.jsを確認してください。');
