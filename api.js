@@ -3,9 +3,9 @@ const TB_API_METHODS = Object.freeze([
   'ping','loginWithKey','getHomeData','logoutSession','getMembers','createInvitation',
   'getInvitationInfo','acceptInvitation','getInvitations','revokeInvitation','removeMember',
   'reissueMemberKey','getWishlistData','previewWishLink','createWish','updateWish','deleteWish',
-  'setWishReaction','setWishImageApproval','searchPlaces','getPlaceCard'
+  'setWishReaction','setWishImageApproval','searchPlaces','getPlaceCard','getTripPlanner','writeTripPlanner'
 ]);
-const TB_READ_METHODS = new Set(['ping','getHomeData','getMembers','getInvitationInfo','getInvitations','getWishlistData','previewWishLink','searchPlaces','getPlaceCard']);
+const TB_READ_METHODS = new Set(['ping','getHomeData','getMembers','getInvitationInfo','getInvitations','getWishlistData','previewWishLink','searchPlaces','getPlaceCard','getTripPlanner']);
 function tripBloomApiUrl_() {
   const url = String(TRIP_BLOOM_API_URL || '').trim();
   if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url)) throw new Error('接続先のGAS URLが未設定です。config.jsを確認してください。');

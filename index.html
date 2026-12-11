@@ -1548,7 +1548,10 @@
 
 <style>
 .tb-place-results{margin-top:12px;display:grid;gap:8px}.tb-place-choice{width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--dark);font-size:14px}.tb-place-choice[aria-pressed=true]{border:2px solid var(--pink);background:var(--bg)}.tb-place-caption{font-size:12px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere}.tb-place-caption a{color:inherit;text-decoration:underline}.tb-place-info{padding:8px 0;border-top:1px solid var(--line);font-size:12px;line-height:1.65}.tb-place-photo-credit{padding:6px 12px;background:white;color:var(--dark);font-size:11px;line-height:1.5;overflow-wrap:anywhere}.tb-place-photo-credit a{color:inherit;text-decoration:underline}.tb-legal{font-size:11px;color:var(--muted);line-height:1.6;margin-top:20px}.tb-legal a{color:inherit}
-</style></head>
+</style><style>
+#tbPlanner{margin:24px 0}.tb-plan-heading{display:flex;align-items:center;gap:12px;margin:0 0 20px}.tb-plan-heading h1{font-size:22px;margin:0}.tb-plan-actions,.tb-plan-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tb-plan-actions{margin:12px 0}.tb-plan-row{justify-content:space-between}.tb-plan-row strong{overflow-wrap:anywhere;min-width:0;flex:1}.tb-plan-primary,.tb-plan-button,.tb-plan-link{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:white;color:var(--dark);font-size:13px;font-weight:600;min-height:42px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}.tb-plan-primary,.tb-plan-button.selected{background:var(--pink);color:white;border-color:var(--pink)}.tb-plan-button:disabled,.tb-plan-primary:disabled{opacity:.45}.tb-plan-card,#tbPlanForm{background:white;border:1px solid white;border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 4px 15px #b9759910;overflow-wrap:anywhere}.tb-plan-meta,.tb-plan-note,#tbPlanStatus{font-size:13px;color:var(--muted);line-height:1.6}.tb-plan-memo{font-size:14px;white-space:pre-wrap;line-height:1.6}.tb-plan-tag{border-radius:20px;background:var(--bg);color:var(--pink);padding:4px 10px;font-size:11px;white-space:nowrap}.tb-plan-days{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px}.tb-plan-days button{flex-shrink:0}.tb-plan-empty{padding:25px 10px;text-align:center;color:var(--muted);font-size:14px}.tb-plan-field{display:grid;gap:6px;font-size:13px;font-weight:600;margin:14px 0}.tb-plan-field input:not([type=checkbox]),.tb-plan-field textarea,.tb-plan-field select{width:100%;min-width:0;border:1px solid var(--line);border-radius:12px;background:white;color:var(--dark);padding:10px;font:inherit;font-size:16px}.tb-plan-check{display:inline-flex;align-items:center;gap:7px;font-size:13px;min-height:42px}.tb-plan-check input,.tb-plan-field input[type=checkbox]{width:20px;height:20px;accent-color:var(--pink)}.tb-plan-warning{color:#a44966;font-size:12px}.tb-plan-link{color:#946381}#tbPlanner progress{width:100%;accent-color:var(--pink)}#tbPlanError{white-space:pre-wrap;margin:8px 0}.tb-plan-actions:last-child{margin-bottom:0}
+</style>
+</head>
 
 <body>
 
@@ -1847,7 +1850,7 @@
             <use href="#i-sparkles"/>
           </svg>
           <span class="menu-label">
-            AIプラン
+            プラン提案
           </span>
         </button>
 
@@ -3252,7 +3255,8 @@
 </section>
 
 
-  <details class="tb-legal"><summary>利用条件・プライバシー</summary><p>Trip Bloom v2.1.1 は招待されたメンバーの旅行計画用アプリです。登録名、候補、メモ、リアクションは旅行内で共有され、Googleスプレッドシートに保存されます。認証キーは共有しないでください。店舗検索には検索語と旅行先をGoogle Mapsに送信します。Google Mapsの情報・写真は表示時に取得し、店舗IDのみ保持します。データ削除・問い合わせは旅行管理者へご連絡ください。</p><p>Google Mapsの情報には<a href="https://www.google.com/intl/ja/help/terms_maps/" target="_blank" rel="noopener noreferrer">Google Maps利用規約</a>と<a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener noreferrer">Googleプライバシーポリシー</a>が適用されます。</p></details></main>
+  <section id="tbPlanner" hidden><header class="tb-plan-heading"><button type="button" class="back-button" aria-label="ホームに戻る" onclick="openPage('ホーム')"><svg class="icon" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><h1 id="tbPlanTitle"></h1></header><p id="tbPlanStatus" role="status"></p><div id="tbPlanError" class="page-error" role="alert" hidden></div><div id="tbPlanBody"></div><form id="tbPlanForm" hidden></form></section>
+<details class="tb-legal"><summary>利用条件・プライバシー</summary><p>Trip Bloom v2.2 は招待されたメンバーの旅行計画用アプリです。登録名、候補、予約、しおり、予算、思い出、リアクションは旅行内で共有され、Googleスプレッドシートに保存されます。持ち物リストは本人専用ですがスプレッドシート管理者は閲覧可能です。予約番号や写真共有URLはメンバーに共有されます。認証キーは共有しないでください。店舗検索には検索語と旅行先をGoogle Mapsに送信します。Google Mapsの情報・写真は表示時に取得し、店舗IDのみ保持します。データ削除・問い合わせは旅行管理者へご連絡ください。</p><p>Google Mapsの情報には<a href="https://www.google.com/intl/ja/help/terms_maps/" target="_blank" rel="noopener noreferrer">Google Maps利用規約</a>と<a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener noreferrer">Googleプライバシーポリシー</a>が適用されます。</p></details></main>
 
   <!-- 下部ナビゲーション -->
 
@@ -8153,7 +8157,84 @@ function installWishUI() {
 
 
 
-  <!-- アプリ起動 -->
+  <script>
+/* Trip Bloom 2.2 — planner UI, no external AI or map requests. */
+const TB_PAGES_={'旅のしおり':'schedule','予約管理':'reservation','予算管理':'budget','持ち物リスト':'packing','旅行マップ':'map','思い出':'memory','AIプラン':'suggest'};
+const TB_TITLES_={schedule:'旅のしおり',reservation:'予約管理',budget:'予算管理',packing:'持ち物リスト',map:'旅行マップ',memory:'思い出',suggest:'プラン提案'};
+const TB_CATS_={reservation:['航空券','ホテル','交通','飲食店','体験','その他'],budget:['交通','宿泊','食事','観光・体験','買い物','その他'],packing:['貴重品','衣類','洗面・衛生','電子機器','その他']};
+const TB_CURRENCIES_=['JPY','USD','KRW','EUR','TWD','VND','THB','GBP','AUD','SGD','HKD'];
+let tbPlanPage_='',tbPlanData_=null,tbPlanScope_=null,tbPlanRequest_=0,tbPlanBusy_=false,tbPlanRead_=false,tbPlanEdit_=null,tbPlanDay_='',tbPlanOnly_ = false,tbPlanDraft_=[],tbPlanGenerated_=false;
+function tbP_(id){return document.getElementById(id);}
+function tbPN_(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
+function tbPB_(label,fn,primary=false){const n=tbPN_('button',primary?'tb-plan-primary':'tb-plan-button',label);n.type='button';n.disabled=tbPlanRead_||tbPlanBusy_;n.onclick=fn;return n;}
+function tbPScope_(){return authToken&&homeData?JSON.stringify([authToken,homeData.tripId,homeData.userId]):'';}
+function tbPError_(text){const el=tbP_('tbPlanError');el.textContent=text||'';el.hidden=!text;}
+function tbPMessage_(text){tbP_('tbPlanStatus').textContent=text||'';}
+function tbPClear_(all){tbPlanRequest_++;tbPlanPage_='';tbPlanEdit_=null;tbPlanDraft_=[];tbPlanGenerated_=false;tbPlanRead_=false;tbPlanBusy_=false;tbP_('tbPlanner').hidden=true;tbP_('tbPlanBody').replaceChildren();tbP_('tbPlanBody').hidden=false;tbP_('tbPlanForm').replaceChildren();tbP_('tbPlanForm').hidden=true;tbPError_('');tbPMessage_('');if(all){tbPlanData_=null;tbPlanScope_=null;tbPlanDay_='';tbPlanOnly_=false;}}
+function tbPRead_(){
+  if(tbPlanRead_||tbPlanBusy_||!tbPlanPage_||tbPlanEdit_||!tbPScope_())return;
+  const scope=tbPScope_(),req=++tbPlanRequest_;tbPlanRead_=true;tbPRender_();tbPMessage_(tbPlanData_?'最新情報を確認中…':'読み込み中…');
+  tripBloomApi().withSuccessHandler(data=>{if(req!==tbPlanRequest_||scope!==tbPScope_()||!tbPlanPage_)return;tbPlanRead_=false;tbPlanData_=data;tbPlanScope_=scope;tbPMessage_('');tbPError_('');if(!tbPlanEdit_)tbPRender_();}).withFailureHandler(e=>{if(req!==tbPlanRequest_||scope!==tbPScope_())return;tbPlanRead_=false;tbPlanData_=null;tbP_('tbPlanBody').replaceChildren();tbPMessage_('');tbPError_(e.message||'取得できませんでした。');tbP_('tbPlanBody').append(tbPB_('再取得',tbPRead_));}).getTripPlanner(authToken,String(homeData.tripId));
+}
+function tbPOpen_(page){
+  const scope=tbPScope_();if(!scope||tbPlanBusy_||wishMutationBusy_())return;
+  if(page==='suggest'&&homeData.role!=='admin')return;
+  tbPClear_(tbPlanScope_!==scope);resetWishUI_(true);resetMembersPage();tbP_('home').hidden=true;tbP_('tbPlanner').hidden=false;tbPlanPage_=page;tbPlanDay_=String(homeData.startDate);tbP_('tbPlanTitle').textContent=TB_TITLES_[page];updateNavigation_('');if(page==='schedule'){const n=document.querySelectorAll('.nav-button')[2];n.classList.add('active');n.setAttribute('aria-current','page');}window.scrollTo(0,0);tbPRender_();tbPRead_();
+}
+function tbPDateList_(){const a=[];const start=Date.parse(homeData.startDate),end=Date.parse(homeData.endDate);for(let t=start;Number.isFinite(t)&&t<=end&&a.length<120;t+=86400000)a.push(new Date(t).toISOString().slice(0,10));return a;}
+function tbPDateBar_(parent){const bar=tbPN_('div','tb-plan-days');for(const d of tbPDateList_()){const b=tbPB_(d.slice(5).replace('-','/'),()=>{tbPlanDay_=d;tbPRender_();});b.classList.toggle('selected',d===tbPlanDay_);b.setAttribute('aria-pressed',String(d===tbPlanDay_));bar.append(b);}parent.append(bar);}
+function tbPLink_(label,url){if(typeof url!=='string'||!/^https:\/\//i.test(url))return null;let u;try{u=new URL(url);if(u.protocol!=='https:'||u.username||u.password)return null;}catch(e){return null;}const a=tbPN_('a','tb-plan-link',label);a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';return a;}
+function tbPMap_(place){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(place+' '+String(homeData.destination||''));}
+function tbPEmpty_(p,s){p.append(tbPN_('div','tb-plan-empty',s));}
+function tbPCard_(r){const d=r.data,c=tbPN_('article','tb-plan-card');const top=tbPN_('div','tb-plan-row');top.append(tbPN_('strong','',d.title));if(r.kind==='reservation'||d.fixed)top.append(tbPN_('span','tb-plan-tag','固定'));c.append(top);
+  let meta='';if(r.kind==='schedule'||r.kind==='reservation')meta=d.date+' '+d.start+' – '+(d.endDate!==d.date?d.endDate+' ':'')+d.end+(d.place?' / '+d.place:'');if(r.kind==='budget')meta=d.category+' / '+d.scope+' / 予定 '+tbPMoney_(d.planned,d.currency)+'・実績 '+tbPMoney_(d.actual,d.currency)+(d.cash?' / 現金のみ':'');if(r.kind==='packing')meta=d.category;if(r.kind==='memory')meta=d.date;if(meta)c.append(tbPN_('p','tb-plan-meta',meta));
+  if(r.kind==='reservation'){c.append(tbPN_('p','tb-plan-meta',d.category+(d.reference?' / 予約番号：'+d.reference:'')+' / '+tbPMoney_(d.amount,d.currency)));}
+  if(d.memo)c.append(tbPN_('p','tb-plan-memo',d.memo));
+  const actions=tbPN_('div','tb-plan-actions');if(r.kind==='packing'){const check=tbPN_('input');check.type='checkbox';check.checked=d.checked;check.disabled=tbPlanBusy_||tbPlanRead_;const l=tbPN_('label','tb-plan-check');l.append(check,document.createTextNode(d.checked?'準備済み':'未準備'));check.onchange=()=>tbPWrite_('save',{...r,data:{...d,checked:check.checked}});actions.append(l);}
+  if(r.kind==='schedule'){const b=tbPB_(d.state==='訪問済み'?'予定に戻す':'訪問済みにする',()=>tbPWrite_('save',{...r,data:{...d,state:d.state==='訪問済み'?'予定':'訪問済み'}}));actions.append(b,tbPN_('span','tb-plan-meta',d.state));}
+  if(d.place){const a=tbPLink_('地図',tbPMap_(d.place));if(a)actions.append(a);}if(d.url){const a=tbPLink_(r.kind==='memory'?'写真・アルバムを開く':'リンクを開く',d.url);if(a)actions.append(a);}
+  actions.append(tbPB_('編集',()=>tbPEdit_(r.kind,r)),tbPB_('削除',()=>{if(confirm('「'+d.title+'」を削除しますか？'))tbPWrite_('delete',{id:r.id,revision:r.revision});}));c.append(actions);return c;
+}
+function tbPMoney_(n,c){return Number(n).toLocaleString('ja-JP',{maximumFractionDigits:2})+' '+c;}
+function tbPInterval_(d,kind){if(kind==='reservation'&&d.category==='ホテル'&&d.endDate!==d.date)return [[d.date+' '+d.start,d.date+' '+tbPAddTime_(d.start,30)],[d.endDate+' '+d.end,d.endDate+' '+tbPAddTime_(d.end,30)]];return [[d.date+' '+d.start,(d.endDate||d.date)+' '+d.end]];}
+function tbPAddTime_(s,n){const [h,m]=s.split(':').map(Number);const v=Math.min(1439,h*60+m+n);return String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0');}
+function tbPConflict_(d,kind,rows,id){if(d.state==='スキップ')return false;return rows.some(r=>r.id!==id&&['schedule','reservation'].includes(r.kind)&&r.data.state!=='スキップ'&&tbPInterval_(d,kind).some(a=>tbPInterval_(r.data,r.kind).some(b=>a[0]<b[1]&&b[0]<a[1])));}
+function tbPRender_(){
+  const p=tbP_('tbPlanBody');p.replaceChildren();if(!tbPlanPage_||!tbPlanData_)return;const rows=tbPlanData_.records,page=tbPlanPage_;const current=rows.filter(r=>r.kind===page);const tools=tbPN_('div','tb-plan-actions');
+  if(['schedule','reservation','budget','packing','memory'].includes(page))tools.append(tbPB_('＋ 追加',()=>tbPEdit_(page,null),true));tools.append(tbPB_('更新',tbPRead_));p.append(tools);
+  if(page==='schedule'){
+    tbPDateBar_(p);const all=rows.filter(r=>['schedule','reservation'].includes(r.kind));const list=all.filter(r=>r.data.date<=tbPlanDay_&&(r.data.endDate||r.data.date)>=tbPlanDay_).sort((a,b)=>(a.data.date+a.data.start).localeCompare(b.data.date+b.data.start));
+    const now=new Date();const local=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(now);const next=all.filter(r=>r.data.state!=='スキップ'&&r.data.state!=='訪問済み'&&r.data.date+' '+r.data.start>=local).sort((a,b)=>(a.data.date+a.data.start).localeCompare(b.data.date+b.data.start))[0];if(next)p.append(tbPN_('p','tb-plan-note','次の予定：'+next.data.date+' '+next.data.start+' '+next.data.title+'（日本時間）'));
+    if(!list.length)tbPEmpty_(p,'この日の予定はまだありません。');for(const r of list){const card=tbPCard_(r);if(tbPConflict_(r.data,r.kind,all,r.id))card.append(tbPN_('p','tb-plan-warning','他の予定と時間が重なっています。'));p.append(card);}return;
+  }
+  if(page==='map'){
+    tbPDateBar_(p);p.append(tbPN_('p','tb-plan-note','日別の予定をGoogleマップで開けます。移動時間・ルートはGoogleマップ上でご確認ください。'));const list=rows.filter(r=>['schedule','reservation'].includes(r.kind)&&r.data.date===tbPlanDay_&&r.data.place&&r.data.state!=='スキップ').sort((a,b)=>a.data.start.localeCompare(b.data.start));for(const r of list){const c=tbPN_('div','tb-plan-card');c.append(tbPN_('strong','',r.data.start+' '+r.data.title));c.append(tbPLink_('Googleマップで開く',tbPMap_(r.data.place)));p.append(c);}if(list.length>=2){const names=list.map(r=>r.data.place+' '+homeData.destination);const parts=names.slice(0,5);const url='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(parts[0])+'&destination='+encodeURIComponent(parts.at(-1))+'&waypoints='+encodeURIComponent(parts.slice(1,-1).join('|'));p.append(tbPLink_('最初の'+parts.length+'地点のルートを開く',url));}p.append(tbPN_('h3','','行きたい場所'));for(const w of tbPlanData_.wishes){const c=tbPN_('div','tb-plan-card');c.append(tbPN_('strong','',w.name),tbPLink_('地図で検索',tbPMap_(w.name)));p.append(c);}if(!list.length&&!tbPlanData_.wishes.length)tbPEmpty_(p,'予定や候補を登録すると表示されます。');return;
+  }
+  if(page==='suggest'){p.append(tbPN_('p','tb-plan-note','優先度順の簡易自動提案です。生成AI・営業時間・移動時間・天候は未連携。固定予約を避けて仮の1時間枠を作ります。必ず内容を確認してから登録してください。'));p.append(tbPB_('候補からプランを作る',()=>{tbPSuggest_();tbPRender_();},true));if(tbPlanGenerated_&&!tbPlanDraft_.length)tbPEmpty_(p,'未登録の候補、または空き時間がありません。');for(const d of tbPlanDraft_){const c=tbPN_('div','tb-plan-card');c.append(tbPN_('strong','',d.title),tbPN_('p','tb-plan-meta',d.date+' '+d.start+' – '+d.end));p.append(c);}if(tbPlanDraft_.length)p.append(tbPB_('この案をしおりに追加',()=>{if(confirm('仮のプランをしおりに追加しますか？'))tbPWrite_('apply',{items:tbPlanDraft_});},true));return;}
+  if(page==='budget'){
+    p.append(tbPN_('p','tb-plan-note','通貨別・旅行全体の予算と実績。予約金額は自動加算されません。1人分は参加人数を掛けて集計します。'));const totals=new Map(),categories=new Map();for(const r of current){const d=r.data;const t=totals.get(d.currency)||[0,0];const m=d.scope==='1人分'?Math.max(1,tbPlanData_.memberCount):1;t[0]+=d.planned*m;t[1]+=d.actual*m;totals.set(d.currency,t);const k=d.currency+' / '+d.category,v=categories.get(k)||[0,0];v[0]+=d.planned*m;v[1]+=d.actual*m;categories.set(k,v);}for(const [c,t] of totals){const el=tbPN_('div','tb-plan-card');el.append(tbPN_('strong','',c+' 合計'),tbPN_('p','','予定 '+tbPMoney_(t[0],c)+' / 実績 '+tbPMoney_(t[1],c)),tbPN_('p','tb-plan-meta','残り '+tbPMoney_(t[0]-t[1],c)+' / 1人あたり実績 '+tbPMoney_(t[1]/Math.max(1,tbPlanData_.memberCount),c)));p.append(el);}if(categories.size){const box=tbPN_('div','tb-plan-card');box.append(tbPN_('strong','','カテゴリ別'));for(const [k,v] of categories)box.append(tbPN_('p','tb-plan-meta',k+'：予定 '+v[0].toLocaleString('ja-JP')+' / 実績 '+v[1].toLocaleString('ja-JP')));p.append(box);}}
+  if(page==='packing'){p.append(tbPN_('p','tb-plan-note','このリストは自分専用です。他の旅行メンバーには表示されません。'));const done=current.filter(r=>r.data.checked).length;p.append(tbPN_('p','tb-plan-note',done+' / '+current.length+' 個 準備済み'));const pr=tbPN_('progress');pr.max=Math.max(1,current.length);pr.value=done;p.append(pr);p.append(tbPB_('基本の持ち物を追加',()=>tbPWrite_('template',{})),tbPB_(tbPlanOnly_?'すべて表示':'未準備のみ',()=>{tbPlanOnly_=!tbPlanOnly_;tbPRender_();}));}
+  if(page==='memory')p.append(tbPN_('p','tb-plan-note','日付とメモ、共有許可のある写真・アルバムURLを保存できます。画像ファイルの直接アップロードは未対応です。'));
+  if(page==='reservation')p.append(tbPN_('p','tb-plan-note','予約はしおりにも固定予定として表示されます。ホテルの複数日滞在はチェックイン・アウトの前後を確認してください。'));
+  const visible=current.filter(r=>page!=='packing'||!tbPlanOnly_||!r.data.checked).sort((a,b)=>String(a.data.date||a.data.category||'').localeCompare(String(b.data.date||b.data.category||''))||String(a.data.start||'').localeCompare(String(b.data.start||'')));if(!visible.length)tbPEmpty_(p,'まだ登録がありません。');for(const r of visible)p.append(tbPCard_(r));
+}
+function tbPSuggest_(){tbPlanGenerated_=true;tbPlanDraft_=[];const rows=tbPlanData_.records.slice();const used=new Set(rows.filter(r=>r.kind==='schedule').map(r=>r.data.wishId));const wishes=tbPlanData_.wishes.filter(w=>!used.has(w.id)).sort((a,b)=>b.priority-a.priority);let i=0;for(const date of tbPDateList_()){for(const start of ['10:00','11:30','13:00','14:30','16:00','17:30']){if(i>=wishes.length||i>=30)return;const w=wishes[i];const d={title:w.name,place:w.name,date:date,start:start,end:tbPAddTime_(start,60),memo:'簡易提案・要確認',url:'',state:'予定',fixed:false,wishId:w.id};if(tbPConflict_(d,'schedule',rows,''))continue;tbPlanDraft_.push(d);rows.push({kind:'schedule',id:'draft'+i,data:d});i++;}}}
+function tbPField_(form,key,label,type,val,options){const l=tbPN_('label','tb-plan-field');l.append(tbPN_('span','',label));let e;if(type==='select'){e=tbPN_('select');for(const o of options){const op=tbPN_('option','',o);op.value=o;e.append(op);}e.value=val;}else if(type==='textarea'){e=tbPN_('textarea');e.rows=3;e.maxLength=1000;e.value=val||'';}else{e=tbPN_('input');e.type=type;if(type==='checkbox')e.checked=!!val;else{e.value=val??'';if(type==='number'){e.min='0';e.max='100000000';e.step='0.01';}if(type==='date'){e.min=homeData.startDate;e.max=homeData.endDate;}if(type==='text'||type==='url')e.maxLength=type==='url'?1500:200;}}e.name=key;if(key==='title'||['date','start','end','endDate'].includes(key))e.required=true;l.append(e);form.append(l);return e;}
+function tbPEdit_(kind,r){if(tbPlanBusy_||tbPlanRead_)return;tbPlanEdit_={kind:kind,record:r};const form=tbP_('tbPlanForm');form.replaceChildren();form.hidden=false;tbP_('tbPlanBody').hidden=true;const d=r?r.data:{};const field=(k,l,t,v,opts)=>tbPField_(form,k,l,t,v,opts);form.append(tbPN_('h3','',r?'編集':'新規登録'));
+  const title=field('title','名称','text',d.title||'');title.maxLength=150;
+  if(kind==='schedule'){const select=field('wishId','行きたい場所から選ぶ（任意）','select','',[''].concat(tbPlanData_.wishes.map(w=>w.id)));for(const op of select.options){op.textContent=op.value?(tbPlanData_.wishes.find(w=>w.id===op.value)||{}).name||op.value:'手入力';}if(d.wishId&&!Array.from(select.options).some(o=>o.value===d.wishId)){const op=tbPN_('option','','削除済み候補');op.value=d.wishId;select.append(op);}select.value=d.wishId||'';select.onchange=()=>{const w=tbPlanData_.wishes.find(w=>w.id===select.value);if(w){title.value=w.name;form.elements.place.value=w.name;}};}
+  if(kind==='schedule'||kind==='reservation'){field('date','開始日','date',d.date||tbPlanDay_||homeData.startDate);field('start','開始時刻','time',d.start||'10:00');if(kind==='reservation')field('endDate','終了日','date',d.endDate||d.date||tbPlanDay_||homeData.startDate);field('end','終了時刻','time',d.end||'11:00');field('place','場所','text',d.place||'');field('url','確認URL（任意）','url',d.url||'');if(kind==='schedule'){field('state','状態','select',d.state||'予定',['予定','訪問済み','スキップ']);field('fixed','固定予定','checkbox',d.fixed||false);}else{field('category','種別','select',d.category||'航空券',TB_CATS_.reservation);field('reference','予約番号（共有されます）','text',d.reference||'');field('amount','金額','number',d.amount??0);field('currency','通貨','select',d.currency||'JPY',TB_CURRENCIES_);}}
+  if(kind==='budget'){field('category','カテゴリ','select',d.category||'食事',TB_CATS_.budget);field('planned','予定金額','number',d.planned??0);field('actual','実績金額','number',d.actual??0);field('currency','通貨','select',d.currency||'JPY',TB_CURRENCIES_);field('scope','金額の対象','select',d.scope||'全員分',['全員分','1人分']);field('cash','現金のみ','checkbox',d.cash||false);}
+  if(kind==='packing'){field('category','カテゴリ','select',d.category||'その他',TB_CATS_.packing);field('checked','準備済み','checkbox',d.checked||false);}
+  if(kind==='memory'){field('date','日付','date',d.date||tbPlanDay_||homeData.startDate);field('url','写真・アルバム共有URL（任意）','url',d.url||'');}
+  field('memo','メモ','textarea',d.memo||'');const actions=tbPN_('div','tb-plan-actions');const save=tbPN_('button','tb-plan-primary','保存する');save.type='submit';actions.append(save,tbPB_('キャンセル',tbPCloseEdit_));form.append(actions);form.onsubmit=e=>{e.preventDefault();if(tbPlanBusy_)return;const payload={};for(const n of form.querySelectorAll('[name]'))payload[n.name]=n.type==='checkbox'?n.checked:n.type==='number'?Number(n.value):n.value; if(['schedule','reservation'].includes(kind)&&tbPConflict_(payload,kind,tbPlanData_.records,r?r.id:'')&&!confirm('他の予定と時間が重なっています。このまま保存しますか？'))return;tbPWrite_('save',{id:r?r.id:'',revision:r?r.revision:0,kind:kind,data:payload});};window.scrollTo(0,0);
+}
+function tbPCloseEdit_(){if(tbPlanBusy_)return;tbPlanEdit_=null;tbP_('tbPlanForm').hidden=true;tbP_('tbPlanForm').replaceChildren();tbP_('tbPlanBody').hidden=false;tbPRender_();}
+function tbPWrite_(action,record){if(tbPlanBusy_||tbPlanRead_||!tbPlanData_)return;const scope=tbPScope_(),req=++tbPlanRequest_;tbPlanBusy_=true;tbPError_('');tbPMessage_('保存中…');const controls=Array.from(tbP_('tbPlanner').querySelectorAll('button,input,select,textarea'));controls.forEach(e=>e.disabled=true);const unlock=()=>{tbPlanBusy_=false;controls.forEach(e=>e.disabled=false);tbPMessage_('');};tripBloomApi().withSuccessHandler(result=>{if(req!==tbPlanRequest_||scope!==tbPScope_())return;unlock();if(result.deleted)tbPlanData_.records=tbPlanData_.records.filter(r=>r.id!==result.deleted);for(const r of result.records||[]){const i=tbPlanData_.records.findIndex(x=>x.id===r.id);if(i>=0)tbPlanData_.records[i]=r;else tbPlanData_.records.push(r);}if(action==='apply'){tbPlanDraft_=[];tbPlanGenerated_=false;}tbPCloseEdit_();showMemberToast(result.warning||'保存しました');}).withFailureHandler(e=>{if(req!==tbPlanRequest_||scope!==tbPScope_())return;unlock();tbPError_(e.message||'保存できませんでした。');if(!tbPlanEdit_)tbPRender_();}).writeTripPlanner(authToken,String(homeData.tripId),action,record);}
+function installTripPlanner_(){const prev=openPage;openPage=function(name){if(tbPlanBusy_||wishMutationBusy_()||!authToken||!homeData)return;if(tbPlanEdit_&&!confirm('入力中の内容を破棄しますか？'))return;if(Object.prototype.hasOwnProperty.call(TB_PAGES_,name)){tbPOpen_(TB_PAGES_[name]);return;}if(name!=='設定'&&name!=='ログアウト')tbPClear_(false);prev(name);};for(const name of ['showLogin','showError','renderHome']){const previous=name==='showLogin'?showLogin:name==='showError'?showError:renderHome;const wrapped=function(...args){tbPClear_(true);return previous.apply(this,args);};if(name==='showLogin')showLogin=wrapped;else if(name==='showError')showError=wrapped;else renderHome=wrapped;}document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tbPlanPage_&&!tbPlanEdit_)tbPRead_();});setInterval(()=>{if(!document.hidden&&tbPlanPage_&&!tbPlanEdit_)tbPRead_();},60000);}
+
+</script>
+<!-- アプリ起動 -->
 
   <script>
 
@@ -8263,6 +8344,7 @@ function installWishUI() {
 
       // ログイン・招待判定を開始
 
+      installTripPlanner_();
       initializeInvitation();
 
     } catch (error) {
