@@ -1,5 +1,5 @@
 /* Cache public application shell only. API requests, images and private data are never cached here. */
-const CACHE = 'trip-bloom-shell-v2.3';
+const CACHE = 'trip-bloom-shell-v2.4';
 const SHELL = ['index.html','api.js','config.js','manifest.webmanifest','icon-192.png','icon-512.png'];
 const URLS = SHELL.map(p=>new URL(p,self.registration.scope).href);
 self.addEventListener('install',event=>{
