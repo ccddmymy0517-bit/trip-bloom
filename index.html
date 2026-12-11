@@ -3252,7 +3252,7 @@
 </section>
 
 
-  <details class="tb-legal"><summary>利用条件・プライバシー</summary><p>Trip Bloom v2.1 は招待されたメンバーの旅行計画用アプリです。登録名、候補、メモ、リアクションは旅行内で共有され、Googleスプレッドシートに保存されます。認証キーは共有しないでください。店舗検索には検索語と旅行先をGoogle Mapsに送信します。Google Mapsの情報・写真は表示時に取得し、店舗IDのみ保持します。データ削除・問い合わせは旅行管理者へご連絡ください。</p><p>Google Mapsの情報には<a href="https://www.google.com/intl/ja/help/terms_maps/" target="_blank" rel="noopener noreferrer">Google Maps利用規約</a>と<a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener noreferrer">Googleプライバシーポリシー</a>が適用されます。</p></details></main>
+  <details class="tb-legal"><summary>利用条件・プライバシー</summary><p>Trip Bloom v2.1.1 は招待されたメンバーの旅行計画用アプリです。登録名、候補、メモ、リアクションは旅行内で共有され、Googleスプレッドシートに保存されます。認証キーは共有しないでください。店舗検索には検索語と旅行先をGoogle Mapsに送信します。Google Mapsの情報・写真は表示時に取得し、店舗IDのみ保持します。データ削除・問い合わせは旅行管理者へご連絡ください。</p><p>Google Mapsの情報には<a href="https://www.google.com/intl/ja/help/terms_maps/" target="_blank" rel="noopener noreferrer">Google Maps利用規約</a>と<a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener noreferrer">Googleプライバシーポリシー</a>が適用されます。</p></details></main>
 
   <!-- 下部ナビゲーション -->
 
@@ -7704,12 +7704,13 @@ function tbResetPlacesEditor_(){
 }
 function tbParseShare_(raw){
   raw=String(raw||"").trim();
-  const match=raw.match(/https?:\/\/[^\s<>「」『』【】（）]+/i);
-  const url=match ? match[0].replace(/[、。)\],]+$/g,"") : "";
-  const lines=raw.split(/\r?\n/).map(v=>v.trim()).filter(v=>v&&!/https?:\/\//i.test(v)&&!/^〒|^住所[:：]|^TEL[:：]|^電話[:：]|^食べログ[：:]?$|^\d{2,4}-\d/i.test(v));
-  const inline=match?raw.slice(0,match.index).trim():"";
-  const query=(lines[0]||inline||(!match?raw:"")).slice(0,150);
-  return {url:url,query:query};
+  const match=raw.match(/https?:\/\/[^\s<>「」『』【】（）\[\]]+/i);
+  const url=match?match[0].replace(/[、。)\],]+$/g,""):"";
+  const cleaned=raw.replace(/\[https?:\/\/[^\]]+\]\(https?:\/\/[^)]+\)/gi,"").replace(/https?:\/\/[^\s<>「」『』【】（）\[\]]+/gi,"");
+  const lines=cleaned.split(/\r?\n/).map(v=>v.replace(/^[\s\[\]「」『』【】()（）]+|[\s\[\]「」『』【】()（）]+$/g,"").replace(/^(?:店舗名|店名)\s*[:：]\s*/,"").trim()).filter(v=>v&&!/^(?:〒|住所[:：]?|TEL[:：]?|電話[:：]?|食べログ(?:で見る|アプリ)?[：:]?$|\d{2,4}-\d|北海道札幌市|札幌市|営業時間|定休日|共有|https?[:：])/i.test(v));
+  let query=lines[0]||"";
+  if(/https?:\/\//i.test(query))query="";
+  return {url:url,query:query.slice(0,150)};
 }
 function tbLink_(parent,label,url){
   const safe=wishSafeUrl_(url);if(!safe||!safe.startsWith("https:"))return;
@@ -7718,12 +7719,13 @@ function tbLink_(parent,label,url){
 function tbAttributions_(parent,attrs){
   (Array.isArray(attrs)?attrs:[]).forEach(a=>{const name=String(a.provider||a.displayName||"");if(!name)return;parent.appendChild(document.createTextNode(" · "));if(a.providerUri||a.uri)tbLink_(parent,name,a.providerUri||a.uri);else parent.appendChild(document.createTextNode(name));});
 }
-function tbShowPlaceChoices_(places){
+function tbShowPlaceChoices_(places,issue,queryHint){
   const box=wishElement_("tbPlaceResults");box.textContent="";box.hidden=false;
-  box.appendChild(wishNode_("div","tb-place-caption",places.length?"該当する店舗を選択してください（Google Maps）":"店舗を特定できませんでした。店舗名を入力し直すか、手動で保存できます。"));
+  box.appendChild(wishNode_("div","tb-place-caption",places.length?"該当する店舗を選択してください（Google Maps）。支店名は店舗名欄で確認できます。":(issue||"店舗を特定できませんでした。店舗名を入力し直すか、手動で保存できます。")));
+  if(queryHint)box.appendChild(wishNode_("div","tb-place-caption","検索語："+queryHint));
   places.forEach(p=>{
     const b=wishNode_("button","tb-place-choice");b.type="button";b.setAttribute("aria-pressed","false");
-    b.appendChild(wishNode_("strong","",p.name||"名称不明"));b.appendChild(wishNode_("div","tb-place-caption",p.address||""));
+    b.appendChild(wishNode_("strong","",p.name||"名称不明"));b.appendChild(wishNode_("div","tb-place-caption",p.address||""));if(p.businessStatus==="CLOSED_PERMANENTLY"||p.businessStatus==="CLOSED_TEMPORARILY")b.appendChild(wishNode_("div","tb-place-caption",p.businessStatus==="CLOSED_PERMANENTLY"?"閉業（Google Maps）":"臨時休業（Google Maps）"));
     b.onclick=()=>{tbSelectedPlace_=p.id;tbManualSave_=false;box.querySelectorAll("button[aria-pressed]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));showWishError_("wishFormError","");};
     box.appendChild(b);const credit=wishNode_("div","tb-place-caption","Google Maps");tbAttributions_(credit,p.attributions);credit.appendChild(document.createTextNode(" · "));tbLink_(credit,"地図で確認",p.mapsUrl);box.appendChild(credit);
   });
@@ -7733,7 +7735,8 @@ function analyzeWishUrl(){
   if(!homeData||!authToken||wishAnalyzing||wishSaving||wishElement_("wishEditor").hidden)return;
   const parsed=tbParseShare_(wishElement_("wishUrl").value);
   const currentName=wishElement_("wishName").value.trim();
-  const query=parsed.query||(/未確認|^食べログ(?:の店舗)?$/.test(currentName)&&parsed.url?"":currentName);
+  const usableName=/未確認|店舗ID|^食べログ(?:の店舗)?$/.test(currentName)&&parsed.url?"":currentName;
+  const query=(wishNameManuallyEdited?usableName:"" )||parsed.query||usableName;
   if(!query&&!parsed.url)return;
   if(parsed.url&&!wishSafeUrl_(parsed.url)){showWishError_("wishFormError","URLを確認してください。");return;}
   const token=authToken,trip=homeData.tripId,version=wishEditorVersion,id=++wishPreviewRequestId;
@@ -7741,10 +7744,11 @@ function analyzeWishUrl(){
   const current=()=>wishEditorContextValid_(token,trip,version)&&id===wishPreviewRequestId;
   tripBloomApi().withSuccessHandler(result=>{
     if(!current())return;wishAnalyzing=false;tbPlaceSearchDone_=true;
-    if(!wishElement_("wishName").value.trim()&&parsed.query){wishAutoName=parsed.query;wishElement_("wishName").value=parsed.query;}
-    tbShowPlaceChoices_(result&&Array.isArray(result.places)?result.places:[]);updateWishEditorButtons_();
+    const hint=String(result&&result.independentName||parsed.query||"");
+    if(!wishNameManuallyEdited&&hint&&(!currentName||/未確認|店舗ID|^食べログ(?:の店舗)?$/.test(currentName))){wishAutoName=hint;wishElement_("wishName").value=hint;}
+    tbShowPlaceChoices_(result&&Array.isArray(result.places)?result.places:[],result&&result.issue,result&&result.queryHint);updateWishEditorButtons_();
   }).withFailureHandler(error=>{
-    if(!current())return;wishAnalyzing=false;tbPlaceSearchDone_=true;tbShowPlaceChoices_([]);showWishError_("wishFormError",wishErrorMessage_(error));updateWishEditorButtons_();
+    if(!current())return;wishAnalyzing=false;tbPlaceSearchDone_=true;tbShowPlaceChoices_([],wishErrorMessage_(error),query);updateWishEditorButtons_();
   }).searchPlaces(token,trip,query,parsed.url);
 }
 
