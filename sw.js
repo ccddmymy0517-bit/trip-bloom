@@ -1,6 +1,6 @@
 /* Cache public application shell only. API requests, images and private data are never cached here. */
-const CACHE = 'trip-bloom-shell-v2.6';
-const SHELL = ['index.html','api.js','config.js','manifest.webmanifest','icon-192.png','icon-512.png'];
+const CACHE = 'trip-bloom-shell-v2.7';
+const SHELL = ['index.html','api.js','config.js','map-config.js','manifest.webmanifest','icon-192.png','icon-512.png'];
 const URLS = SHELL.map(p=>new URL(p,self.registration.scope).href);
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(URLS.map(url=>new Request(url,{cache:"reload"})))));

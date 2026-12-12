@@ -6,11 +6,12 @@
   <meta name="theme-color" content="#fff5f8">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="referrer" content="no-referrer">
+  <meta name="referrer" content="origin">
   <title>Trip Bloom</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icon-192.png">
   <script src="config.js"></script>
+  <script src="map-config.js"></script>
   <script src="api.js"></script>
   <meta charset="UTF-8">
 
@@ -1560,6 +1561,8 @@
 .tb-plan-card .tb-route-card>summary{font-size:12px;font-weight:500;color:#625b63}
 </style>
 <style>.wish-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.tb26-tools{display:flex;flex-wrap:wrap;gap:8px}.tb26-hotel{margin:8px 0;color:#766b73;font-size:13px}.tb26-hotel>summary{cursor:pointer;padding:10px;border-bottom:1px solid #e8dce4}.tb26-hotel>.tb-plan-card{margin-top:8px}</style>
+
+<style>.tb27-map-panel h3{margin:0 0 8px}.tb27-map-canvas{width:100%;height:clamp(320px,55vh,480px);border:1px solid #e7dce2;border-radius:12px;margin:10px 0}.tb27-filters{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap}.tb27-map-filter{flex:1;min-width:120px;font:inherit;padding:9px;border:1px solid #e6d6e0;border-radius:8px;background:#fff;color:#68465b}.tb27-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:#68465b}.tb27-legend span{display:inline-flex;align-items:center;gap:4px}.tb27-legend i{width:10px;height:10px;border-radius:50%;display:inline-block}.tb27-missing-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-size:13px;margin:8px 0}.tb27-popup{color:#333;max-width:220px}.tb27-map-panel [hidden]{display:none!important}</style>
 </head>
 
 <body>
@@ -3253,7 +3256,7 @@
 
 
   <section id="tbPlanner" hidden><header class="tb-plan-heading"><button type="button" class="back-button" aria-label="ホームに戻る" onclick="openPage('ホーム')"><svg class="icon" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><h1 id="tbPlanTitle"></h1></header><p id="tbPlanStatus" role="status"></p><div id="tbPlanError" class="page-error" role="alert" hidden></div><div id="tbPlanBody"></div><form id="tbPlanForm" hidden></form></section>
-<details class="tb-legal"><summary>利用条件・プライバシー</summary><p>Trip Bloom v2.6 は招待されたメンバーの旅行計画用アプリです。登録名、候補、予約、しおり、予算、思い出、リアクションは旅行内で共有され、Googleスプレッドシートに保存されます。持ち物リストは本人専用ですがスプレッドシート管理者は閲覧可能です。予約番号や写真共有URL、移動案内はメンバーに共有されます。経路リンクを開くと出発地・到着地がGoogle Mapsへ送信されます。認証キーは共有しないでください。店舗検索には検索語と旅行先をGoogle Mapsに送信します。Google Mapsの情報・写真は表示時に取得し、店舗IDのみ保持します。データ削除・問い合わせは旅行管理者へご連絡ください。</p><p>Google Mapsの情報には<a href="https://www.google.com/intl/ja/help/terms_maps/" target="_blank" rel="noopener noreferrer">Google Maps利用規約</a>と<a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener noreferrer">Googleプライバシーポリシー</a>が適用されます。</p></details></main>
+<details class="tb-legal"><summary>利用条件・プライバシー</summary><p>Trip Bloom v2.7 は招待されたメンバーの旅行計画用アプリです。登録名、候補、予約、しおり、予算、思い出、リアクションは旅行内で共有され、Googleスプレッドシートに保存されます。持ち物リストは本人専用ですがスプレッドシート管理者は閲覧可能です。予約番号や写真共有URL、移動案内はメンバーに共有されます。経路リンクを開くと出発地・到着地がGoogle Mapsへ送信されます。認証キーは共有しないでください。店舗検索には検索語と旅行先をGoogle Mapsに送信します。Google Mapsの情報・写真は表示時に取得し、店舗IDのみ保持します。一括地図表示では店舗IDをGoogle Mapsへ送信し、位置情報を表示中のみ利用します。データ削除・問い合わせは旅行管理者へご連絡ください。</p><p>Google Mapsの情報には<a href="https://www.google.com/intl/ja/help/terms_maps/" target="_blank" rel="noopener noreferrer">Google Maps利用規約</a>と<a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener noreferrer">Googleプライバシーポリシー</a>が適用されます。</p></details></main>
 
   <!-- 下部ナビゲーション -->
 
@@ -8248,6 +8251,68 @@ function tbPMoney_(n,c){return Number(n).toLocaleString('ja-JP',{maximumFraction
 function tbPInterval_(d,kind){if(kind==='reservation'&&d.category==='ホテル')return [];return [[d.date+' '+d.start,(d.endDate||d.date)+' '+d.end]];}
 function tbPAddTime_(s,n){const [h,m]=s.split(':').map(Number);const v=Math.min(1439,h*60+m+n);return String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0');}
 function tbPConflict_(d,kind,rows,id){if(d.state==='スキップ')return false;return rows.some(r=>r.id!==id&&['schedule','reservation'].includes(r.kind)&&r.data.state!=='スキップ'&&tbPInterval_(d,kind).some(a=>tbPInterval_(r.data,r.kind).some(b=>a[0]<b[1]&&b[0]<a[1])));}
+// v2.7: show all selected Google place IDs on a single Google Map. No location persistence.
+let tb27Loader_=null;
+function tb27LoadMap_(){
+  if(window.google?.maps?.importLibrary)return Promise.resolve();
+  if(tb27Loader_)return tb27Loader_;
+  const key=String(window.TRIP_BLOOM_MAP_BROWSER_KEY||'').trim();
+  if(!/^AIza[A-Za-z0-9_-]{20,}$/.test(key))return Promise.reject(new Error('地図用APIキーが未設定です。管理者に確認してください。'));
+  tb27Loader_=new Promise((resolve,reject)=>{
+    const s=document.createElement('script');let timer;
+    const fail=()=>{clearTimeout(timer);delete window.tb27MapsReady_;s.remove();tb27Loader_=null;reject(new Error('地図を読み込めません。API設定・通信環境を確認してください。'));};
+    window.tb27MapsReady_=()=>{clearTimeout(timer);delete window.tb27MapsReady_;resolve();};
+    const previous=window.gm_authFailure;
+    window.gm_authFailure=()=>{document.querySelectorAll('.tb27-map-status').forEach(n=>n.textContent='Google Mapsの認証に失敗しました。管理者にAPIキーの制限・請求設定を確認してください。');if(typeof previous==='function')previous();};
+    s.async=true;s.referrerPolicy='origin';s.onerror=fail;
+    s.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(key)+'&v=quarterly&language=ja&loading=async&auth_referrer_policy=origin&callback=tb27MapsReady_';
+    timer=setTimeout(fail,18000);document.head.append(s);
+  });return tb27Loader_;
+}
+function tb27Wishes_(scope){return new Promise((resolve,reject)=>{
+  tripBloomApi().withSuccessHandler(data=>{
+    if(scope!==tbPScope_()||String(data?.tripId)!==String(homeData?.tripId)||!Array.isArray(data?.wishes))return reject(new Error('候補一覧を取得できませんでした。'));
+    resolve(data.wishes);
+  }).withFailureHandler(()=>reject(new Error('候補一覧を取得できませんでした。'))).getWishlistData(authToken,String(homeData.tripId));
+});}
+function tb27Color_(cat){return ({'グルメ':'#b64b65','カフェ・パン':'#b27835','観光':'#3c70a9','買い物':'#7857a8'})[cat]||'#68766d';}
+function tb27MapPanel_(p){
+  const root=tbPN_('section','tb-plan-card tb27-map-panel');root.append(tbPN_('h3','','行きたい場所マップ'));
+  root.append(tbPN_('p','tb-plan-note','全員の候補を1枚の地図で確認できます。店舗情報を取得済みの候補だけを正確な位置に表示します。'));
+  const filter=tbPN_('select','tb27-map-filter');filter.setAttribute('aria-label','表示する候補');
+  for(const [v,l] of [['all','全員の候補'],['mine','自分の候補'],['other','友達の候補']]){const o=tbPN_('option','',l);o.value=v;filter.append(o);}
+  const category=tbPN_('select','tb27-map-filter');category.setAttribute('aria-label','カテゴリ');const all=tbPN_('option','','すべてのカテゴリ');all.value='';category.append(all);
+  const actions=tbPN_('div','tb-plan-actions');const load=tbPB_('地図にまとめて表示',start,true);actions.append(load);root.append(actions);
+  const filters=tbPN_('div','tb27-filters');filters.hidden=true;filters.append(filter,category);root.append(filters);
+  const legend=tbPN_('div','tb27-legend');legend.hidden=true;for(const cat of ['グルメ','カフェ・パン','観光','買い物','その他']){const x=tbPN_('span','',cat),dot=tbPN_('i');dot.style.background=tb27Color_(cat);x.prepend(dot);legend.append(x);}root.append(legend);
+  const status=tbPN_('p','tb-plan-note tb27-map-status');status.setAttribute('role','status');root.append(status);
+  const canvas=tbPN_('div','tb27-map-canvas');canvas.hidden=true;canvas.setAttribute('aria-label','候補の地図');root.append(canvas);
+  const missing=tbPN_('div','tb27-missing');root.append(missing);p.append(root);
+  const scope=tbPScope_();const active=()=>root.isConnected&&scope===tbPScope_()&&tbPlanPage_==='map';let map,info,wishes=[],pins=[],failed=new Map();
+  function show(){if(!active()||!map)return;info.close();map.data.forEach(f=>map.data.remove(f));const chosen=w=> (filter.value==='all'||(filter.value==='mine'?w.isMine:!w.isMine))&&(!category.value||category.value===w.category);const visible=pins.filter(x=>chosen(x.w));const bounds=new google.maps.LatLngBounds();
+    for(const x of visible){map.data.add({geometry:new google.maps.Data.Point(x.location),properties:{wish:x.w,placeId:x.id}});bounds.extend(x.location);}
+    if(visible.length===1){map.setCenter(visible[0].location);map.setZoom(15);}else if(visible.length>1)map.fitBounds(bounds,50);
+    status.textContent=visible.length+' / '+wishes.filter(chosen).length+'件を地図に表示';missing.replaceChildren();
+    const absent=wishes.filter(w=>chosen(w)&&!pins.some(x=>x.w.wishId===w.wishId));if(absent.length){missing.append(tbPN_('h4','','位置未確認・未表示 ('+absent.length+'件)'));for(const w of absent){const row=tbPN_('div','tb27-missing-row');row.append(tbPN_('span','',w.name+'｜'+(failed.get(w.wishId)||'店舗情報を取得していません')));const a=tbPLink_('地図で検索',tbPMap_(w.name));if(a)row.append(a);missing.append(row);}}
+  }
+  filter.onchange=category.onchange=show;
+  async function start(){if(load.disabled||!active())return;load.disabled=true;status.textContent='候補と地図を読み込み中…';try{
+    if(!String(window.TRIP_BLOOM_MAP_BROWSER_KEY||'').trim())throw new Error('地図用APIキーが未設定です。管理者の設定後に利用できます。');
+    wishes=await tb27Wishes_(scope);if(!active())return;
+    if(!wishes.length){status.textContent='行きたい場所を登録すると表示されます。';return;}
+    const selected=wishes.filter(w=>/^google:[A-Za-z0-9_-]{1,300}$/.test(String(w.spotId||'')));
+    if(!selected.length){status.textContent='店舗情報を取得済みの候補がありません。候補の編集から店舗を選択してください。';return;}
+    await tb27LoadMap_();if(!active())return;const [{Map:GoogleMap},{Place}]=await Promise.all([google.maps.importLibrary('maps'),google.maps.importLibrary('places')]);if(!active())return;
+    canvas.hidden=false;map=new GoogleMap(canvas,{center:{lat:0,lng:0},zoom:2,streetViewControl:false,mapTypeControl:false,fullscreenControl:true,gestureHandling:'cooperative'});info=new google.maps.InfoWindow();
+    map.data.setStyle(f=>({icon:{path:google.maps.SymbolPath.CIRCLE,scale:9,fillColor:tb27Color_(f.getProperty('wish').category),fillOpacity:1,strokeColor:'#fff',strokeWeight:2},title:f.getProperty('wish').name}));
+    map.data.addListener('click',e=>{if(!active())return;const w=e.feature.getProperty('wish'),id=e.feature.getProperty('placeId');const content=tbPN_('div','tb27-popup');content.append(tbPN_('strong','',w.name),tbPN_('p','',w.category+'｜'+(w.isMine?'自分の候補':'友達の候補')));const a=tbPLink_('Googleマップで開く','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(w.name)+'&query_place_id='+encodeURIComponent(id));if(a)content.append(a);info.setContent(content);info.setPosition(e.feature.getGeometry().get());info.open({map});});
+    const unique=[...new Set(selected.map(w=>w.spotId.slice(7)))];const locations=new Map();const limit=50;
+    for(let i=0;i<Math.min(unique.length,limit);i+=4){if(!active())return;await Promise.all(unique.slice(i,Math.min(i+4,limit)).map(async id=>{try{const place=new Place({id});await place.fetchFields({fields:['location']});if(place.location)locations.set(id,place.location);}catch(e){}}));}
+    if(!active())return;for(const w of selected){const id=w.spotId.slice(7);if(locations.has(id))pins.push({w,id,location:locations.get(id)});else failed.set(w.wishId,unique.indexOf(id)>=limit?'今回の表示上限（50地点）':'位置を取得できませんでした');}
+    for(const cat of [...new Set(wishes.map(w=>w.category).filter(Boolean))]){const o=tbPN_('option','',cat);o.value=cat;category.append(o);}filters.hidden=legend.hidden=false;actions.hidden=true;show();if(!pins.length)canvas.hidden=true;
+  }catch(e){if(active()){status.textContent=e.message||'地図を取得できませんでした。';canvas.hidden=true;}}finally{if(active())load.disabled=false;}}
+}
+
 function tbPRender_(){
   const p=tbP_('tbPlanBody');p.replaceChildren();if(!tbPlanPage_||!tbPlanData_)return;const rows=tbPlanData_.records,page=tbPlanPage_;const current=rows.filter(r=>r.kind===page);const tools=tbPN_('div','tb-plan-actions');
   if(page==='schedule'){tools.classList.add('tb26-tools');tools.append(tbPB_('＋ 候補から追加',()=>tbPEdit_('schedule',null,'candidate'),true),tbPB_('＋ 新しい場所を登録',tb26OpenNewWish_),tbPB_('＋ 自由予定',()=>tbPEdit_('schedule',null,'free')));if(homeData.role==='admin')tools.append(tbPB_('プラン提案',()=>openPage('AIプラン')));}else if(['reservation','budget','packing','memory'].includes(page))tools.append(tbPB_('＋ 追加',()=>tbPEdit_(page,null),true));tools.append(tbPB_('更新',tbPRead_));p.append(tools);
@@ -8257,7 +8322,7 @@ function tbPRender_(){
     if(!list.length)tbPEmpty_(p,'この日の予定はまだありません。');for(const r of list){if(tb25Hotel_(r)&&r.data.date!==tbPlanDay_){const h=tbPN_('details','tb26-hotel');h.append(tbPN_('summary','',r.data.title+'｜'+((r.data.endDate||r.data.date)===tbPlanDay_?'退室 '+r.data.end+' まで':'宿泊中')),tbPCard_(r));p.append(h);continue;}if(r.data.date===tbPlanDay_){const route=tb24RouteCard_(r.data,all);if(route)p.append(route);}const card=tbPCard_(r);if(r.kind==='schedule'&&!r.data.route&&r.data.state!=='スキップ')card.append(tbPN_('p','tb-plan-note','移動案内は未登録です。編集から追加できます。'));if(tbPConflict_(r.data,r.kind,all,r.id))card.append(tbPN_('p','tb-plan-warning','他の予定と時間が重なっています。'));p.append(card);}return;
   }
   if(page==='map'){
-    tbPDateBar_(p);p.append(tbPN_('p','tb-plan-note','日別の予定をGoogleマップで開けます。移動時間・ルートはGoogleマップ上でご確認ください。'));const list=rows.filter(r=>['schedule','reservation'].includes(r.kind)&&r.data.date===tbPlanDay_&&r.data.place&&r.data.state!=='スキップ').sort((a,b)=>a.data.start.localeCompare(b.data.start));for(const r of list){const c=tbPN_('div','tb-plan-card');c.append(tbPN_('strong','',r.data.start+' '+r.data.title));c.append(tbPLink_('Googleマップで開く',tbPMap_(r.data.place)));p.append(c);}if(list.length>=2){const names=list.map(r=>r.data.place+' '+homeData.destination);const parts=names.slice(0,5);const url='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(parts[0])+'&destination='+encodeURIComponent(parts.at(-1))+'&waypoints='+encodeURIComponent(parts.slice(1,-1).join('|'));p.append(tbPLink_('最初の'+parts.length+'地点のルートを開く',url));}p.append(tbPN_('h3','','行きたい場所'));for(const w of tbPlanData_.wishes){const c=tbPN_('div','tb-plan-card');c.append(tbPN_('strong','',w.name),tbPLink_('地図で検索',tbPMap_(w.name)));p.append(c);}if(!list.length&&!tbPlanData_.wishes.length)tbPEmpty_(p,'予定や候補を登録すると表示されます。');return;
+    tb27MapPanel_(p);tbPDateBar_(p);p.append(tbPN_('p','tb-plan-note','日別の予定をGoogleマップで開けます。移動時間・ルートはGoogleマップ上でご確認ください。'));const list=rows.filter(r=>['schedule','reservation'].includes(r.kind)&&r.data.date===tbPlanDay_&&r.data.place&&r.data.state!=='スキップ').sort((a,b)=>a.data.start.localeCompare(b.data.start));for(const r of list){const c=tbPN_('div','tb-plan-card');c.append(tbPN_('strong','',r.data.start+' '+r.data.title));c.append(tbPLink_('Googleマップで開く',tbPMap_(r.data.place)));p.append(c);}if(list.length>=2){const names=list.map(r=>r.data.place+' '+homeData.destination);const parts=names.slice(0,5);const url='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(parts[0])+'&destination='+encodeURIComponent(parts.at(-1))+'&waypoints='+encodeURIComponent(parts.slice(1,-1).join('|'));p.append(tbPLink_('最初の'+parts.length+'地点のルートを開く',url));}p.append(tbPN_('h3','','行きたい場所'));for(const w of tbPlanData_.wishes){const c=tbPN_('div','tb-plan-card');c.append(tbPN_('strong','',w.name),tbPLink_('地図で検索',tbPMap_(w.name)));p.append(c);}if(!list.length&&!tbPlanData_.wishes.length)tbPEmpty_(p,'予定や候補を登録すると表示されます。');return;
   }
   if(page==='suggest'){tb23RenderSuggest_(p);return;}
   if(page==='budget'){
